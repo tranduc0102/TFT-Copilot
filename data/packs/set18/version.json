@@ -1,1 +1,102 @@
-{"built_at": "2026-09-15", "set": 18, "locale": "zh_cn"}
+{
+ "built_at": "2026-12-01",
+ "set": 18,
+ "locale": "zh_cn",
+ "patch": "18.7",
+ "meta_sources": [
+  {
+   "name": "tactics.tools",
+   "url": "https://tactics.tools/team-compositions",
+   "patch": "18.7",
+   "rank": "Diamond+",
+   "queue": "Ranked",
+   "region": "global",
+   "client_patch_id": {
+    "_0": 16230
+   },
+   "games": 2180039,
+   "composition_samples": 318550,
+   "updated_at": "2026-12-01T01:23:01+00:00"
+  },
+  {
+   "name": "MetaTFT",
+   "url": "https://www.metatft.com/augments",
+   "patch": "18.7",
+   "rank": "not specified by source",
+   "queue": "Ranked",
+   "region": "global",
+   "augment_rating": "expert tier list, not measured win rate",
+   "author": "META Spencer",
+   "updated_at": "2026-12-01T03:11:45.748000+00:00",
+   "augment_patch": "not specified by source; season only"
+  }
+ ],
+ "download_sources": {
+  "cdragon_zh_cn": {
+   "url": "https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json",
+   "fetched_at": "2026-12-01T03:12:52.873937+00:00",
+   "sha256": "99cf4096b7813356473427180ab1d61ab74138391b5456aa3ec73ee2eed46237",
+   "last_modified": "Tue, 01 Dec 2026 01:01:33 GMT"
+  },
+  "cdragon_vi_vn": {
+   "url": "https://raw.communitydragon.org/latest/cdragon/tft/vi_vn.json",
+   "fetched_at": "2026-12-01T03:12:52.877690+00:00",
+   "sha256": "1d2b47919838f73a098fc91007643a8fd200c8bd6f7c6167de8cffe160ce8d97",
+   "last_modified": "Tue, 01 Dec 2026 01:01:23 GMT"
+  },
+  "planner": {
+   "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json",
+   "fetched_at": "2026-12-01T03:12:52.143401+00:00",
+   "sha256": "0cdb14f5e271b88000ec90a0f1934d7cdb54381dff0020e0ebef21c6654c93d4",
+   "last_modified": "Sat, 12 Sep 2026 00:36:20 GMT"
+  },
+  "tactics_comps": {
+   "url": "https://tactics.tools/team-compositions",
+   "fetched_at": "2026-12-01T03:12:52.632772+00:00",
+   "sha256": "246d672ac081e7f484c824c936145328a1f351a018f2bc5c0d38aae4692585fa",
+   "last_modified": null,
+   "patch": "18.7"
+  },
+  "tactics_items": {
+   "url": "https://tactics.tools/items",
+   "fetched_at": "2026-12-01T03:12:52.447537+00:00",
+   "sha256": "5cc2afb795243d2b14cb1d89a663e236798140f88c707a9f86fefe553fee2145",
+   "last_modified": null,
+   "patch": "18.7"
+  },
+  "tactics_units": {
+   "url": "https://tactics.tools/units",
+   "fetched_at": "2026-12-01T03:12:52.789904+00:00",
+   "sha256": "6ad2809823b791a50ac970c2e946a7ee630d277c46e2f1b894861edd2175e8d1",
+   "last_modified": null,
+   "patch": "18.7"
+  },
+  "metatft_items": {
+   "url": "https://api-hc.metatft.com/tft-comps-api/unit_items_processed",
+   "fetched_at": "2026-12-01T03:12:54.295540+00:00",
+   "sha256": "cce83107b7c2eae17e636b19202af264fe0fe6abd21218e40943c222a2240eb3",
+   "last_modified": null
+  },
+  "metatft_augments": {
+   "url": "https://api-hc.metatft.com/tft-stat-api/augments_tiers",
+   "fetched_at": "2026-12-01T03:12:54.239694+00:00",
+   "sha256": "d192b91625be94c14b051c681fd09d603d38ba23d4a32a42aecae9ab4085e754",
+   "last_modified": null
+  }
+ },
+ "artifacts_sha256": {
+  "data/packs/set18/augments.json": "12564d2753206c59b01b5eddcebed38dec096b38cf4f3227e72fa4a678a08aa6",
+  "data/packs/set18/champions.json": "a7e44929f24610fa89d616136e04710cb33c6e4e02a27d306503b18cd506df47",
+  "data/packs/set18/items.json": "383c4884aeacab13e5faeaa5613855614249d39af429e8f2bce6201575c3446a",
+  "data/packs/set18/localization.vi.json": "4b174360ee4bb92d465cf00f16b07288843e627de1a2ee8bd2e8d7f266420e8e",
+  "data/packs/set18/meta_raw.json": "e61ce7a3ad8f4fc2300484d065df5b198a9e9309542e9bb3aeb904be262eac17",
+  "data/packs/set18/search_index.json": "39911f3cf0fdcd37946603a003578b4fc43e372926cff9cd106b8567c61ff207",
+  "data/packs/set18/summoned_units.json": "6629718210b41192220430be2ce555fd350aba9b589000469c3e3d03c562e7f2",
+  "data/packs/set18/traits.json": "d9b7182aeea1b9e1614be979c47925408e069b0c5dc33483be40414c9ee64cff",
+  "data/packs/set18/update_report.json": "56a706387666c9a8895ae2d6bb46a316bc245800d51ecf9a37f0a259d756b640",
+  "knowledge/general_strategy.md": "c8980c2c2dfb88769b8a613dff178ae4d8aac7a2e7335a58b1d4f612e558f4b1",
+  "knowledge/meta_comps.md": "09ce9079f697b2c57f8b427181fe7e56df436560b42930dcc588aad7a93db688",
+  "knowledge/resident_pack.md": "d5b70ca8df15a30a074e4d8d5db4e365773274c82384eefbb8db40445a258778",
+  "data/pool_overrides.json": "e063c71098087bfcff0c1166ca0d86b92048c59c7a23675ef0fc129566f1dcc8"
+ }
+}

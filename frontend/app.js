@@ -41,7 +41,17 @@ function saveState() { localStorage.setItem("tft_state", JSON.stringify(S)); }
 // ---------------- 初始化 ----------------
 async function init() {
   DATA = await (await fetch(API + "/api/data")).json();
-  $("data-version").textContent = `${T("数据", "Data")} ${DATA.version.built_at}`;
+  setGameLocalization(DATA.localization);
+  $("data-version").textContent = `${T("数据", "Data", "Dữ liệu")} S${DATA.version.set}`
+    + (DATA.version.patch ? ` · ${DATA.version.patch}` : "") + ` · ${DATA.version.built_at}`;
+  const meta = DATA.meta_info || {};
+  if (meta.patch) {
+    $("meta-info").textContent = `Meta ${meta.patch} · tactics.tools (${T("钻石+", "Diamond+", "Kim Cương+")}, Ranked)`
+      + ` · MetaTFT (${T("专家海克斯梯度", "expert augment tiers", "xếp hạng lõi của chuyên gia")})`;
+    $("meta-info").title = T("更新: ", "Updated: ", "Cập nhật: ") + new Date(meta.updated_at).toLocaleString(
+      { vi: "vi-VN", zh: "zh-CN", en: "en-US" }[LANG])
+      + T("。MetaTFT 专家梯度仅标明赛季，没有具体 patch。", ". MetaTFT expert tiers identify the season, not an exact patch.", ". Bảng lõi chuyên gia MetaTFT chỉ ghi mùa, không ghi patch cụ thể.");
+  }
   ["stage", "level", "gold", "hp", "streak"].forEach((k) => {
     const el = $("st-" + k);
     el.value = S.status[k] || "";
@@ -56,7 +66,6 @@ async function init() {
   setupUnitSearch(); setupItemSearch(); setupAugSearch(); setupOppSearch();
   setupTabs(); setupChat(); setupApiKey();
   $("btn-new-game").onclick = newGame;
-  $("btn-lang").onclick = () => setLang(LANG === "zh" ? "en" : "zh");
   renderAll();
   if (!SESSION) await newSessionOnly();
   $("sess-label").textContent = SESSION || "";
@@ -69,7 +78,7 @@ async function newSessionOnly() {
   $("sess-label").textContent = SESSION;
 }
 async function newGame() {
-  if (!confirm(T("新开一局? 会清空当前局面和对话。", "Start a new game? This clears the current board and chat."))) return;
+  if (!confirm(T("新开一局? 会清空当前局面和对话。", "Start a new game? This clears the current board and chat.", "Bắt đầu trận mới? Bàn đấu và cuộc trò chuyện hiện tại sẽ bị xóa."))) return;
   S = EMPTY(); saveState();
   $("chat-log").innerHTML = ""; $("target-board").style.display = "none";
   ["stage", "level", "gold", "hp", "streak"].forEach((k) => ($("st-" + k).value = ""));
@@ -79,11 +88,11 @@ async function newGame() {
 
 // ---------------- 搜索 ----------------
 function matches(q, name) {
-  q = q.toLowerCase();
+  q = searchText(q);
   // name+" (" 让基础形态也能被 "拉克丝 (" 这类展开查询匹配到 (作为"未定形态"选项)
-  if (name.toLowerCase().includes(q) || (name.toLowerCase() + " (").includes(q)) return true;
+  if ([name, gameName(name)].some(n => searchText(n).includes(q) || (searchText(n) + " (").includes(q))) return true;
   const alts = DATA.search[name] || [];
-  return alts.some((a) => a.includes(q));
+  return alts.some((a) => searchText(a).includes(q));
 }
 function bindSearch(inputId, suggestId, sourceFn, onPick, renderOpt, browseFn) {
   const inp = $(inputId), box = $(suggestId);
@@ -128,8 +137,8 @@ function allTraits() {
 function tile(name, icon, extraCls, title) {
   const d = document.createElement("div");
   d.className = "btile " + (extraCls || "");
-  if (title) d.title = title;
-  d.innerHTML = `<img src="${icon}" onerror="this.style.display='none'"><span>${name}</span>`;
+  d.title = gameText(name + (title ? "\n" + title : ""));
+  d.innerHTML = `<img src="${icon}" onerror="this.style.display='none'"><span>${gameText(name)}</span>`;
   return d;
 }
 function makeChampBrowse() {
@@ -138,7 +147,7 @@ function makeChampBrowse() {
     const fr = document.createElement("div"); fr.className = "browse-filters";
     [0, 1, 2, 3, 4, 5].forEach((c) => {
       const b = document.createElement("button");
-      b.textContent = c === 0 ? T("全部", "All") : T(c + "费", c + " cost");
+      b.textContent = c === 0 ? T("全部", "All", "Tất cả") : T(c + "费", c + " cost", c + " vàng");
       if (f.cost === c) b.classList.add("active");
       b.onclick = () => { f.cost = c; refresh(); };
       fr.appendChild(b);
@@ -146,12 +155,12 @@ function makeChampBrowse() {
     box.appendChild(fr);
     const tr = document.createElement("div"); tr.className = "browse-filters traits";
     const all = document.createElement("button");
-    all.textContent = T("全部羁绊", "All traits"); if (!f.trait) all.classList.add("active");
+    all.textContent = T("全部羁绊", "All traits", "Tất cả tộc/hệ"); if (!f.trait) all.classList.add("active");
     all.onclick = () => { f.trait = ""; refresh(); };
     tr.appendChild(all);
     allTraits().forEach((t) => {
       const b = document.createElement("button");
-      b.textContent = t; if (f.trait === t) b.classList.add("active");
+      b.textContent = gameName(t); if (f.trait === t) b.classList.add("active");
       b.onclick = () => { f.trait = f.trait === t ? "" : t; refresh(); };
       tr.appendChild(b);
     });
@@ -162,7 +171,7 @@ function makeChampBrowse() {
       .filter((c) => (!f.cost || c.cost === f.cost) && (!f.trait || (c.all_traits || c.traits).includes(f.trait)))
       .forEach((c) => {
         const label = c.forms ? c.name + " ◈" : c.name;
-        const title = c.forms ? T(`${c.cost}费 形态可变: ${(c.all_traits || []).join("/")}`, `${c.cost} cost, has forms: ${(c.all_traits || []).join("/")}`) : T(`${c.cost}费 ${c.traits.join("/")}`, `${c.cost} cost ${c.traits.join("/")}`);
+        const title = c.forms ? T(`${c.cost}费 形态可变: ${(c.all_traits || []).join("/")}`, `${c.cost} cost, has forms: ${(c.all_traits || []).join("/")}`, `${c.cost} vàng, có nhiều dạng: ${(c.all_traits || []).join("/")}`) : T(`${c.cost}费 ${c.traits.join("/")}`, `${c.cost} cost ${c.traits.join("/")}`, `${c.cost} vàng ${c.traits.join("/")}`);
         const t = tile(label, c.icon, "cost" + c.cost, title);
         t.onclick = () => { onPick(c); refresh(); };
         grid.appendChild(t);
@@ -174,7 +183,7 @@ function itemBrowse(box, refresh, onPick) {
   const arr = DATA.items[activeItemCat] || [];
   const grid = document.createElement("div"); grid.className = "browse-grid";
   arr.forEach((it) => {
-    const t = tile(it.name, it.icon, "", it.desc);
+    const t = tile(it.name, it.icon, "", gameDescription(it));
     t.onclick = () => onPick(it);
     grid.appendChild(t);
   });
@@ -184,14 +193,14 @@ function makeAugBrowse() {
   const f = { tier: "", traitOnly: false };
   return (box, refresh, onPick) => {
     const fr = document.createElement("div"); fr.className = "browse-filters";
-    [["", T("全部", "All")], ["银", T("银", "Silver")], ["金", T("金", "Gold")], ["彩", T("彩", "Prismatic")]].forEach(([v, label]) => {
+    [["", T("全部", "All", "Tất cả")], ["银", T("银", "Silver", "Bạc")], ["金", T("金", "Gold", "Vàng")], ["彩", T("彩", "Prismatic", "Kim cương")]].forEach(([v, label]) => {
       const b = document.createElement("button");
       b.textContent = label; if (f.tier === v) b.classList.add("active");
       b.onclick = () => { f.tier = v; refresh(); };
       fr.appendChild(b);
     });
     const tb = document.createElement("button");
-    tb.textContent = T("羁绊转职类", "Trait/emblem only"); if (f.traitOnly) tb.classList.add("active");
+    tb.textContent = T("羁绊转职类", "Trait/emblem only", "Chỉ tộc/hệ và ấn"); if (f.traitOnly) tb.classList.add("active");
     tb.onclick = () => { f.traitOnly = !f.traitOnly; refresh(); };
     fr.appendChild(tb);
     box.appendChild(fr);
@@ -199,9 +208,9 @@ function makeAugBrowse() {
     DATA.augments
       .filter((a) => (!f.tier || a.tier === f.tier) && (!f.traitOnly || a.traits.length))
       .forEach((a) => {
-        const t = tile(a.name, a.icon, a.tier ? "tier" + a.tier : "", `[${a.tier || "?"}] ${a.desc}`);
+        const t = tile(a.name, a.icon, a.tier ? "tier" + a.tier : "", `[${tierLabel(a.tier)}] ${gameDescription(a)}`);
         const q = document.createElement("span");
-        q.className = "qmark"; q.textContent = "?"; q.title = T("加入待选三选一", "Add to pending pick-one-of-3");
+        q.className = "qmark"; q.textContent = "?"; q.title = T("加入待选三选一", "Add to pending pick-one-of-3", "Thêm vào danh sách chờ chọn 1 trong 3");
         q.onclick = (ev) => { ev.stopPropagation(); if (S.pending.length < 3) { S.pending.push(a.name); saveState(); renderAugs(); } };
         t.appendChild(q);
         t.onclick = () => onPick(a);
@@ -211,14 +220,17 @@ function makeAugBrowse() {
   };
 }
 const champOpt = (div, c) => {
-  const desc = c.forms ? T(`${c.cost}费 点击展开形态选择 (未定形态可直接再点一次)`, `${c.cost} cost, click to expand form choices (click again for the base/unresolved form)`) : T(`${c.cost}费 ${c.traits.join("/")}`, `${c.cost} cost ${c.traits.join("/")}`);
+  const desc = c.forms ? T(`${c.cost}费 点击展开形态选择 (未定形态可直接再点一次)`, `${c.cost} cost, click to expand form choices (click again for the base/unresolved form)`, `${c.cost} vàng, nhấn để chọn dạng (nhấn lần nữa để giữ dạng cơ bản/chưa chọn)`) : T(`${c.cost}费 ${c.traits.join("/")}`, `${c.cost} cost ${c.traits.join("/")}`, `${c.cost} vàng ${c.traits.join("/")}`);
   div.innerHTML = `<img src="${c.icon}" onerror="this.style.display='none'">` +
-    `<span class="cost${c.cost}">${c.name}${c.forms ? " ◈" : ""}</span><span class="desc">${desc}</span>`;
+    `<span class="cost${c.cost}">${gameName(c.name)}${c.forms ? " ◈" : ""}</span><span class="desc">${gameText(desc)}</span>`;
 };
+function tierLabel(tier) {
+  return ({ "银": T("银", "Silver", "Bạc"), "金": T("金", "Gold", "Vàng"), "彩": T("彩", "Prismatic", "Kim cương") })[tier] || tier || "?";
+}
 const plainOpt = (div, e) => {
-  const tier = e.tier ? `[${e.tier}] ` : "";
+  const tier = e.tier ? `[${tierLabel(e.tier)}] ` : "";
   div.innerHTML = (e.icon ? `<img src="${e.icon}" onerror="this.style.display='none'">` : "") +
-    `<span>${tier}${e.name}</span><span class="desc">${e.desc || ""}</span>`;
+    `<span>${tier}${gameName(e.name)}</span><span class="desc">${gameDescription(e)}</span>`;
 };
 
 // 多形态棋子(拉克丝): 第一次点基础名 -> 把输入框改写成 "名字 (" 展开形态列表;
@@ -226,8 +238,8 @@ const plainOpt = (div, e) => {
 function formAwarePick(inputId, add) {
   return (c) => {
     const inp = $(inputId);
-    if (c.forms && inp.value !== c.name + " (") {
-      inp.value = c.name + " (";
+    if (c.forms && inp.value !== gameName(c.name) + " (") {
+      inp.value = gameName(c.name) + " (";
       return "keep";
     }
     add(c);
@@ -270,7 +282,7 @@ function setupAugSearch() {
   }, (div, e) => {
     plainOpt(div, e);
     const b = document.createElement("span");
-    b.className = "alt"; b.textContent = T("三选一?", "Pending?");
+    b.className = "alt"; b.textContent = T("三选一?", "Pending?", "Chờ chọn?");
     b.onclick = (ev) => { ev.stopPropagation(); if (S.pending.length < 3) { S.pending.push(e.name); saveState(); renderAugs(); } };
     div.appendChild(b);
   }, makeAugBrowse());
@@ -296,22 +308,22 @@ function renderUnits() {
     const c = DATA.champions.find((x) => x.name === u.unit) || { cost: 1, icon: "" };
     const row = document.createElement("div"); row.className = "unit-row";
     row.innerHTML = `<img src="${c.icon}" onerror="this.style.display='none'">` +
-      `<span class="cost${c.cost}">${u.unit}</span>` +
-      `<span class="star" title="${T("点击切换星级", "Click to cycle star level")}">${"★".repeat(u.star)}</span>`;
+      `<span class="cost${c.cost}">${gameName(u.unit)}</span>` +
+      `<span class="star" title="${T("点击切换星级", "Click to cycle star level", "Nhấn để đổi số sao")}">${"★".repeat(u.star)}</span>`;
     row.querySelector(".star").onclick = () => { u.star = u.star % 3 + 1; saveState(); renderUnits(); };
     const uitems = document.createElement("span"); uitems.className = "uitems";
     u.items.forEach((it, j) => {
-      const t = document.createElement("span"); t.textContent = it; t.title = T("点击移除", "Click to remove");
+      const t = document.createElement("span"); t.textContent = gameName(it); t.title = T("点击移除", "Click to remove", "Nhấn để xóa");
       t.onclick = () => { u.items.splice(j, 1); saveState(); renderUnits(); };
       uitems.appendChild(t);
     });
     row.appendChild(uitems);
     const btnItem = document.createElement("button"); btnItem.className = "mini-btn";
-    btnItem.textContent = "⚔"; btnItem.title = T("给这个棋子配装: 点击后去装备搜索里选", "Equip this unit: click, then pick from the item search");
-    btnItem.onclick = () => { assignTarget = i; $("item-search").focus(); $("item-search").placeholder = T(`给 ${u.unit} 配装...`, `Equipping ${u.unit}...`); };
+    btnItem.textContent = "⚔"; btnItem.title = T("给这个棋子配装: 点击后去装备搜索里选", "Equip this unit: click, then pick from the item search", "Gắn trang bị cho tướng: nhấn rồi chọn trong ô tìm trang bị");
+    btnItem.onclick = () => { assignTarget = i; $("item-search").focus(); $("item-search").placeholder = gameText(T(`给 ${u.unit} 配装...`, `Equipping ${u.unit}...`, `Gắn trang bị cho ${u.unit}...`)); };
     row.appendChild(btnItem);
     const btnPos = document.createElement("button"); btnPos.className = "mini-btn place-btn";
-    btnPos.textContent = u.pos ? `(${u.pos[0]},${u.pos[1]})` : T("位", "Pos");
+    btnPos.textContent = u.pos ? `(${u.pos[0]},${u.pos[1]})` : T("位", "Pos", "Vị trí");
     if (placeTarget && placeTarget.list === "my" && placeTarget.idx === i) btnPos.classList.add("placing");
     btnPos.onclick = () => { placeTarget = { list: "my", idx: i }; renderUnits(); };
     row.appendChild(btnPos);
@@ -332,7 +344,7 @@ function renderGrid(elId, units, listName) {
       const idx = units.findIndex((u) => u.pos && u.pos[0] === r && u.pos[1] === c);
       if (idx >= 0) {
         const u = units[idx];
-        cell.innerHTML = `<img src="${iconOf(u.unit)}" onerror="this.style.display='none'"><span class="tag">${u.unit}</span>`;
+        cell.innerHTML = `<img src="${iconOf(u.unit)}" onerror="this.style.display='none'"><span class="tag">${gameName(u.unit)}</span>`;
       }
       cell.onclick = () => {
         if (placeTarget && placeTarget.list === listName) {
@@ -349,7 +361,7 @@ function renderGrid(elId, units, listName) {
 function chip(name, onX) {
   const el = document.createElement("span"); el.className = "chip";
   const ic = iconOf(name);
-  el.innerHTML = (ic ? `<img src="${ic}" onerror="this.style.display='none'">` : "") + `<span>${name}</span>`;
+  el.innerHTML = (ic ? `<img src="${ic}" onerror="this.style.display='none'">` : "") + `<span>${gameName(name)}</span>`;
   const x = document.createElement("span"); x.className = "x"; x.textContent = "×"; x.onclick = onX;
   el.appendChild(x);
   return el;
@@ -360,15 +372,15 @@ function renderPool() {
   const held = [];
   Object.entries(S.pool).forEach(([cat, arr]) => arr.forEach((n, i) => held.push({ name: n, kind: "pool", cat, idx: i })));
   S.units.forEach((u, ui) => (u.items || []).forEach((n, ii) => held.push({ name: n, kind: "unit", ui, ii })));
-  if (!held.length) { box.innerHTML = `<span class="dim">${T("还没有装备", "No items yet")}</span>`; return; }
+  if (!held.length) { box.innerHTML = `<span class="dim">${T("还没有装备", "No items yet", "Chưa có trang bị")}</span>`; return; }
   const unitOpts = S.units.map((u, i) =>
-    `<option value="${i}">${u.unit}${u.star || 1}★ ${u.pos ? "@" + u.pos[0] + "," + u.pos[1] : T("备战", "Bench")}</option>`).join("");
+    `<option value="${i}">${gameName(u.unit)}${u.star || 1}★ ${u.pos ? "@" + u.pos[0] + "," + u.pos[1] : T("备战", "Bench", "Hàng chờ")}</option>`).join("");
   held.forEach((it) => {
     const row = document.createElement("div"); row.className = "held";
     const ic = itemIcon(it.name);
-    row.innerHTML = (ic ? `<img src="${ic}" onerror="this.style.display='none'">` : "") + `<span class="held-n">${it.name}</span>`;
+    row.innerHTML = (ic ? `<img src="${ic}" onerror="this.style.display='none'">` : "") + `<span class="held-n">${gameName(it.name)}</span>`;
     const sel = document.createElement("select"); sel.className = "held-own";
-    sel.innerHTML = `<option value="pool">${T("未装备", "Unequipped")}</option>` + unitOpts;
+    sel.innerHTML = `<option value="pool">${T("未装备", "Unequipped", "Trong kho")}</option>` + unitOpts;
     sel.value = it.kind === "unit" ? String(it.ui) : "pool";
     sel.onchange = () => moveHeld(it, sel.value);
     row.appendChild(sel);
@@ -404,9 +416,9 @@ function renderOpp() {
   S.opp.units.forEach((u, i) => {
     const c = DATA.champions.find((x) => x.name === u.unit) || { cost: 1, icon: "" };
     const row = document.createElement("div"); row.className = "unit-row";
-    row.innerHTML = `<img src="${c.icon}" onerror="this.style.display='none'"><span class="cost${c.cost}">${u.unit}</span>`;
+    row.innerHTML = `<img src="${c.icon}" onerror="this.style.display='none'"><span class="cost${c.cost}">${gameName(u.unit)}</span>`;
     const btnPos = document.createElement("button"); btnPos.className = "mini-btn place-btn";
-    btnPos.textContent = u.pos ? `(${u.pos[0]},${u.pos[1]})` : T("位", "Pos");
+    btnPos.textContent = u.pos ? `(${u.pos[0]},${u.pos[1]})` : T("位", "Pos", "Vị trí");
     if (placeTarget && placeTarget.list === "opp" && placeTarget.idx === i) btnPos.classList.add("placing");
     btnPos.onclick = () => { placeTarget = { list: "opp", idx: i }; renderOpp(); };
     row.appendChild(btnPos);
@@ -454,6 +466,7 @@ function collectState() {
 // ---------------- 对话 ----------------
 function mdLite(text) {
   let t = text.replace(/```json[\s\S]*?```/g, "").replace(/```[\s\S]*?```/g, (m) => m.replace(/```\w*\n?|```/g, ""));
+  t = gameText(t);
   t = t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^#{1,4}\s*(.+)$/gm, "<b>$1</b>");
   return t.trim();
@@ -479,9 +492,13 @@ async function sendChat({ action = null, message = null }) {
     const resp = await fetch(API + "/api/chat", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ session_id: SESSION, state: collectState(), action, message,
-        deep: $("deep-mode").checked, api_key: userApiKey(),
+        language: LANG, deep: $("deep-mode").checked, api_key: userApiKey(),
         provider: apiPrefs().provider || null, model: apiPrefs().model || null }),
     });
+    if (!resp.ok) {
+      const error = await resp.json().catch(() => ({}));
+      throw new Error(error.detail || "HTTP " + resp.status);
+    }
     const reader = resp.body.getReader(); const dec = new TextDecoder();
     let buf = "";
     while (true) {
@@ -499,13 +516,16 @@ async function sendChat({ action = null, message = null }) {
           asDiv.innerHTML = mdLite(raw);
           if (stick) log.scrollTop = 1e9;
         }
-        else if (e.type === "tool") addMsg("tool", "🔍 " + e.text);
-        else if (e.type === "error") addMsg("error", T("出错: ", "Error: ") + mdLite(e.text));
+        else if (e.type === "tool") {
+          const label = LANG === "vi" ? e.text.replace(/^查询:/, "Tra cứu:").replace(/^核验阵容:/, "Kiểm tra đội hình:") : e.text;
+          addMsg("tool", "🔍 " + mdLite(label));
+        }
+        else if (e.type === "error") addMsg("error", T("出错: ", "Error: ", "Lỗi: ") + mdLite(e.text));
         else if (e.type === "done" && e.structured) renderTarget(e.structured);
       }
     }
   } catch (err) {
-    addMsg("error", T("请求失败: ", "Request failed: ") + err.message);
+    addMsg("error", T("请求失败: ", "Request failed: ", "Gửi yêu cầu thất bại: ") + err.message);
   }
   btn.disabled = false;
 }
@@ -525,17 +545,17 @@ function renderTarget(st) {
   if (st.team_code) {
     copyBtn.style.display = "";
     copyBtn.onclick = async () => {
-      try { await navigator.clipboard.writeText(st.team_code); copyBtn.textContent = T("✓ 已复制", "✓ Copied"); }
-      catch (e) { prompt(T("手动复制阵容码:", "Copy the team code manually:"), st.team_code); }
-      setTimeout(() => (copyBtn.textContent = T("📋 阵容码", "📋 Team code")), 1500);
+      try { await navigator.clipboard.writeText(st.team_code); copyBtn.textContent = T("✓ 已复制", "✓ Copied", "✓ Đã sao chép"); }
+      catch (e) { prompt(T("手动复制阵容码:", "Copy the team code manually:", "Sao chép mã đội hình thủ công:"), st.team_code); }
+      setTimeout(() => (copyBtn.textContent = T("📋 阵容码", "📋 Team code", "📋 Mã đội hình")), 1500);
     };
   } else copyBtn.style.display = "none";
   const cbox = $("tb-comp"); cbox.innerHTML = "";
   comp.forEach((u) => {
     const c = DATA.champions.find((x) => x.name === u.unit) || { cost: 1 };
     const row = document.createElement("div"); row.className = "tc-row";
-    row.innerHTML = `<span class="cost${c.cost}">${u.unit}</span><span class="star">${"★".repeat(u.star || 1)}</span>` +
-      (u.items && u.items.length ? `<span class="tc-items">${u.items.join(" / ")}</span>` : "");
+    row.innerHTML = `<span class="cost${c.cost}">${gameName(u.unit)}</span><span class="star">${"★".repeat(u.star || 1)}</span>` +
+      (u.items && u.items.length ? `<span class="tc-items">${u.items.map(gameName).join(" / ")}</span>` : "");
     cbox.appendChild(row);
   });
   const tt = $("tb-traits"); tt.innerHTML = "";
@@ -543,7 +563,7 @@ function renderTarget(st) {
     if (line.startsWith("阵容核验")) continue;
     const d = document.createElement("div");
     d.className = "trait-line" + (/溢出|无法识别|需要调整|未激活\(差/.test(line) ? " bad" : "");
-    d.textContent = line;
+    d.textContent = traitLineText(line);
     tt.appendChild(d);
   }
   const units = pos.map((p) => ({ unit: p.unit, pos: [p.row, p.col] }));
@@ -558,7 +578,9 @@ function apiPrefs() {
 function saveApiPrefs(p) { localStorage.setItem("tft_api_prefs", JSON.stringify(p)); }
 function userApiKey() {
   const prefs = apiPrefs();
-  return (prefs.keys || {})[prefs.provider || DATA.config.default_provider] || null;
+  const provider = prefs.provider || DATA.config.default_provider;
+  if ((DATA.config.providers[provider] || {}).requires_api_key === false) return null;
+  return (prefs.keys || {})[provider] || null;
 }
 function setupApiKey() {
   const cfg = DATA.config || {};
@@ -566,13 +588,26 @@ function setupApiKey() {
   const selP = $("api-provider"), selM = $("api-model");
   const providers = cfg.providers || {};
   const curProvider = () => apiPrefs().provider || cfg.default_provider;
+  const isCodex = (name) => (providers[name] || {}).requires_api_key === false;
+  const codexStatusText = (auth) => {
+    switch ((auth || {}).state) {
+      case "ready": return T("Codex 已登录 ChatGPT，无需 API Key", "Codex is signed in with ChatGPT; no API key needed", "Codex đã đăng nhập ChatGPT; không cần khóa API");
+      case "missing_cli": return T("请安装 Codex CLI，然后运行 codex login", "Install Codex CLI, then run codex login", "Cài Codex CLI, rồi chạy codex login để đăng nhập");
+      case "other_auth": return T("请运行 codex login，选择 ChatGPT 登录", "Run codex login and choose ChatGPT sign-in", "Chạy codex login và chọn đăng nhập bằng ChatGPT");
+      case "local_only": return T("Codex 仅可在运行本程序的电脑上使用", "Use Codex on the computer running this app", "Dùng Codex trên chính máy tính đang chạy ứng dụng");
+      case "unavailable": return T("无法检查 Codex，请重试", "Unable to check Codex; please retry", "Chưa kiểm tra được Codex; hãy thử lại");
+      default: return T("请在本机运行 codex login 登录 ChatGPT", "Run codex login on this computer to sign in with ChatGPT", "Chạy codex login trên máy này để đăng nhập ChatGPT");
+    }
+  };
 
   const fillModels = () => {
     const p = providers[selP.value] || { models: [] };
     selM.innerHTML = "";
     for (const m of p.models) {
       const o = document.createElement("option");
-      o.value = m; o.textContent = m + (m === p.default_model ? T(" (默认)", " (default)") : "");
+      o.value = m; o.textContent = isCodex(selP.value) && m === "default"
+        ? T("Codex 默认模型", "Codex default model", "Mô hình mặc định của Codex")
+        : m + (m === p.default_model ? T(" (默认)", " (default)", " (mặc định)") : "");
       selM.appendChild(o);
     }
     const prefs = apiPrefs();
@@ -581,42 +616,63 @@ function setupApiKey() {
   };
   const refreshUI = () => {
     const prefs = apiPrefs();
-    const p = curProvider();
+    const p = selP.value || curProvider();
+    const local = isCodex(p);
+    $("api-key-input").hidden = local;
+    $("api-key-input").disabled = local;
+    if (local) $("api-key-input").value = "";
+    $("codex-refresh").hidden = !local;
     const hasKey = !!(prefs.keys || {})[p];
-    btn.textContent = `API:${p}` + (hasKey ? "✓" : "");
+    btn.textContent = `AI:${curProvider()}` + (hasKey && !local ? "✓" : "");
+    if (local) { status.textContent = codexStatusText(providers[p].authentication); return; }
     const srv = (providers[p] || {}).server_key_set;
-    status.textContent = hasKey ? T("使用你自己的 key", "Using your own key") : srv ? T("使用服务端 key", "Using the server's key") : T("该供应商无可用 key, 请填入", "No key available for this provider, please fill one in");
+    status.textContent = hasKey ? T("使用你自己的 key", "Using your own key", "Đang dùng khóa cá nhân") : srv ? T("使用服务端 key", "Using the server's key", "Đang dùng khóa của máy chủ") : T("该供应商无可用 key, 请填入", "No key available for this provider, please fill one in", "Chưa có khóa cho nhà cung cấp này, vui lòng nhập khóa");
   };
 
   if (!cfg.allow_user_key) {
     const p = cfg.default_provider;
-    if (!(providers[p] || {}).server_key_set)
+    if (isCodex(p)) {
+      btn.style.display = "";
+      btn.textContent = "AI:" + p;
+      addMsg("assistant", codexStatusText(providers[p].authentication));
+    } else if (!(providers[p] || {}).server_key_set)
       addMsg("error", T("服务端未配置 API key, 且未开放用户自填 (config.yaml 的 llm.allow_user_key)。",
-        "The server has no API key configured, and user-supplied keys are disabled (config.yaml: llm.allow_user_key)."));
+        "The server has no API key configured, and user-supplied keys are disabled (config.yaml: llm.allow_user_key).", "Máy chủ chưa cấu hình khóa API và chưa cho phép nhập khóa cá nhân (config.yaml: llm.allow_user_key)."));
     return;
   }
   btn.style.display = "";
   selP.innerHTML = "";
   for (const name of Object.keys(providers)) {
     const o = document.createElement("option");
-    o.value = name; o.textContent = name;
+    o.value = name; o.textContent = isCodex(name) ? "Codex (ChatGPT)" : name;
     selP.appendChild(o);
   }
   selP.value = curProvider();
   fillModels();
-  selP.onchange = fillModels;
+  selP.onchange = () => { fillModels(); refreshUI(); };
+  $("codex-refresh").onclick = async () => {
+    const refresh = $("codex-refresh"); refresh.disabled = true;
+    try {
+      const response = await fetch(API + "/api/codex/status");
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const auth = await response.json();
+      for (const p of Object.values(providers)) if (p.requires_api_key === false) p.authentication = auth;
+    } catch (error) {
+      for (const p of Object.values(providers)) if (p.requires_api_key === false) p.authentication = { state: "unavailable" };
+    } finally { refresh.disabled = false; refreshUI(); }
+  };
   btn.onclick = () => { panel.style.display = panel.style.display === "none" ? "" : "none"; refreshUI(); };
   $("api-save").onclick = () => {
     const prefs = apiPrefs();
     prefs.provider = selP.value;
     prefs.model = selM.value;
     const v = $("api-key-input").value.trim();
-    if (v) { prefs.keys = prefs.keys || {}; prefs.keys[selP.value] = v; $("api-key-input").value = ""; }
+    if (v && !isCodex(selP.value)) { prefs.keys = prefs.keys || {}; prefs.keys[selP.value] = v; $("api-key-input").value = ""; }
     saveApiPrefs(prefs); refreshUI();
   };
   $("api-clear").onclick = () => { localStorage.removeItem("tft_api_prefs"); localStorage.removeItem("tft_api_key"); selP.value = cfg.default_provider; fillModels(); refreshUI(); };
   refreshUI();
-  if (!(providers[curProvider()] || {}).server_key_set && !userApiKey()) panel.style.display = "";
+  if (isCodex(curProvider()) || (!(providers[curProvider()] || {}).server_key_set && !userApiKey())) panel.style.display = "";
 }
 
 function setupChat() {
@@ -643,10 +699,10 @@ function setupRecognize() {
   btn.onclick = () => file.click();
   file.onchange = (e) => { const f = e.target.files[0]; if (f) recognizeShot(f, $("rec-mode").value); e.target.value = ""; };
   $("btn-vcfg").onclick = () => {
-    const url = prompt(T("视觉服务地址 (本地默认 http://localhost:8010; 分发填你的托管地址):", "Vision service URL (default http://localhost:8010; use your own hosted address if not local):"), visionAPI());
+    const url = prompt(T("视觉服务地址 (本地默认 http://localhost:8010; 分发填你的托管地址):", "Vision service URL (default http://localhost:8010; use your own hosted address if not local):", "Địa chỉ dịch vụ nhận diện (mặc định http://localhost:8010; nhập địa chỉ máy chủ nếu chạy từ xa):"), visionAPI());
     if (url === null) return;
     localStorage.setItem("vision_api", url.trim());
-    const key = prompt(T("视觉服务 API Key (没有留空):", "Vision service API key (leave blank if none):"), visionKey());
+    const key = prompt(T("视觉服务 API Key (没有留空):", "Vision service API key (leave blank if none):", "Khóa API dịch vụ nhận diện (để trống nếu không có):"), visionKey());
     if (key !== null) localStorage.setItem("vision_key", key.trim());
   };
   // 直接在网页上 Ctrl+V 粘贴截图即识别(截图软件把图放剪贴板)
@@ -664,7 +720,7 @@ function setupRecognize() {
 
 async function recognizeShot(f, mode) {
   const btn = $("btn-recognize"), old = btn.textContent;
-  btn.disabled = true; btn.textContent = T("识别中…", "Recognizing…");
+  btn.disabled = true; btn.textContent = T("识别中…", "Recognizing…", "Đang nhận diện…");
   try {
     const fd = new FormData(); fd.append("image", f); fd.append("mode", mode);
     const headers = {}; if (visionKey()) headers["X-API-Key"] = visionKey();
@@ -673,32 +729,36 @@ async function recognizeShot(f, mode) {
     const d = await r.json();
     if (d.error) throw new Error(d.error);
     applyRecognized(d.state, mode);
-    addMsg("assistant", T("📷 已识别并填入左侧局面 (核对后再发问):<br>", "📷 Recognized and filled into the board on the left (please check before asking):<br>") + recapHtml(d.state, mode));
+    addMsg("assistant", T("📷 已识别并填入左侧局面 (核对后再发问):<br>", "📷 Recognized and filled into the board on the left (please check before asking):<br>", "📷 Đã nhận diện và điền bàn đấu bên trái (hãy kiểm tra trước khi hỏi):<br>") + gameText(recapHtml(d.state, mode)));
   } catch (e) {
-    alert(T("识别失败: ", "Recognition failed: ") + e.message + T("\n视觉服务地址: ", "\nVision service URL: ") + visionAPI() + T(" (点 ⚙ 可改)", " (click ⚙ to change)"));
+    alert(T("识别失败: ", "Recognition failed: ", "Nhận diện thất bại: ") + e.message + T("\n视觉服务地址: ", "\nVision service URL: ", "\nĐịa chỉ dịch vụ nhận diện: ") + visionAPI() + T(" (点 ⚙ 可改)", " (click ⚙ to change)", " (nhấn ⚙ để thay đổi)"));
   } finally { btn.disabled = false; btn.textContent = old; }
 }
 
 function recapHtml(st, mode) {
-  const none = T("无", "none"), empty = T("空", "empty");
+  const none = T("无", "none", "không có"), empty = T("空", "empty", "trống");
   if (mode === "enemy") {
     const opp = st.opponent || {}, b = opp.board || [];
     return T(
       `敌方棋盘 · 阶段 ${st.stage || "?"} · 对手血量 ${opp.hp ?? "?"}<br>识别到 ${b.length} 个棋子: ${b.map((u) => u.unit).join(", ") || none}`,
-      `Enemy board · Stage ${st.stage || "?"} · Opponent HP ${opp.hp ?? "?"}<br>Recognized ${b.length} unit(s): ${b.map((u) => u.unit).join(", ") || none}`
+      `Enemy board · Stage ${st.stage || "?"} · Opponent HP ${opp.hp ?? "?"}<br>Recognized ${b.length} unit(s): ${b.map((u) => u.unit).join(", ") || none}`,
+      `Bàn đấu đối thủ · Vòng ${st.stage || "?"} · Máu đối thủ ${opp.hp ?? "?"}<br>Đã nhận diện ${b.length} tướng: ${b.map((u) => u.unit).join(", ") || none}`
     );
   }
   if (mode === "augment")
     return T(
       `阶段 ${st.stage || "?"} · 血量 ${st.hp ?? "?"} · 海克斯: ${(st.pending_augments || []).join(" / ") || none}`,
-      `Stage ${st.stage || "?"} · HP ${st.hp ?? "?"} · Augments: ${(st.pending_augments || []).join(" / ") || none}`
+      `Stage ${st.stage || "?"} · HP ${st.hp ?? "?"} · Augments: ${(st.pending_augments || []).join(" / ") || none}`,
+      `Vòng ${st.stage || "?"} · Máu ${st.hp ?? "?"} · Lõi nâng cấp: ${(st.pending_augments || []).join(" / ") || none}`
     );
   const shop = (st.shop || []).join(", ") || empty;
   return T(
     `阶段 ${st.stage || "?"} · 等级 ${st.level ?? "?"} · 金币 ${st.gold ?? "?"} · 血量 ${st.hp ?? "?"}<br>`
     + `场上/备战 ${(st.board || []).length + (st.bench || []).length} 个 · 商店: ${shop}`,
     `Stage ${st.stage || "?"} · Level ${st.level ?? "?"} · Gold ${st.gold ?? "?"} · HP ${st.hp ?? "?"}<br>`
-    + `Board/bench: ${(st.board || []).length + (st.bench || []).length} unit(s) · Shop: ${shop}`
+    + `Board/bench: ${(st.board || []).length + (st.bench || []).length} unit(s) · Shop: ${shop}`,
+    `Vòng ${st.stage || "?"} · Cấp ${st.level ?? "?"} · Vàng ${st.gold ?? "?"} · Máu ${st.hp ?? "?"}<br>`
+    + `Trên bàn/hàng chờ: ${(st.board || []).length + (st.bench || []).length} tướng · Cửa hàng: ${shop}`
   );
 }
 

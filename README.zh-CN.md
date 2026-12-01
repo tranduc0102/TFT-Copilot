@@ -82,15 +82,16 @@ pip install -r requirements.txt
 #    去本仓库 GitHub Releases 下载 onnx-models-*.zip, 解压到 vision/onnx/
 #    (见 vision/onnx/README.md)
 
-# 3) 配置模型服务商密钥 (agent 靠这个驱动)
-cp .env.example .env
-# 编辑 .env, 填 DEEPSEEK_API_KEY (或 ANTHROPIC_API_KEY 用 Claude)
+# 3) 使用 ChatGPT 账号登录 Codex（默认，无需 API key）
+codex login
+# 或复制 .env.example 到 .env，设置 LLM_PROVIDER=deepseek 或 claude，
+# 再填写 DEEPSEEK_API_KEY 或 ANTHROPIC_API_KEY。
 
 # 4) 运行 (一次性把主功能后端和视觉服务都起起来)
 python run.py
 ```
 
-浏览器打开 `http://localhost:8000`（手机在同一 WiFi 下用 `http://<电脑IP>:8000`）。
+浏览器打开 `http://localhost:8000`。Codex 模式仅限运行后端的电脑；其它供应商可通过局域网访问。
 
 ---
 
@@ -104,11 +105,15 @@ python run.py
 
 ---
 
-## 关于英文支持
+## 语言支持
 
-界面本身的文案（按钮/标签/提示）有 中/EN 切换（左上角 `EN`/`中` 按钮），默认跟随浏览器语言。
+界面左上角的语言下拉菜单支持 **中文 / English / Tiếng Việt（越南语）**，覆盖按钮、标签、提示、输入框占位文字及状态消息。默认跟随浏览器语言，选择会保存在浏览器 `localStorage` 中。
 
-**目前还是中文的部分**：赛季数据包（棋子/装备/海克斯名）和教练的回答内容，因为底层数据源目前是国服 locale（`config.yaml` 里的 `region: cn` / `locale: zh_cn`）。`scripts/fetch_data.py` 已经支持切换 CDragon 的其它 locale——做一份英文数据包 + 让模型用英文回答，是个合理的后续贡献方向，只是这次开源没做。
+每次对话请求会要求教练使用当前选择的语言解释建议，已有会话也可以切换语言。默认使用本机 Codex 的 ChatGPT 登录；DeepSeek/Claude 仍需配置 API key。
+
+在 AI 面板选择 **Codex (ChatGPT)** 并保存，无需填写 API key。先在本机运行 `codex login`，再点“检查登录”。仅支持在运行后端的电脑上通过 localhost 使用此模式，消耗该账号的 Codex 使用额度。模型默认跟随 Codex 配置，“深度思考”提高推理强度。连接使用临时会话和原生 TFT 查询/核验工具，不修改用户的 Codex 配置或凭据。完整安装说明见 [README.md](README.md#use-your-codex--chatgpt-account)。
+
+越南语界面会显示已翻译的全部 402 个海克斯、74 个棋子条目、36 个羁绊、138 件装备及 3 个手工维护召唤物，支持无声调搜索。选择、目标阵容板及对话中的实体名称使用相同标签；内部赛季数据、模型标签、状态及 JSON 字段保留国服规范名称，确保查询及阵容码兼容。翻译文件为 `data/packs/set18/localization.vi.json`；描述只有与当前数据包中文版本一致时才采用，避免跨版本数值混用。选择越南语不代表识别模型支持越南语游戏客户端截图。截图仍需手动上传或粘贴，不自动抓屏。
 
 ---
 
@@ -140,10 +145,11 @@ python run.py
 - `data/packs/set18/`：赛季数据包，由 `scripts/build_pack.py` 从 CDragon 构建。
 - `knowledge/general_strategy.md`：跨赛季通用策略层（手写）。
 - `knowledge/resident_pack.md`：常驻知识包（生成，进 system prompt，吃上下文缓存）。
-- `knowledge/meta_comps.md`：Meta 梯度层（`scripts/fetch_meta.py` 生成）。
-- 按需知识：后端根据局面注入相关实体详情；模型也可用 `lookup_details`/`verify_comp` 工具自查。
+- `knowledge/meta_comps.md`：Meta 阵容分组摘要（`scripts/update_data.py` 生成）。
+- `data/packs/set18/meta_raw.json`：tactics.tools 统计与 MetaTFT 专家海克斯梯度/常见装备，保留各自筛选、样本数和时间，不混算不同来源。
+- 按需知识：后端根据局面注入实体详情；模型可用 `lookup_meta`、`lookup_details` 和 `verify_comp` 查询及核验。
 
-**版本更新后**：依次跑 `scripts/fetch_data.py` → `scripts/build_pack.py` → `scripts/build_search_index.py`（以及 `scripts/fetch_meta.py` 更新 Meta 层）即可跟上版本改动。[`skills/tft-update/SKILL.md`](skills/tft-update/SKILL.md) 把这一整套流程逐步写清楚了，包括怎么核对结果（比如揪出"注册了但实际不在当前投放池"的装备）。如果你用 [Claude Code](https://claude.com/claude-code)，把这个文件夹放进你的 `.claude/skills/` 目录，就能变成一个可以直接跑的 `/tft-update` 命令；不用 Claude Code 的话照着它手动走一遍，或者直接跑脚本也一样。
+**版本更新后**：先运行 `python scripts/update_data.py --dry-run` 检查，再运行 `python scripts/update_data.py`，然后重启后端。更新器在暂存目录检查赛季、patch、队列、段位、时效、数值、映射、阵容码和越南语翻译；通过后才写入，写失败回滚，启动时校验文件哈希。详情见 `update_report.json` 与 `version.json`。tactics.tools 当前提供 5 个主要阵容分组；MetaTFT 梯度是专家意见，不是胜率，且梯度源没有明确 patch/段位。旧 `fetch_meta.py` 与 `skills/tft-update/` 是原国服/tftable 流程，不用于当前全球统计快照。
 
 ---
 

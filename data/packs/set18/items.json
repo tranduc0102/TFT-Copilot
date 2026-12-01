@@ -956,8 +956,8 @@
   },
   {
    "name": "碎舰者",
-   "apiName": "TFT9_Item_OrnnHullbreaker",
-   "desc": "战斗开始时：如果邻格内没有己方弈子，获得400生命值、10%物理加成和10%法术加成。",
+   "apiName": "DA_Artifact_Hullcrusher",
+   "desc": "",
    "composition": [],
    "traits": [],
    "unique": false,

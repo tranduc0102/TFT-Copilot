@@ -1,0 +1,202 @@
+{
+ "patch": "18.7",
+ "set": 18,
+ "updated_at": "2026-12-01T03:12:55.438428+00:00",
+ "champion_changes": [],
+ "champions_with_changed_stats": [
+  "韦鲁斯",
+  "崔丝塔娜",
+  "易",
+  "深红锋喙鸟",
+  "赫卡里姆",
+  "雷恩加尔",
+  "黛安娜",
+  "绯红印记树怪",
+  "塔里克",
+  "拉露恩",
+  "艾希",
+  "茂凯"
+ ],
+ "counts": {
+  "champions": 74,
+  "augments": 402,
+  "items": 138,
+  "comps": 5,
+  "unit_stats": 74,
+  "item_stats": 126,
+  "augment_tiers": 251
+ },
+ "restored_items": [],
+ "unmapped_optional": [
+  "augment:DA_18_FloraFatalisAugmentPlus",
+  "augment:DA_18_GoodForSomethingI",
+  "augment:DA_18_RivalsAugmentPlus",
+  "augment:DA_CursedCrown",
+  "augment:DA_DoubleTrouble",
+  "augment:DA_Lineup",
+  "augment:DA_NestingDolls",
+  "augment:DA_NestingDollsPlus",
+  "augment:DA_NestingDollsPlusPlus",
+  "augment:DA_PandorasItemsII",
+  "augment:DA_StarringUp",
+  "augment:DA_SubscriptionService",
+  "unit:DA_Gromp18_AD",
+  "unit:Meep",
+  "unit:TFT18_SprykinSummonMelee"
+ ],
+ "entity_changes": {
+  "unit": {
+   "added": [],
+   "removed": []
+  },
+  "trait": {
+   "added": [],
+   "removed": []
+  },
+  "item": {
+   "added": [],
+   "removed": []
+  },
+  "augment": {
+   "added": [
+    "潘朵拉的装备 II+",
+    "潘朵拉的装备 II++"
+   ],
+   "removed": [
+    "弈子套娃",
+    "金鳞精粹"
+   ]
+  }
+ },
+ "stat_changes": [
+  {
+   "name": "韦鲁斯",
+   "display_name": "Varus",
+   "stats": {
+    "as": {
+     "old": 0.7,
+     "new": 0.75
+    },
+    "mana": {
+     "old": "30/120",
+     "new": "20/110"
+    }
+   }
+  },
+  {
+   "name": "崔丝塔娜",
+   "display_name": "Tristana",
+   "stats": {
+    "mana": {
+     "old": "0/60",
+     "new": "0/50"
+    }
+   }
+  },
+  {
+   "name": "易",
+   "display_name": "Master Yi",
+   "stats": {
+    "ad": {
+     "old": 65.0,
+     "new": 63.0
+    }
+   }
+  },
+  {
+   "name": "深红锋喙鸟",
+   "display_name": "Chim Mẹ",
+   "stats": {
+    "ad": {
+     "old": 55.0,
+     "new": 60.0
+    }
+   }
+  },
+  {
+   "name": "赫卡里姆",
+   "display_name": "Hecarim",
+   "stats": {
+    "mana": {
+     "old": "30/110",
+     "new": "50/110"
+    }
+   }
+  },
+  {
+   "name": "雷恩加尔",
+   "display_name": "Rengar",
+   "stats": {
+    "as": {
+     "old": 0.8,
+     "new": 0.75
+    }
+   }
+  },
+  {
+   "name": "黛安娜",
+   "display_name": "Diana",
+   "stats": {
+    "mana": {
+     "old": "0/30",
+     "new": "0/40"
+    }
+   }
+  },
+  {
+   "name": "绯红印记树怪",
+   "display_name": "Bụi Gai Đỏ",
+   "stats": {
+    "ad": {
+     "old": 115.0,
+     "new": 120.0
+    }
+   }
+  },
+  {
+   "name": "塔里克",
+   "display_name": "Taric",
+   "stats": {
+    "armor": {
+     "old": 65.0,
+     "new": 70.0
+    },
+    "mr": {
+     "old": 65.0,
+     "new": 70.0
+    }
+   }
+  },
+  {
+   "name": "拉露恩",
+   "display_name": "Alune",
+   "stats": {
+    "as": {
+     "old": 0.8,
+     "new": 0.85
+    }
+   }
+  },
+  {
+   "name": "艾希",
+   "display_name": "Ashe",
+   "stats": {
+    "mana": {
+     "old": "20/80",
+     "new": "0/80"
+    }
+   }
+  },
+  {
+   "name": "茂凯",
+   "display_name": "Maokai",
+   "stats": {
+    "mana": {
+     "old": "30/90",
+     "new": "30/100"
+    }
+   }
+  }
+ ],
+ "excluded_other_season_count": 95
+}

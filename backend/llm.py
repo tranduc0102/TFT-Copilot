@@ -8,6 +8,11 @@ import os
 
 TOOL_DEFS = [
     {
+        "name": "lookup_meta",
+        "description": "Look up cached current-patch comps, unit/item statistics and expert augment tiers. Call before a meta-based recommendation. Pass canonical or Vietnamese names, or an empty list for the overview. Source, patch, rank and sample sizes accompany the results.",
+        "parameters": {"type": "object", "properties": {"names": {"type": "array", "items": {"type": "string"}}}, "required": ["names"]},
+    },
+    {
         "name": "lookup_details",
         "description": "查询本赛季棋子/羁绊/装备/海克斯的详细数据(数值、技能、合成、效果)。支持中文名和常见简称(如 剑圣/女警/金身), 可一次查多个。",
         "parameters": {
@@ -32,7 +37,7 @@ TOOL_DEFS = [
     },
 ]
 
-TOOL_LABELS = {"lookup_details": "查询", "verify_comp": "核验阵容"}
+TOOL_LABELS = {"lookup_details": "查询", "verify_comp": "核验阵容", "lookup_meta": "Meta"}
 
 
 def _tool_brief(name: str, args: dict) -> str:
@@ -182,10 +187,18 @@ def make_client(cfg: dict, provider: str | None = None, api_key: str | None = No
     env_model = os.environ.get(f"{pname.upper()}_MODEL")
     if env_model:
         pcfg["model"] = env_model
+    if pcfg.get("kind") == "codex" and model == "default" and env_model:
+        model = None
     if model:
-        if model not in (pcfg.get("models") or [model]):
+        available = pcfg.get("models") or [model]
+        if pcfg.get("kind") == "codex" and env_model:
+            available = [*available, env_model]
+        if model not in available:
             raise RuntimeError(f"模型 {model} 不在 {pname} 的可选列表中")
         pcfg["model"] = model
+    if pcfg.get("kind") == "codex":
+        from backend.codex_client import CodexClient
+        return CodexClient(pcfg, model=pcfg["model"])
     if pcfg.get("kind") == "anthropic":
         return AnthropicClient(pcfg, api_key=api_key, model=pcfg["model"])
     return OpenAICompatClient(pcfg, api_key=api_key, model=pcfg["model"])

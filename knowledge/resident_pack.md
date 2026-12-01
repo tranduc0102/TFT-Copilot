@@ -1,4 +1,4 @@
-# S18 赛季数据速查 (数据版本: 2026-09-15)
+# S18 赛季数据速查 (数据版本: 2026-12-01 / 18.7)
 
 ## 棋子一览 (名字|费用|羁绊)
 卡尔玛|1费|灵魂莲华/法师
@@ -101,7 +101,7 @@
 ### 狂战士 (2/4/6)
 【狂战士】们获得@Omnivamp*100@%全能吸血。此外，【狂战士】们造成额外伤害，对低于@EnemyHealthThreshold*100@%生命值的单位们翻倍。(@MinUnits@) @BonusDamagePercentBase*100@%额外伤害(@MinUnits@) @BonusDamagePercentBase*100@%额外伤害(@MinUnits@) @BonusDamagePercentBase*100@%额外伤害
 ### 猎人 (2/3/4/5)
-【猎人】获得物理加成。如果1个【猎人】在@HunterDuration@秒内没有切换过目标，他们获得@DamageAmp*100@%伤害增幅。(@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@%
+【猎人】获得物理加成。如果1个【猎人】在@HunterDuration@秒内没有切换过目标，其获得@DamageAmp*100@%伤害增幅。(@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@%
 ### 神谕 (2/3/4/5)
 你的队伍获得法力回复，【神谕】获得更多。(@MinUnits@) @TeamManaRegen@ | @InvokerManaBonus@ (@MinUnits@) @TeamManaRegen@ | @InvokerManaBonus@ (@MinUnits@) @TeamManaRegen@ | @InvokerManaBonus@ (@MinUnits@) @TeamManaRegen@ | @InvokerManaBonus@
 ### 约德尔人和朋友 (3/5/7)

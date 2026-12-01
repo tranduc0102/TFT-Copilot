@@ -293,7 +293,7 @@
     "style": 4,
     "variables": {
      "DamageAmp": 0.07000000029802322,
-     "Durability": 0.06999999284744263
+     "Durability": 0.050000011920928955
     }
    }
   ],
@@ -323,7 +323,7 @@
     "minUnits": 3,
     "style": 3,
     "variables": {
-     "AbilityPower": 0.10000000149011612,
+     "AbilityPower": 0.11999999731779099,
      "AttackSpeed": 0.10000002384185791
     }
    },
@@ -331,7 +331,7 @@
     "minUnits": 4,
     "style": 3,
     "variables": {
-     "AbilityPower": 0.14000000059604645,
+     "AbilityPower": 0.1599999964237213,
      "AttackSpeed": 0.13999998569488525
     }
    },
@@ -339,7 +339,7 @@
     "minUnits": 5,
     "style": 5,
     "variables": {
-     "AbilityPower": 0.18000000715255737,
+     "AbilityPower": 0.20000000298023224,
      "AttackSpeed": 0.1799999475479126
     }
    }
@@ -458,7 +458,7 @@
     "minUnits": 7,
     "style": 5,
     "variables": {
-     "ADAP": 0.44999998807907104,
+     "ADAP": 0.550000011920929,
      "BonusHealth": 0.10000002384185791
     }
    },
@@ -466,7 +466,7 @@
     "minUnits": 9,
     "style": 5,
     "variables": {
-     "ADAP": 0.5,
+     "ADAP": 0.6499999761581421,
      "BonusHealth": 0.10000002384185791
     }
    },
@@ -520,7 +520,7 @@
  {
   "name": "猎人",
   "apiName": "DA_18_Hunter",
-  "desc": "【猎人】获得物理加成。如果1个【猎人】在@HunterDuration@秒内没有切换过目标，他们获得@DamageAmp*100@%伤害增幅。(@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@%",
+  "desc": "【猎人】获得物理加成。如果1个【猎人】在@HunterDuration@秒内没有切换过目标，其获得@DamageAmp*100@%伤害增幅。(@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@% (@MinUnits@) @HunterAD*100@%",
   "thresholds": [
    2,
    3,
@@ -633,8 +633,8 @@
     "minUnits": 7,
     "style": 5,
     "variables": {
-     "AttackSpeedIncrease": 0.4500000476837158,
-     "HealthIncrease": 0.4500000476837158
+     "AttackSpeedIncrease": 0.5499999523162842,
+     "HealthIncrease": 0.5499999523162842
     }
    }
   ],
@@ -661,7 +661,7 @@
     "minUnits": 2,
     "style": 5,
     "variables": {
-     "PercentHeal": 0.07999999821186066
+     "PercentHeal": 0.07000000029802322
     }
    }
   ],
@@ -715,8 +715,8 @@
     "minUnits": 2,
     "style": 1,
     "variables": {
-     "ADAP": 5.0,
-     "Heal": 2.5,
+     "ADAP": 4.5,
+     "Heal": 3.0,
      "HealThreshold": 0.5
     }
    },
@@ -724,8 +724,8 @@
     "minUnits": 4,
     "style": 5,
     "variables": {
-     "ADAP": 8.0,
-     "Heal": 4.0,
+     "ADAP": 7.0,
+     "Heal": 5.0,
      "HealThreshold": 0.5
     }
    }
@@ -833,7 +833,7 @@
     "minUnits": 4,
     "style": 3,
     "variables": {
-     "ASperAttack": 0.09000003337860107,
+     "ASperAttack": 0.0700000524520874,
      "MaxStacks": 10.0
     }
    },
@@ -841,7 +841,7 @@
     "minUnits": 5,
     "style": 5,
     "variables": {
-     "ASperAttack": 0.1499999761581421,
+     "ASperAttack": 0.10000002384185791,
      "MaxStacks": 10.0
     }
    }
@@ -1060,7 +1060,7 @@
     "style": 5,
     "variables": {
      "Health": 600.0,
-     "StatMultiplier": 0.6000000238418579
+     "StatMultiplier": 0.5
     }
    }
   ],
@@ -1079,7 +1079,7 @@
     "minUnits": null,
     "style": 1,
     "variables": {
-     "DelaySeconds": 10.0
+     "DelaySeconds": 8.0
     }
    }
   ],

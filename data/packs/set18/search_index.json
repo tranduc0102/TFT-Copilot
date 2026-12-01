@@ -1012,10 +1012,6 @@
 "yilei",
 "yl"
 ],
-"弈子套娃": [
-"yizitaowa",
-"yztw"
-],
 "弈子配送": [
 "yizipeisong",
 "yzps"
@@ -1798,6 +1794,14 @@
 "潘朵拉的装备 II": [
 "panduoladezhuangbei ii",
 "pdldzb ii"
+],
+"潘朵拉的装备 II+": [
+"panduoladezhuangbei ii+",
+"pdldzb ii+"
+],
+"潘朵拉的装备 II++": [
+"panduoladezhuangbei ii++",
+"pdldzb ii++"
 ],
 "潘朵拉的装备 III": [
 "panduoladezhuangbei iii",
@@ -2729,10 +2733,6 @@
 "金霖龙": [
 "jinlinlong",
 "jll"
-],
-"金鳞精粹": [
-"jinlinjingcui",
-"jljc"
 ],
 "金鳞精萃": [
 "jinlinjingcui",

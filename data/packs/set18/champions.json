@@ -74,7 +74,7 @@
    "护卫"
   ],
   "ability_name": "风箱炎息",
-  "ability_desc": "主动：获得持续@ShieldDuration@秒的@ShieldCalc1@护盾值，并对一个锥形范围内的敌人造成@MagicDamageCalc1@魔法伤害。 任务：每场玩家对战，【奥恩】将已格挡的伤害储存为【锻炉能量】，在3星时翻倍。他每次获得足够的【锻炉能量】时，就会获得1个【神器锻造器】。（锻造能量：@Stack@ / @GenericCalc1@）",
+  "ability_desc": "主动：获得持续@ShieldDuration@秒的@ShieldCalc1@护盾值，并对一个锥形范围内的敌人造成@MagicDamageCalc1@魔法伤害。 任务：每场玩家对战，【奥恩】将已格挡的伤害储存为【锻炉能量】，在3星时提升@DamageTaken3StarScalar@。他每次获得足够的【锻炉能量】时，就会获得1个【神器锻造器】。（锻炉能量：@Stack@ / @GenericCalc1@）",
   "stats": {
    "hp": 700.0,
    "ad": 40.0,
@@ -303,10 +303,10 @@
   "stats": {
    "hp": 500.0,
    "ad": 40.0,
-   "as": 0.7,
+   "as": 0.75,
    "armor": 25.0,
    "mr": 25.0,
-   "mana": "30/120",
+   "mana": "20/110",
    "range": 4.0
   },
   "icon": "assets/characters/tft18_varus/skins/base/images/tft18_varus_splash_tile_9.tex",
@@ -681,7 +681,7 @@
    "as": 0.75,
    "armor": 35.0,
    "mr": 35.0,
-   "mana": "0/60",
+   "mana": "0/50",
    "range": 4.0
   },
   "icon": "assets/characters/tft18_tristana/skins/base/images/tft18_tristana_splash_tile_61.tex",
@@ -721,7 +721,7 @@
   "ability_desc": "被动：每第三次攻击为双重打击。参与击杀时，获得爆发性的移动速度。 【魔战士】：双重打击提供@AttackSpeedCalc1@可叠加的攻击速度。 【魔战士】：双重打击会造成额外伤害并提供治疗。",
   "stats": {
    "hp": 850.0,
-   "ad": 65.0,
+   "ad": 63.0,
    "as": 0.8,
    "armor": 55.0,
    "mr": 55.0,
@@ -744,7 +744,7 @@
   "ability_desc": "在附近召唤4只不可被选取的【小锋喙鸟】，持续@GenericCalc1@秒。每次【深红锋喙鸟】攻击时，【小锋喙鸟】也会攻击同一敌人，造成@PhysicalDamageCalc1@物理伤害。 橙霸符：造成物理伤害时会使敌人的护甲降低@ArmorReduc@。",
   "stats": {
    "hp": 650.0,
-   "ad": 55.0,
+   "ad": 60.0,
    "as": 0.75,
    "armor": 35.0,
    "mr": 35.0,
@@ -763,7 +763,7 @@
    "主宰"
   ],
   "ability_name": "狂怒之拳",
-  "ability_desc": "被动：攻击时，回复@HealthCalc1@ 生命值。 主动：发出一声原始怒吼，从而回复@HealthCalc3@ 生命值。然后获得@SpellAS@攻击速度、@SpellDurability@伤害减免和控制免疫效果，持续@SpellDuration@秒。",
+  "ability_desc": "被动：攻击时，回复@HealthCalc1@生命值。 主动：发出一声原始怒吼，从而回复@HealthCalc3@生命值。然后获得@SpellAS@攻击速度、@SpellDurability@伤害减免和不可阻挡效果，持续@SpellDuration@秒。",
   "stats": {
    "hp": 1100.0,
    "ad": 45.0,
@@ -815,7 +815,7 @@
    "as": 0.65,
    "armor": 50.0,
    "mr": 50.0,
-   "mana": "30/110",
+   "mana": "50/110",
    "range": 1.0
   },
   "icon": "assets/characters/tft18_hecarim/skins/base/images/tft18_hecarim_splash_tile_5.tex",
@@ -878,7 +878,7 @@
   "stats": {
    "hp": 900.0,
    "ad": 60.0,
-   "as": 0.8,
+   "as": 0.75,
    "armor": 55.0,
    "mr": 55.0,
    "mana": "10/50",
@@ -904,7 +904,7 @@
    "as": 0.8,
    "armor": 50.0,
    "mr": 50.0,
-   "mana": "0/30",
+   "mana": "0/40",
    "range": 1.0
   },
   "icon": "assets/characters/tft18_diana/skins/base/images/tft18_diana_splash_tile_0.tex",
@@ -919,7 +919,7 @@
    "裁决使"
   ],
   "ability_name": "森林疾风",
-  "ability_desc": "闪烁远离当前目标，对其造成@PhysicalDamageCalc1@物理伤害，并获得@AttackSpeedCalc1@攻击速度。 每第四次施放时，会消耗来自【自然之怒】的攻击速度，并释放一道贯穿最大的敌群的震波来造成@PhysicalDamageCalc2@物理伤害，它每穿过一个敌人就会降低@DamageReductionPerHit@伤害(最低为@MinDamagePercent@)。",
+  "ability_desc": "闪烁远离当前目标，对其造成@PhysicalDamageCalc1@物理伤害，并获得@AttackSpeedCalc1@攻击速度。 每第四次施放时，会消耗来自【森林疾风】的攻击速度，并释放一道贯穿最大的敌群的震波来造成@PhysicalDamageCalc2@物理伤害，它每穿过一个敌人就会降低@DamageReductionPerHit@伤害(最低为@MinDamagePercent@)。",
   "stats": {
    "hp": 850.0,
    "ad": 45.0,
@@ -1098,7 +1098,7 @@
   "ability_desc": "被动：当目标阵亡时，跃至下个目标，从而造成@PhysicalDamageCalc1@ 物理伤害。 主动：获得持续@Duration@秒的@FrenzyADPercent@物理加成。在此期间，无视@GenericCalc1@ 护甲。 红霸符：攻击@BurnAmount@%灼烧敌人并治疗【绯红印记树怪】@TraitMaxHealthHeal@最大生命值。",
   "stats": {
    "hp": 1100.0,
-   "ad": 115.0,
+   "ad": 120.0,
    "as": 0.55,
    "armor": 65.0,
    "mr": 65.0,
@@ -1255,8 +1255,8 @@
    "hp": 1300.0,
    "ad": 55.0,
    "as": 0.75,
-   "armor": 65.0,
-   "mr": 65.0,
+   "armor": 70.0,
+   "mr": 70.0,
    "mana": "0/65",
    "range": 1.0
   },
@@ -1271,7 +1271,7 @@
    "赏金猎人"
   ],
   "ability_name": "冷血追命",
-  "ability_desc": "被动：对距离内的随机敌人进行攻击并对其施加一层流血效果，在@BleedDuration@秒里持续造成共@PhysicalDamageCalc1@物理伤害。每次攻击还有@GenericCalc1@几率造成@SpinningAxeDamageRatio@额外物理伤害并转而施加@SpinningAxeBleedStacks@层流血效果。 主动：朝流血层数最多的敌人投掷两把巨斧。对被命中的敌人造成@PhysicalDamageCalc3@物理伤害并消耗他们的流血效果，即刻造成剩余伤害。然后巨斧返回，对被命中的敌人造成@GenericCalc2@物理伤害。",
+  "ability_desc": "被动：对距离内的随机敌人进行攻击并对其施加一层流血效果，在@BleedDuration@秒里持续造成共@PhysicalDamageCalc1@物理伤害。每次攻击有@GenericCalc1@几率造成@SpinningAxeDamageRatio@额外物理伤害并转而施加@SpinningAxeBleedStacks@层流血。 主动：朝流血层数最多的敌人投掷两把巨斧。对被命中的敌人造成@PhysicalDamageCalc3@物理伤害并消耗他们的流血效果，即刻造成剩余伤害。巨斧随后返回，对命中的敌人造成@GenericCalc2@物理伤害。如果没有命中任何敌人，则返还@ManaRefund@的法力值花费。",
   "stats": {
    "hp": 900.0,
    "ad": 48.0,
@@ -1360,7 +1360,7 @@
    "自然之力！大元素使"
   ],
   "ability_name": "终极闪光",
-  "ability_desc": "被动：施放时，所有与【拉克丝】拥有同一羁绊的己方弈子获得@ManaCalc1@法力值。 主动：向敌人最多的那条直线发射一道激光，造成@MagicDamageCalc1@魔法伤害，每命中一个敌人，该伤害衰减@DamageReductionPerUnit@(最低为@MinimumFalloffDamageRatio@)。 【日蚀骑士】加成：每登场1名不同的3星弈子，就会造成@SolarBonusDamagePer3StarRadio@额外伤害。",
+  "ability_desc": "被动：施放时，所有与【拉克丝】拥有同一羁绊的己方弈子获得@ManaCalc1@法力值。 主动：向敌人最多的那条直线发射一道激光，造成@MagicDamageCalc1@魔法伤害，每命中一个敌人，该伤害衰减@DamageReductionPerUnit@(最低为@MinimumFalloffDamageRatio@)。 【日蚀骑士】加成：造成@SolarBonusDamageRatio@额外伤害。每登场1名不同的3星弈子，就会造成@SolarBonusDamagePer3StarRadio@额外伤害。",
   "stats": {
    "hp": 900.0,
    "ad": 40.0,
@@ -1549,7 +1549,7 @@
   "stats": {
    "hp": 900.0,
    "ad": 40.0,
-   "as": 0.8,
+   "as": 0.85,
    "armor": 45.0,
    "mr": 45.0,
    "mana": "0/35",
@@ -1590,14 +1590,14 @@
    "猎人"
   ],
   "ability_name": "灵魂裂隙",
-  "ability_desc": "沿敌人最多的那条直线发射一支箭矢，造成@PhysicalDamageCalc1@物理伤害，这个伤害每命中一个敌人就会衰减@DamageFalloffPerEnemy@(最低为@MinDamagePercent@)。 这支箭矢会留下一道持续@RiftDuration@秒的痕迹，对其中的敌人每秒造成@PhysicalDamageCalc2@+@MaxHealthDamagePerSecond@最大生命值物理伤害，并施加@ChillPercent@%缓速效果。 缓速：降低攻击速度",
+  "ability_desc": "沿敌人最多的那条直线发射一支箭矢，造成@PhysicalDamageCalc1@物理伤害，这个伤害每命中一个敌人就会衰减@DamageFalloffPerEnemy@(最低为@MinDamagePercent@)。如果没有命中任何敌人，则返还@ManaRefund@的法力值花费。 这支箭矢会留下一道持续@RiftDuration@秒的痕迹，对其中的敌人每秒造成@PhysicalDamageCalc2@+@MaxHealthDamagePerSecond@最大生命值物理伤害，并施加@ChillPercent@%缓速效果。 缓速：降低攻击速度",
   "stats": {
    "hp": 900.0,
    "ad": 75.0,
    "as": 0.8,
    "armor": 45.0,
    "mr": 45.0,
-   "mana": "20/80",
+   "mana": "0/80",
    "range": 6.0
   },
   "icon": "assets/characters/tft18_ashe/skins/base/images/tft18_ashe_splash_tile_76.tex",
@@ -1640,7 +1640,7 @@
    "as": 0.65,
    "armor": 60.0,
    "mr": 60.0,
-   "mana": "30/90",
+   "mana": "30/100",
    "range": 1.0
   },
   "icon": "assets/characters/tft18_maokai/skins/base/images/tft18_maokai_splash_tile_0.tex",

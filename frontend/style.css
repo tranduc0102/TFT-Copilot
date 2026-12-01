@@ -10,9 +10,10 @@ body { background: var(--bg); color: var(--text); font: 14px/1.5 "PingFang SC", 
 #input-pane { flex: 1.15; overflow-y: auto; background: var(--panel); border-radius: 10px; padding: 10px; min-width: 0; }
 #chat-pane { flex: 1; display: flex; flex-direction: column; background: var(--panel); border-radius: 10px; padding: 10px; min-width: 0; }
 
-.pane-head { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.pane-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .pane-head b { color: var(--accent); font-size: 15px; }
 #data-version, #sess-label { color: var(--dim); font-size: 12px; margin-left: auto; }
+.data-info { color: var(--dim); font-size: 11px; margin: 4px 0 8px; }
 
 section { margin-bottom: 14px; background: var(--panel2); border-radius: 8px; padding: 8px 10px; }
 .sec-title { font-weight: 600; color: var(--accent2); margin-bottom: 6px; }
@@ -73,6 +74,11 @@ button.active { background: var(--accent); color: #000; border-color: var(--acce
 .btile.tier金 { border-bottom: 2px solid #e0b34a; }
 .btile.tier彩 { border-bottom: 2px solid transparent;
   border-image: linear-gradient(90deg, #e05aa9, #4a9ac8, #5ac87a) 1; }
+.btile { width: 104px; }
+.btile span:not(.qmark) {
+  white-space: normal; display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; min-height: 2.4em;
+}
 .btile { position: relative; }
 .btile .qmark {
   position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; line-height: 16px;

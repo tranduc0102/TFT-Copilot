@@ -4,14 +4,17 @@
 (手机访问用电脑局域网 IP:8000)
 """
 import json
+import ipaddress
 import os
 import re
 import time
 import uuid
 from pathlib import Path
+from typing import Literal
+from urllib.parse import urlparse
 
 import yaml
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -19,6 +22,7 @@ from pydantic import BaseModel
 
 from backend.knowledge import Knowledge, render_state, diff_state
 from backend.llm import make_client
+from backend.codex_client import codex_status
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -48,6 +52,8 @@ app = FastAPI(title="TFT Copilot")
 # 允许任意前端跨源调用(全 API 化)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 KN = Knowledge(CFG.get("set", 18))
+_vi_file = ROOT / "data" / "packs" / f"set{CFG.get('set', 18)}" / "localization.vi.json"
+VI_LOCALIZATION = json.loads(_vi_file.read_text(encoding="utf-8")) if _vi_file.exists() else {}
 _clients: dict = {}
 
 
@@ -55,7 +61,31 @@ def default_provider() -> str:
     return os.environ.get("LLM_PROVIDER") or CFG["llm"]["provider"]
 
 
-def provider_info() -> dict:
+def _loopback(host: str | None) -> bool:
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host or "").is_loopback
+    except ValueError:
+        return False
+
+
+def local_codex_request(request: Request) -> bool:
+    origin = request.headers.get("origin")
+    try:
+        return (bool(request.client) and _loopback(request.client.host)
+                and _loopback(request.url.hostname)
+                and (not origin or _loopback(urlparse(origin).hostname)))
+    except ValueError:
+        return False
+
+
+def require_local_codex(request: Request):
+    if not local_codex_request(request):
+        raise HTTPException(403, "Codex uses this computer's ChatGPT login. Open TFT Copilot at http://localhost:8000 on this computer.")
+
+
+def provider_info(request: Request) -> dict:
     """给前端: 各供应商的可选模型、默认模型、服务端是否有 key"""
     out = {}
     for name, pcfg in CFG["llm"]["providers"].items():
@@ -63,7 +93,12 @@ def provider_info() -> dict:
             "models": pcfg.get("models") or [pcfg["model"]],
             "default_model": os.environ.get(f"{name.upper()}_MODEL") or pcfg["model"],
             "server_key_set": bool(os.environ.get(pcfg.get("api_key_env", ""), "")),
+            "requires_api_key": pcfg.get("kind") != "codex",
         }
+        if pcfg.get("kind") == "codex":
+            out[name]["models"] = list(dict.fromkeys([out[name]["default_model"], *out[name]["models"]]))
+            out[name]["authentication"] = codex_status() if local_codex_request(request) else {
+                "installed": False, "authenticated": False, "state": "local_only"}
     return out
 
 
@@ -133,6 +168,21 @@ ACTIONS = {
 }
 
 
+RESPONSE_LANGUAGES = {"zh": "Simplified Chinese", "en": "English", "vi": "Vietnamese (Tiếng Việt)"}
+
+
+def apply_response_language(s: dict, language: str):
+    # Update one system message so a language change also works in existing sessions.
+    # Keep canonical entity names intact for tools, trait checks and team codes.
+    s["messages"][0]["content"] = (
+        KN.system_prompt() + BOARD_PROTOCOL
+        + f"\n\nResponse language: {RESPONSE_LANGUAGES[language]}. "
+        "Write all coaching explanations in this language. Keep unit, item, trait and augment "
+        "names exactly as supplied in the season data, including tool arguments and JSON values. "
+        "Keep the JSON protocol keys unchanged."
+    )
+
+
 class ChatReq(BaseModel):
     session_id: str | None = None
     state: dict | None = None
@@ -142,6 +192,7 @@ class ChatReq(BaseModel):
     api_key: str | None = None
     provider: str | None = None
     model: str | None = None
+    language: Literal["zh", "en", "vi"] = "zh"
 
 
 # ---------------- 接口 ----------------
@@ -154,14 +205,21 @@ def api_new_session():
 
 
 @app.post("/api/chat")
-def api_chat(req: ChatReq):
+def api_chat(req: ChatReq, request: Request):
+    selected = req.provider if ALLOW_USER_KEY and req.provider else default_provider()
+    if CFG["llm"]["providers"].get(selected, {}).get("kind") == "codex":
+        require_local_codex(request)
     s = load_session(req.session_id) if req.session_id else None
     if s is None:
         s = new_session()
+    apply_response_language(s, req.language)
 
     # 组装本轮 user 消息: 状态变化 + 全量状态 + 按需知识 + 指令/问题
     parts = []
     if req.state:
+        unknown = sorted({n for n in KN.entities_in_state(req.state) if n not in KN.index and n not in KN.alias})
+        if unknown:
+            parts.append("These saved entities are not in the current data pack. Ask the player to check them; do not invent current effects: " + ", ".join(unknown))
         d = diff_state(s["last_state"], req.state)
         if d:
             parts.append(d)
@@ -200,7 +258,14 @@ def api_chat(req: ChatReq):
     return StreamingResponse(gen(), media_type="text/event-stream")
 
 
+@app.get("/api/codex/status")
+def api_codex_status(request: Request):
+    require_local_codex(request)
+    return codex_status(refresh=True)
+
+
 TOOL_HANDLERS = {
+    "lookup_meta": lambda args: KN.lookup_meta(args.get("names") or []),
     "lookup_details": lambda args: KN.lookup(args.get("names") or []),
     "verify_comp": lambda args: KN.analyze_comp(args.get("units") or [], args.get("emblems") or []),
 }
@@ -245,26 +310,30 @@ def icon_url(path: str) -> str:
 
 
 @app.get("/api/data")
-def api_data():
-    champs = [{"name": c["name"], "cost": c["cost"], "traits": c["traits"], "icon": icon_url(c["icon"]),
+def api_data(request: Request):
+    champs = [{"name": c["name"], "apiName": c["apiName"], "cost": c["cost"], "traits": c["traits"], "icon": icon_url(c["icon"]),
                **({"forms": c["forms"], "all_traits": c["all_traits"]} if c.get("forms") else {}),
                **({"form_of": c["form_of"]} if c.get("form_of") else {})}
               for c in KN.champions]
-    items = {cat: [{"name": i["name"], "icon": icon_url(i["icon"]),
+    items = {cat: [{"name": i["name"], "apiName": i["apiName"], "icon": icon_url(i["icon"]),
                     "composition": i.get("composition", []), "desc": i["desc"][:80]}
                    for i in arr]
              for cat, arr in KN.items.items()}
-    augs = [{"name": a["name"], "icon": icon_url(a["icon"]), "desc": a["desc"][:80],
+    augs = [{"name": a["name"], "apiName": a["apiName"], "icon": icon_url(a["icon"]), "desc": a["desc"][:80],
              "tier": a.get("tier"), "traits": a.get("traits") or []} for a in KN.augments]
     emblems = [i["name"] for i in KN.items.get("emblem", [])]
     search_file = ROOT / "data" / "packs" / f"set{CFG.get('set', 18)}" / "search_index.json"
     search = json.loads(search_file.read_text(encoding="utf-8")) if search_file.exists() else {}
     return {"version": KN.version, "champions": champs, "items": items,
+            "localization": {"vi": VI_LOCALIZATION},
+            "meta_info": {"patch": KN.meta_stats.get("patch"), "updated_at": KN.meta_stats.get("updated_at"),
+                          "sources": KN.meta_stats.get("sources", []),
+                          "counts": {key: len(KN.meta_stats.get(key, [])) for key in ["comps", "units", "items", "augment_tiers"]}},
             "augments": augs, "emblems": emblems, "search": search,
             "actions": {k: v.split("\n")[0][:20] for k, v in ACTIONS.items()},
             "config": {"allow_user_key": ALLOW_USER_KEY,
                        "default_provider": default_provider(),
-                       "providers": provider_info()}}
+                       "providers": provider_info(request)}}
 
 
 # ---------------- 前端 ----------------
@@ -283,7 +352,7 @@ def index():
             status_code=404)
     # 给 app.js/style.css 附上按文件修改时间的版本号, 改了前端刷新就能拿到最新(免手动清缓存)
     html = (ROOT / "frontend" / "index.html").read_text(encoding="utf-8")
-    for f in ("app.js", "style.css"):
+    for f in ("app.js", "i18n.js", "game-data.js", "style.css"):
         mt = int((ROOT / "frontend" / f).stat().st_mtime)
         html = html.replace(f'/static/{f}"', f'/static/{f}?v={mt}"')
     return HTMLResponse(html)

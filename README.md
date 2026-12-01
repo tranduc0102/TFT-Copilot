@@ -82,15 +82,31 @@ pip install -r requirements.txt
 #    download the onnx-models-*.zip from this repo's GitHub Releases,
 #    extract it into vision/onnx/ (see vision/onnx/README.md)
 
-# 3) configure your model provider key (this is what powers the agent)
-cp .env.example .env
-# edit .env and set DEEPSEEK_API_KEY (or ANTHROPIC_API_KEY for Claude)
+# 3) sign in to Codex with ChatGPT (the default provider; no API key)
+codex login
+# Alternatively, copy .env.example to .env, set LLM_PROVIDER=deepseek or claude,
+# and configure DEEPSEEK_API_KEY or ANTHROPIC_API_KEY.
 
 # 4) run it (starts both the backend and the vision service)
 python run.py
 ```
 
 Open `http://localhost:8000` in your browser (or `http://<your-LAN-ip>:8000` from your phone on the same network).
+
+### Use your Codex / ChatGPT account
+
+Choose **Codex (ChatGPT)** in the AI panel, click **Save**, and check the sign-in status. The app uses the local Codex CLI's saved ChatGPT login; leave API keys out of this flow. It also detects the Codex Windows desktop app's bundled CLI. If necessary, install/update the [official Codex CLI](https://learn.chatgpt.com/docs/cli), run `codex login`, then click **Check sign-in**. You can set `TFT_CODEX_BIN` in `.env` to an explicit executable path.
+
+On Windows, after installing requirements in `.venv`:
+
+```powershell
+cd C:\UnityProject\TFT-Copilot
+.\.venv\Scripts\python.exe run.py
+```
+
+Codex follows the account and model configured in Codex (`CODEX_MODEL` can override the model). **Deep think** uses higher reasoning effort. Requests consume that account's Codex allowance. Keep the backend on `localhost` for this provider: Codex chat and sign-in checks accept only requests from this computer and a loopback website origin. LAN access from a phone is available with the other providers.
+
+The adapter uses the Codex app-server protocol with native `lookup_meta`, `lookup_details` and `verify_comp` tools. Each question receives the match history in an ephemeral thread, keeps the selected response language and board JSON protocol, and still gets server-side trait verification and team codes. It runs outside the repository, disables inherited MCP servers, shell, apps and hooks for the coaching process, and leaves your Codex configuration and saved credentials in place. Calls are limited to one at a time, 16 TFT tool calls and a configurable 180-second timeout (`timeout_seconds` in `config.yaml`). Update Codex CLI if its experimental dynamic-tool protocol changes.
 
 ---
 
@@ -104,11 +120,25 @@ See [`known_issues.md`](known_issues.md) for the current known recognition mista
 
 ---
 
-## English support
+## Language support
 
-The app's own UI chrome (buttons, labels, tooltips) has an English/中文 toggle (the `EN`/`中` button, top-left) and defaults to your browser's language.
+Use the language selector at the top of the left panel to choose **中文 / English / Tiếng Việt**. Buttons, labels, tooltips, placeholders and status messages follow this selection. The app defaults to your browser's language and remembers your choice in `localStorage`.
 
-**What's still Chinese-only right now**: the season data pack (unit/item/augment names) and the agent coach's replies, since the underlying game-data source is currently the CN-server locale (`config.yaml`: `region: cn`, `locale: zh_cn`). `scripts/fetch_data.py` already supports other CDragon locales — building an English data pack + prompting the agent to reply in English is a reasonable follow-up contribution, just not done in this release.
+Each chat request also asks the coach to explain its advice in the selected language, including when continuing an existing session. Use your signed-in Codex account, or configure a provider API key for DeepSeek/Claude.
+
+**Vietnamese game labels:** all 402 augments, 74 champion entries, 36 traits, 138 items and 3 manually maintained summons have Vietnamese display names. Search accepts Vietnamese with or without accents. Selected units/items/augments, chat entity names and target boards use the same labels; saved state, recognition labels, tool arguments and team codes retain the original canonical identifiers. Vietnamese names also work as lookup aliases. Chinese/English UI selections continue to show the original pack's Chinese game labels.
+
+The display map is in `data/packs/set18/localization.vi.json`, sourced by API ID from [CommunityDragon's Vietnamese data](https://raw.communitydragon.org/latest/cdragon/tft/vi_vn.json). Four renamed IDs have explicit aliases; one retired augment and three summons have explicitly recorded manual translations. Descriptions are accepted only when the corresponding source Chinese description matches this bundled pack, so newer patch numbers do not replace the old pack's effects. Unmatched descriptions show a Vietnamese fallback. Regenerate with `scripts/build_vi_localization.py --vi <Vietnamese JSON> --zh <Chinese JSON>`. The underlying data pack remains CN (`config.yaml`: `region: cn`, `locale: zh_cn`); this does not retrain the recognizer for Vietnamese-client screenshots.
+
+**Tiếng Việt:** Chọn **Tiếng Việt** trong danh sách ngôn ngữ phía trên bên trái. Trong bảng AI, chọn **Codex (ChatGPT)** → **Lưu**. Nếu trạng thái báo đã đăng nhập thì có thể hỏi ngay, không cần khóa API. Nếu chưa đăng nhập, chạy `codex login` trên máy này rồi nhấn **Kiểm tra đăng nhập**. Tên tướng, trang bị, tộc/hệ và lõi nâng cấp được hiển thị bằng tiếng Việt; hỗ trợ tìm kiếm không dấu. Nút **Tải ảnh lên** và thao tác dán ảnh vẫn là thủ công; ứng dụng không tự chụp màn hình.
+
+Language regression checks (no model API key required):
+
+```bash
+python -m pip install fastapi pyyaml httpx
+python -m unittest discover -s tests
+node --test tests/i18n.test.cjs tests/game-data.test.cjs
+```
 
 ---
 
@@ -120,7 +150,7 @@ Static page, served by the main backend's `GET /` (adds a cache-busting version 
 - **Search**: pinyin/initials/community nicknames all work; aliases in `data/aliases_cn.json`. An empty search box shows a browse panel (units filterable by cost/trait, items by category).
 - **Screenshot recognition**: pick a mode at the top (my board / augment pick) → 📷 upload, or `Ctrl+V` paste a clipboard screenshot directly on the page → calls the vision API → fills in the board (⚙ configures the vision service address/key).
 - **Right panel — chat coach**: quick-action buttons or free-text follow-ups; one session per game, the coach remembers the whole match. The "target comp" board stays pinned and only updates when the model's answer changes it (to save tokens); its "Team code" button copies a code you can paste in-game.
-- **API panel** (shown when `config.yaml`'s `llm.allow_user_key: true`): lets a user pick their own provider/model and paste their own key (stored in `localStorage`, takes priority over the server's key).
+- **AI panel** (shown when `config.yaml`'s `llm.allow_user_key: true`): select Codex using local ChatGPT sign-in, or select a DeepSeek/Claude model and paste a key (stored in `localStorage`, takes priority over the server's key). Codex hides the key input and offers a sign-in status check.
 
 ---
 
@@ -149,6 +179,9 @@ Everything the frontend needs on load:
 #### `POST /api/session`
 Creates a new session. Returns `{ "session_id": "MMDD-HHMMSS-xxxx" }` (optional — `/api/chat` auto-creates one if you don't pass a `session_id`).
 
+#### `GET /api/codex/status`
+Local access only. Returns `installed`, `authenticated` and `state` (`ready`, `missing_cli`, `login_required`, `other_auth` or `unavailable`). No credentials or account details are returned. `/api/data` also includes Codex's `requires_api_key: false` and `authentication` status (`local_only` for remote clients).
+
 #### `POST /api/chat` — the core chat endpoint, SSE-streamed
 Request body:
 ```jsonc
@@ -158,6 +191,7 @@ Request body:
   "action":     "recommend",// optional quick action: recommend|augment|roll|position|counter|transition
   "message":    "should I sell my Jinx for a Jhin...",  // optional free-text follow-up
   "deep":       false,      // true = "deep think" (a stronger/slower model)
+  "language":   "vi",       // optional: zh (default for API clients), en, vi
   "provider":   "deepseek", // optional, only used when allow_user_key is on
   "model":      "…",        // optional
   "api_key":    "sk-…"      // optional, your own key
@@ -215,10 +249,24 @@ See `vision/API.md` for the full endpoint reference (`/api/recognize`, etc.) and
 - `data/packs/set18/`: season data pack (units/traits/items/augments/portals JSON + a pinyin search index), built by `scripts/build_pack.py` from CDragon.
 - `knowledge/general_strategy.md`: hand-written, cross-season strategy layer.
 - `knowledge/resident_pack.md`: generated, goes into the system prompt (benefits from prompt caching).
-- `knowledge/meta_comps.md`: meta-tier layer, generated by `scripts/fetch_meta.py`.
-- On-demand knowledge: the backend injects relevant entity details based on the current board; the model can also self-query via the `lookup_details`/`verify_comp` tools.
+- `knowledge/meta_comps.md`: current composition-group summary, generated by `scripts/update_data.py`.
+- `data/packs/set18/meta_raw.json`: normalized cached statistics from tactics.tools plus supplemental MetaTFT expert augment tiers / popular items. Group statistics and representative-board statistics are distinguished. Each source retains its filters and timestamp; the two sources are never averaged.
+- On-demand knowledge: the backend injects relevant entity details based on the current board; the model queries `lookup_meta`, `lookup_details` and `verify_comp`. Vietnamese names resolve to canonical entities. Missing meta records are explicit.
 
-**After a game patch**: re-run the data pipeline (`scripts/fetch_data.py` → `scripts/build_pack.py` → `scripts/build_search_index.py`, and `scripts/fetch_meta.py` for the meta layer) to pick up balance changes. [`skills/tft-update/SKILL.md`](skills/tft-update/SKILL.md) documents this whole flow step by step, including how to sanity-check the results (e.g. catching items that are registered but not actually in the current drop pool). If you use [Claude Code](https://claude.com/claude-code), drop that folder into your `.claude/skills/` directory and it becomes a runnable `/tft-update` command; otherwise just follow it manually or run the scripts directly.
+**After a game patch**, use the complete updater and restart the backend:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/update_data.py --dry-run
+.\.venv\Scripts\python.exe -X utf8 scripts/update_data.py
+```
+
+It fetches CDragon Chinese/Vietnamese data and team-planner codes, tactics.tools comps/units/items, and MetaTFT popular items/expert augment tiers. It validates season, patch agreement, queue, rank filters, freshness, metric ranges, entity IDs, team codes and Vietnamese coverage in a temporary staging directory. The current tactics.tools composition page supplies five main groups; this is not an exhaustive list of viable boards. MetaTFT's expert-tier feed supplies the season but does not state an exact patch or rank for those ratings. Current item-feed patch metadata is checked against tactics.tools.
+
+Runtime files are published only after validation, with rollback on a failed write and the version marker last. Checksums detect an incomplete or modified bundle on startup. A failed download or schema change leaves the existing data intact. Source URLs, snapshot hashes, timestamps and filters are in `version.json`; changes, optional unmapped IDs and season exclusions are in `update_report.json`. Other-season IDs and optional unknown entities are excluded rather than guessed. Legacy pool exclusions are retained unless positive game observations prove availability; lack of observations alone does not prove an item is unavailable. Old selected names retain display translations but are flagged as unknown to the model when absent from the new pack.
+
+The older `fetch_data.py` / `build_pack.py` / `fetch_meta.py` and `skills/tft-update/` describe the original CN/tftable workflow. Use `update_data.py` for this global statistics snapshot so generated files and checksums stay consistent. Updates are manual; chatting reads the local snapshot and does not fetch either statistics site.
+
+**Tiếng Việt:** Giao diện hiển thị patch và nguồn thống kê. Để cập nhật lần sau, chạy lệnh `scripts/update_data.py` trong môi trường `.venv`, rồi khởi động lại `run.py`. Thống kê chính dùng Ranked, Kim Cương+ toàn cầu; bảng lõi MetaTFT là đánh giá của chuyên gia, không phải tỷ lệ thắng. Xem `data/packs/set18/update_report.json` để biết thay đổi và dữ liệu đã loại khỏi lần cập nhật.
 
 ---
 
@@ -226,7 +274,7 @@ See `vision/API.md` for the full endpoint reference (`/api/recognize`, etc.) and
 
 - `set` / `region` / `locale`: season / server / language for the data source.
 - `persist_sessions`: `false` keeps sessions in memory only (not written to `data/sessions/`); saves disk, loses chat history on restart (the board state in the browser is unaffected either way).
-- `llm.provider` / `allow_user_key` / `providers`: default provider, whether users may supply their own key, and the selectable models per provider (DeepSeek via an OpenAI-compatible API, Claude via the official Anthropic SDK).
+- `llm.provider` / `allow_user_key` / `providers`: default provider, provider/model selection and optional user keys (Codex via local ChatGPT sign-in, DeepSeek via an OpenAI-compatible API, Claude via the official Anthropic SDK).
 
 ---
 
@@ -236,7 +284,7 @@ See `vision/API.md` for the full endpoint reference (`/api/recognize`, etc.) and
 backend/        main backend (FastAPI + agent + knowledge)
 frontend/       static frontend (HTML/JS/CSS)
 vision/         vision recognition service (local CV/OCR + onnx models) + hud/ submodule
-scripts/        data pipeline (fetch_data, build_pack, build_search_index, fetch_meta, check_pool)
+scripts/        validated updater (update_data); extraction, localization and legacy CN scripts
 data/packs/     season data pack     data/vision_dataset/  vision runtime protocol/region files
 knowledge/      strategy / resident / meta knowledge layers
 skills/tft-update/   season data-update flow (usable standalone, or as a Claude Code skill)

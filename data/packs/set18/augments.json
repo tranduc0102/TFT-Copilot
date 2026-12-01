@@ -27,7 +27,7 @@
   "name": "DD街区",
   "apiName": "DA_TradeSector",
   "tier": "金",
-  "desc": "每回合获得1次免费商店刷新。获得2金币。",
+  "desc": "每回合获得1次商店刷新。获得2金币。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/trade2.tex"
  },
@@ -35,7 +35,7 @@
   "name": "DD街区+",
   "apiName": "DA_TradeSectorPlus",
   "tier": "金",
-  "desc": "每回合获得1次免费商店刷新。获得@NumGoldPlus@金币。",
+  "desc": "每回合获得1次商店刷新。获得@NumGoldPlus@金币。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/trade2.tex"
  },
@@ -81,9 +81,9 @@
  },
  {
   "name": "一，二，五！",
-  "apiName": "DA_18_OneTwoFive",
+  "apiName": "DA_OneTwoFive",
   "tier": "银",
-  "desc": "获得1件随机基础装备、2金币和1个随机5费弈子。",
+  "desc": "获得1件随机基础装备、2金币和1个随机5费弈子",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/one-two-five-i.tex"
  },
@@ -643,7 +643,7 @@
   "name": "可大可小",
   "apiName": "DA_Min_Max",
   "tier": "彩",
-  "desc": "获得1个【金制拆卸器】和4件随机基础装备。",
+  "desc": "获得1个【金制拆卸器】、4件随机基础装备和4金币。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/minmax_iii.tex"
  },
@@ -795,7 +795,7 @@
   "name": "大买特买",
   "apiName": "DA_ShoppingSpree",
   "tier": "彩",
-  "desc": "在你升级时，获得相当于你等级数+1的免费商店刷新次数。获得6金币。",
+  "desc": "在你升级时，获得相当于你等级数+1的商店刷新次数。获得7金币。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/silver-ticket-iii.tex"
  },
@@ -833,7 +833,7 @@
  },
  {
   "name": "大百宝袋",
-  "apiName": "DA_18_BigGrabBag",
+  "apiName": "DA_BigGrabBag",
   "tier": "金",
   "desc": "获得3件随机基础装备、2金币和1个【装备重铸器】。",
   "traits": [],
@@ -874,12 +874,12 @@
  {
   "name": "太阳的抉择",
   "apiName": "DA_18_SolarTraitAugment",
-  "tier": "金",
+  "tier": "银",
   "desc": "获得1个【蕾欧娜】、1个【凯尔】和1个【瑟庄妮】。【蕾欧娜】每回合获得70永久最大生命值，每登场1名不同的3星弈子，该加成还会提升@HealthPerThreeStar@。",
   "traits": [
    "DA_18_Solar"
   ],
-  "icon": "assets/maps/tft/icons/augments/hexcore/missing-t2.tex"
+  "icon": "assets/maps/tft/icons/augments/hexcore/missing-t1.tex"
  },
  {
   "name": "奢侈品订购",
@@ -909,9 +909,9 @@
  },
  {
   "name": "存心失利",
-  "apiName": "TFT6_Augment_CalculatedLoss",
+  "apiName": "DA_CalculatedLoss",
   "tier": "金",
-  "desc": "在你输掉战斗之后，获得2金币和1次免费的商店刷新。",
+  "desc": "在你输掉对战后，获得2金币和1次免费的商店刷新。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/calculatedloss2.tex"
  },
@@ -1023,7 +1023,7 @@
   "name": "巨化术",
   "apiName": "DA_18_FaeTraitAugment",
   "tier": "金",
-  "desc": "【花仙子】弈子的【皮克斯仙灵】体型变大，并提供50%额外物理加成和法术加成。【花仙子】弈子们立刻获得@UpfrontADAP*100@%物理加成和法术加成。获得1个【霞】和1个【洛】。",
+  "desc": "【花仙子】弈子的【皮克斯仙灵】体型变大，并提供35%额外物理加成和法术加成。【花仙子】弈子们立刻获得@UpfrontADAP*100@%物理加成和法术加成。获得1个【霞】和1个【洛】。",
   "traits": [
    "DA_18_Fae"
   ],
@@ -1110,14 +1110,6 @@
   "icon": "assets/maps/tft/icons/augments/hexcore/misfits_ii.tex"
  },
  {
-  "name": "弈子套娃",
-  "apiName": "DA_NestingDollsPlus",
-  "tier": "彩",
-  "desc": "当1个弈子在战斗中阵亡后，召唤1个降低1星的复制体，其生命值只有@HealthMultiplier*100@%。获得3次免费重随。",
-  "traits": [],
-  "icon": "assets/maps/tft/icons/augments/hexcore/missing-t3.tex"
- },
- {
   "name": "弈子配送",
   "apiName": "DA_ChampDelivery",
   "tier": "银",
@@ -1199,9 +1191,9 @@
  },
  {
   "name": "意料之中的意外",
-  "apiName": "TFT_Augment_ExpectedUnexpectedness",
+  "apiName": "DA_ExpectedUnexpectedness",
   "tier": "彩",
-  "desc": "现在以及下2个阶段开始时，投掷3个骰子。根据总点数获得各种奖励。",
+  "desc": "立刻以及下2个阶段开始时，投掷3个骰子。基于总点数获得各种奖励。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/addicted-to-rolling-iii.tex"
  },
@@ -1433,7 +1425,7 @@
   "name": "挑战者的优雅",
   "apiName": "DA_ChallengersGrace",
   "tier": "金",
-  "desc": "战斗开始时：友军获得@AttackSpeedMultiplier*100@%攻击速度，持续3秒。在参与击杀后，友军向他们的下个目标冲刺，并再次获得该加成。",
+  "desc": "战斗开始时：友军获得@AttackSpeedMultiplier*100@%攻击速度，持续4秒。在参与击杀后，友军向他们的下个目标冲刺，并再次获得该加成。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/choiceui/precisiongrace_ii.tex"
  },
@@ -1629,7 +1621,7 @@
   "name": "是我，宝贝！",
   "apiName": "DA_ItsMeBaby",
   "tier": "金",
-  "desc": "棋盘的右下角出现1顶【聚光灯】。在其中的弈子获得15%伤害增幅和15%攻击速度，并且其每参与@TakedownsPerGold@次击杀就会掉落1金币。2026【英雄联盟传奇】全球总决赛",
+  "desc": "棋盘的右下角出现1个【冠军格】。在其中的弈子获得15%伤害增幅和15%攻击速度，并且其每参与@TakedownsPerGold@次击杀就会掉落1金币。2026【英雄联盟传奇】全球总决赛",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/missing-t2.tex"
  },
@@ -1733,7 +1725,7 @@
   "name": "来个好伙计！",
   "apiName": "DA_BuildABud",
   "tier": "彩",
-  "desc": "获得1个随机@ActorLevel@星1费弈子。获得6金币。",
+  "desc": "获得1个随机@ActorLevel@星1费弈子。获得9金币。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.tex"
  },
@@ -1749,7 +1741,7 @@
   "name": "棱彩命运",
   "apiName": "DA_PrismaticDestiny",
   "tier": "彩",
-  "desc": "获得1个随机棱彩阶强化符文和4金币。",
+  "desc": "获得1个随机棱彩阶强化符文和2金币。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/prismaticdestiny_iii.tex"
  },
@@ -1773,7 +1765,7 @@
   "name": "欧米茄之怪",
   "apiName": "DA_18_RiftbeastTraitAugment",
   "tier": "金",
-  "desc": "你现在可以选择第二个被【阿尔法印记】标记的【峡谷野怪】。获得1个【峡谷迅捷蟹】、1个【绯红树怪】和1个【苍蓝哨戒】。",
+  "desc": "你现在可以选择第二个被【阿尔法印记】标记的【峡谷野怪】。【阿尔法印记】【峡谷野怪】获得8最大生命值和8%攻击速度。获得1个【峡谷迅捷蟹】、1个【绯红树怪】和1个【苍蓝哨戒】。",
   "traits": [
    "DA_Riftbeast18"
   ],
@@ -1825,7 +1817,7 @@
   "name": "水乳交融",
   "apiName": "DA_WeStickTogether",
   "tier": "彩",
-  "desc": "获得1个随机纹章和1个【成装锻造器】。与该纹章有同一羁绊的友军获得30%攻击速度。0 02025【双城之战2】全球总决赛",
+  "desc": "获得1个随机羁绊的纹章和1个【成装锻造器】。拥有该羁绊的友军获得30%攻击速度。0 02025【双城之战2】全球总决赛",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/westicktogether_iii.tex"
  },
@@ -1977,7 +1969,7 @@
   "name": "潘朵拉的备战席",
   "apiName": "DA_PandorasBench",
   "tier": "银",
-  "desc": "在每回合开始时，处在备战席最右侧3个栏位的弈子变为随机的同费用弈子。获得4金币。",
+  "desc": "在每回合开始时，处在备战席最右侧3个栏位的弈子变为随机的同费用弈子。获得1金币。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/pandoras-bench-ii.tex"
  },
@@ -2004,6 +1996,22 @@
   "desc": "回合开始时：你备战席上的装备会随机变化。获得2件随机基础装备。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/pandora2.tex"
+ },
+ {
+  "name": "潘朵拉的装备 II+",
+  "apiName": "DA_PandorasItemsIIPlus",
+  "tier": "金",
+  "desc": "回合开始时：你备战席上的装备会随机变化。获得@NumberOfComponentsII@件随机基础装备和@GoldAmountIIPlus@金币。",
+  "traits": [],
+  "icon": "assets/maps/tft/icons/augments/hexcore/missing-t2.tex"
+ },
+ {
+  "name": "潘朵拉的装备 II++",
+  "apiName": "DA_PandorasItemsIIPlusPlus",
+  "tier": "金",
+  "desc": "回合开始时：你备战席上的装备会随机变化。获得@NumberOfComponentsII@件随机基础装备和@GoldAmountIIPlusPlus@金币。",
+  "traits": [],
+  "icon": "assets/maps/tft/icons/augments/hexcore/missing-t2.tex"
  },
  {
   "name": "潘朵拉的装备 III",
@@ -2081,7 +2089,7 @@
   "name": "炽天使之拥",
   "apiName": "DA_SeraphimsStaff",
   "tier": "金",
-  "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有90%或以上的法术加成，【大天使之杖】还会为其额外提供2法力回复。",
+  "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有110%或以上的法术加成，【大天使之杖】还会为其额外提供2法力回复。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/seraphimsstaff_ii.tex"
  },
@@ -2105,7 +2113,7 @@
   "name": "烧起来",
   "apiName": "DA_18_InfernoTraitAugment",
   "tier": "银",
-  "desc": "在上场对战中造成最多伤害的【地狱火】弈子将会着火，获得@AS*100@%攻击速度。获得1个【韦鲁斯】和1个【阿卡丽】。",
+  "desc": "你的1费和2费【地狱火】弈子们获得0.2物理加成和法术加成。这些弈子中，在上场对战中造成最高伤害的那个弈子将会获得双倍此加成。获得1个【韦鲁斯】和1个【阿卡丽】。",
   "traits": [
    "DA_18_Inferno"
   ],
@@ -2251,7 +2259,7 @@
   "name": "生日聚会",
   "apiName": "TFT_Augment_BirthdayReunion",
   "tier": "金",
-  "desc": "获得1金币。在5级时，获得1个随机2星2费弈子。在7级时，获得1个【窃贼手套】。在9级时，获得1个随机2星5费弈子。2024【画中灵】全球总决赛",
+  "desc": "获得1金币。在5级时，获得1个随机2星2费弈子。在7级时，获得一个【窃贼手套】。在9级时，获得1个随机2星5费弈子。2024【画中灵】全球总决赛",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/birthdayreunion_ii.tex"
  },
@@ -2435,7 +2443,7 @@
   "name": "等待得值",
   "apiName": "DA_18_WeightTheWorth",
   "tier": "金",
-  "desc": "每当你将1个弈子升至3星时，在剩余游戏时间内的每回合都会获得1个其1星复制体。将与该弈子相同的弈子再次升至3星时，提供额外的1星复制体。获得1个【次级英雄复制器】和1个【微型英雄复制器】。",
+  "desc": "每当你将1个弈子升至3星时，在剩余游戏时间内的每回合都会获得1个其1星复制体。将与该弈子相同的弈子再次升至3星时，提供额外的1星复制体。获得1个【次级英雄复制器】。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/missing-t2.tex"
  },
@@ -2459,7 +2467,7 @@
   "name": "纵深 II",
   "apiName": "DA_VerticalityII",
   "tier": "金",
-  "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得2%物理加成、2%法术加成、2护甲和2魔法抗性。",
+  "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得2.5%物理加成、2.5%法术加成、2护甲和2魔法抗性。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/missing-t2.tex"
  },
@@ -2467,7 +2475,7 @@
   "name": "纵深 III",
   "apiName": "DA_VerticalityIII",
   "tier": "彩",
-  "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得3.5%物理加成、3.5%法术加成、3.5护甲和3.5魔法抗性。",
+  "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得4%物理加成、4%法术加成、3.5护甲和3.5魔法抗性。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/missing-t3.tex"
  },
@@ -2507,7 +2515,7 @@
   "name": "终身黄铜 II",
   "apiName": "DA_BronzeForLifeII",
   "tier": "彩",
-  "desc": "每拥有1个黄铜级羁绊，你的队伍获得2.5%伤害增幅和4护甲与魔法抗性。",
+  "desc": "每拥有1个黄铜级羁绊，你的队伍获得2.5%伤害增幅和2.5护甲与魔法抗性。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/bronzeforlife_iii.tex"
  },
@@ -2615,7 +2623,7 @@
   "name": "致命丽花",
   "apiName": "DA_18_FloraFatalisAugment",
   "tier": "金",
-  "desc": "获得1个【绝命花妖纹章】。携带该纹章的弈子从【绝命花妖】羁绊中获得双倍增益。获得3金币。",
+  "desc": "获得1个【绝命花妖纹章】。携带该纹章的弈子从【绝命花妖】羁绊中获得@ExtraEffectiveness*100@%额外加成。获得3金币。",
   "traits": [
    "DA_FloraFatalis18"
   ],
@@ -2623,7 +2631,7 @@
  },
  {
   "name": "节外生枝",
-  "apiName": "DA_18_BranchingOut",
+  "apiName": "DA_BranchingOut",
   "tier": "银",
   "desc": "获得1个随机纹章。",
   "traits": [],
@@ -2631,7 +2639,7 @@
  },
  {
   "name": "节外生枝+",
-  "apiName": "DA_18_BranchingOutPlus",
+  "apiName": "DA_BranchingOutPlus",
   "tier": "银",
   "desc": "获得1个随机纹章和1个【装备重铸器】。",
   "traits": [],
@@ -2649,7 +2657,7 @@
   "name": "英勇福袋",
   "apiName": "DA_HeroicGrabBag",
   "tier": "金",
-  "desc": "获得2个【次级英雄复制器】。获得4金币。",
+  "desc": "获得2个【次级英雄复制器】。获得6金币。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/heroic-grab-bag-ii.tex"
  },
@@ -2687,9 +2695,9 @@
  },
  {
   "name": "蔓延之根",
-  "apiName": "TFT_Augment_SpreadingRoots",
+  "apiName": "DA_SpreadingRoots",
   "tier": "金",
-  "desc": "获得2个随机纹章和1金币。",
+  "desc": "获得一个随机纹章。在3场玩家对战回合后，获得另一个。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/spreadingroots_ii.tex"
  },
@@ -2721,7 +2729,7 @@
   "name": "装备提炼",
   "apiName": "DA_BlackthornTraitAugment",
   "tier": "金",
-  "desc": "你最初4次在【黑荆棘格】内献祭1个弈子时，获得1个其携带着的随机散件的复制品。获得1个【维迦】和1个【雷克塞】。",
+  "desc": "你接下来3次在【黑荆棘格】内献祭1个弈子时，1件该弈子身上的随机基础装备会被复制给你。获得1个【阿兹尔】和1个【雷克塞】。",
   "traits": [
    "DA_18_Blackthorn"
   ],
@@ -2939,7 +2947,7 @@
   "name": "金色炊具",
   "apiName": "DA_CookingPot",
   "tier": "金",
-  "desc": "在每回合开始时，所有持有【金锅锅】或【金铲铲】装备的友军都会为最近的弈子提供60永久生命值。获得1个【金锅锅】。",
+  "desc": "在每回合开始时，所有持有【金锅锅】或【金铲铲】装备的友军都会为最近的弈子提供70永久生命值。获得1个【金锅锅】。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/cookingpot_ii.tex"
  },
@@ -2968,18 +2976,10 @@
   "icon": "assets/maps/tft/icons/augments/hexcore/thegoldendragon_ii.tex"
  },
  {
-  "name": "金鳞精粹",
+  "name": "金鳞精萃",
   "apiName": "TFT_Augment_ShimmerscaleEssence",
   "tier": "彩",
   "desc": "获得1个【大亨之铠】。在7回合内，获得1个【投机者之刃】。这些装备会在提供战斗力的同时给予金币。",
-  "traits": [],
-  "icon": "assets/maps/tft/icons/augments/hexcore/shimmerscaleessence_iii.tex"
- },
- {
-  "name": "金鳞精萃",
-  "apiName": "DA_ShimmerscaleEssence",
-  "tier": "彩",
-  "desc": "获得1个【大亨之铠】。在@NumberOfRoundsToWait@场玩家对战回合后，获得1个【投机者之刃】。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/shimmerscaleessence_iii.tex"
  },
@@ -3003,7 +3003,7 @@
   "name": "锻造器套娃",
   "apiName": "DA_NestingAnvils",
   "tier": "彩",
-  "desc": "获得1个【神器锻造器】。在你开启它之后，获得1个【基础装备锻造器】。开启这个【基础装备锻造器】后，又获得4金币。",
+  "desc": "获得1个【神器锻造器】。在你开启它之后，获得1个【基础装备锻造器】。开启这个【基础装备锻造器】后，又获得6金币。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/missing-t3.tex"
  },
@@ -3187,7 +3187,7 @@
   "name": "鲜血祭品",
   "apiName": "TFT_Augment_TheDarkinBlade",
   "tier": "金",
-  "desc": "获得1个【饮血剑】。战斗开始时：携带【饮血剑】的己方弈子失去15%生命值，但是获得一个20%生命值的护盾和12%物理加成与法术加成。",
+  "desc": "获得1个【饮血剑】。战斗开始时：携带【饮血剑】的己方弈子失去15%生命值，但是获得一个20%生命值的护盾和12%物理加成和法术加成。",
   "traits": [],
   "icon": "assets/maps/tft/icons/augments/hexcore/trailofblood_ii.tex"
  },

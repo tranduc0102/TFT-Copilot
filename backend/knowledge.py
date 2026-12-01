@@ -5,6 +5,7 @@
 """
 import json
 from pathlib import Path
+from backend.data_bundle import verify_bundle
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -13,6 +14,8 @@ class Knowledge:
     def __init__(self, set_number: int = 18):
         self.set_number = set_number
         pack = ROOT / "data" / "packs" / f"set{set_number}"
+        self.version = json.loads((pack / "version.json").read_text(encoding="utf-8"))
+        verify_bundle(ROOT, self.version)
         self.champions = json.loads((pack / "champions.json").read_text(encoding="utf-8"))
         self.traits = json.loads((pack / "traits.json").read_text(encoding="utf-8"))
         # 羁绊召唤的可放置棋子(如永恒之森植物), 非商店购买, CDragon无独立记录, 手工维护
@@ -21,7 +24,9 @@ class Knowledge:
                         if summon_file.exists() else [])
         self.items = json.loads((pack / "items.json").read_text(encoding="utf-8"))
         self.augments = json.loads((pack / "augments.json").read_text(encoding="utf-8"))
-        self.version = json.loads((pack / "version.json").read_text(encoding="utf-8"))
+        meta_raw_file = pack / "meta_raw.json"
+        snapshot = json.loads(meta_raw_file.read_text(encoding="utf-8")) if meta_raw_file.exists() else {}
+        self.meta_stats = snapshot if snapshot.get("schema_version") == 1 else {}
 
         self.general = (ROOT / "knowledge" / "general_strategy.md").read_text(encoding="utf-8")
         self.resident = (ROOT / "knowledge" / "resident_pack.md").read_text(encoding="utf-8")
@@ -54,14 +59,27 @@ class Knowledge:
                 for a in alist:
                     for t in targets:
                         self.alias.setdefault(a, []).append(t)
+        # Accept Vietnamese display names in follow-up tool lookups as aliases.
+        localization_file = pack / "localization.vi.json"
+        if localization_file.exists():
+            localized = json.loads(localization_file.read_text(encoding="utf-8"))
+            for canonical, label in localized.get("names", {}).items():
+                if canonical in self.index and canonical not in self.alias.get(label, []):
+                    self.alias.setdefault(label, []).append(canonical)
 
     # ---------- 常驻层 ----------
     def system_prompt(self) -> str:
         parts = [
-            "你是云顶之弈(TFT)实战教练, 辅助玩家在对局中做决策。玩家在国服, 当前是 S18 赛季。",
+            f"你是云顶之弈(TFT)实战教练, 辅助玩家在对局中做决策。当前是 S{self.set_number} 赛季。",
             "你只依据下面提供的当季数据推理; 训练记忆中的旧赛季数据一律不可信。"
             "需要某个棋子技能/装备/海克斯的详细数值而下文未提供时, 调用 lookup_details 工具查询。"
             "给出终局阵容前必须调用 verify_comp 工具核验羁绊档位(见下文铁律)。",
+            "Before recommending a comp, augment or item using meta statistics, call lookup_meta. "
+            "Use the supplied patch and source filters. Do not claim global statistics are VN-only or CN-only. "
+            "MetaTFT augment tiers are expert opinion, not measured win rates. "
+            "Popular items do not prove optimality. Never average different sources or filters. "
+            "Composition-group statistics cover multiple variants; distinguish them from the representative board's own statistics. "
+            "If an entity has no meta record, say data is unavailable rather than inventing a rank.",
             "", self.general, "", self.resident,
         ]
         if self.meta:
@@ -69,6 +87,24 @@ class Knowledge:
         return "\n".join(parts)
 
     # ---------- 按需层 ----------
+    def lookup_meta(self, names: list[str]) -> str:
+        if not self.meta_stats:
+            return json.dumps({"error": "Meta statistics have not been updated. Run scripts/update_data.py."})
+        meta = self.meta_stats
+        result = {key: meta[key] for key in ["set", "patch", "updated_at", "sources", "note"]}
+        resolved = {name: set(self.alias.get(name, [])) or {name} for name in names}
+        canonical = set().union(*resolved.values()) if resolved else set()
+        if not names:
+            result["comps"] = sorted(meta["comps"], key=lambda c: c["avg_placement"])[:10]
+            result["coverage"] = {key: len(meta[key]) for key in ["comps", "units", "items", "augment_tiers", "popular_items"]}
+        else:
+            for key in ["units", "items", "augment_tiers", "popular_items"]:
+                result[key] = [row for row in meta[key] if row["name"] in canonical]
+            result["comps"] = [c for c in meta["comps"] if canonical.intersection(c["team"]) or c["name"] in canonical]
+            found = {row["name"] for key in ["units", "items", "augment_tiers", "popular_items"] for row in result[key]}
+            result["no_entity_statistics"] = sorted(name for name, targets in resolved.items() if not targets.intersection(found))
+        return json.dumps(result, ensure_ascii=False)
+
     def detail_text(self, name: str) -> str | None:
         hit = self.index.get(name)
         if not hit:

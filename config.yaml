@@ -1,14 +1,19 @@
 # TFT Copilot 全局配置
-region: cn            # 数据/Meta 所属服务器: cn | euw | na (目前仅实现 cn)
+region: global        # Meta from tactics.tools + MetaTFT; source filters recorded in version.json
 set: 18               # 当前赛季 (换赛季改这里)
 locale: zh_cn
 
 persist_sessions: false  # false 时会话只存内存, 不落盘 data/sessions/ (省服务端存储; 重启后会话丢失)
 
 llm:
-  provider: deepseek            # 默认供应商 (.env 里 LLM_PROVIDER 可覆盖)
+  provider: codex               # 默认供应商 (.env 里 LLM_PROVIDER 可覆盖)
   allow_user_key: true          # true 时 GUI 显示 API 设置按钮 (自填 key + 选供应商/模型)
   providers:
+    codex:                       # Local Codex CLI, signed in with ChatGPT; no API key
+      kind: codex
+      model: default             # Use the model configured in Codex
+      models: [default]
+      timeout_seconds: 180
     deepseek:                   # OpenAI 兼容接口
       kind: openai
       base_url: https://api.deepseek.com
