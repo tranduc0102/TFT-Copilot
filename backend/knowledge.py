@@ -28,9 +28,12 @@ class Knowledge:
         snapshot = json.loads(meta_raw_file.read_text(encoding="utf-8")) if meta_raw_file.exists() else {}
         self.meta_stats = snapshot if snapshot.get("schema_version") == 1 else {}
 
-        self.general = (ROOT / "knowledge" / "general_strategy.md").read_text(encoding="utf-8")
-        self.resident = (ROOT / "knowledge" / "resident_pack.md").read_text(encoding="utf-8")
-        meta_file = ROOT / "knowledge" / "meta_comps.md"
+        def knowledge_file(name):
+            local = pack / name
+            return local if local.exists() else ROOT / 'knowledge' / name
+        self.general = knowledge_file('general_strategy.md').read_text(encoding="utf-8")
+        self.resident = knowledge_file('resident_pack.md').read_text(encoding="utf-8")
+        meta_file = knowledge_file('meta_comps.md')
         self.meta = meta_file.read_text(encoding="utf-8") if meta_file.exists() else ""
 
         # 全实体索引: name -> (kind, entry)
@@ -115,6 +118,10 @@ class Knowledge:
             def n(v):
                 return int(v) if isinstance(v, float) and v == int(v) else v
             forms = f" | 可选形态: {', '.join(e['forms'])} (各形态羁绊/技能加成不同, 需要细节可查询具体形态)" if e.get("forms") else ""
+            if e.get('unlock'):
+                forms += ' | Unlock required (source: English): ' + '; '.join(e['unlock'])
+                if e.get('unlock_level'):
+                    forms += f" | Unlock level: {e['unlock_level']}"
             return (f"[棋子]{e['name']} {e['cost']}费 {'/'.join(e['traits'])} | "
                     f"生命{n(st['hp'])} 攻击{n(st['ad'])} 攻速{st['as']} 护甲{n(st['armor'])} 魔抗{n(st['mr'])} "
                     f"蓝量{st['mana']} 射程{st['range']} | 技能[{e['ability_name']}]: {e['ability_desc']}{forms}")
@@ -162,17 +169,31 @@ class Knowledge:
         return "【相关详细数据】\n" + "\n".join(lines)
 
     # ---------- 羁绊核验 (确定性计算, 不让 LLM 心算) ----------
-    def analyze_comp(self, unit_names: list[str], emblems: list[str] | None = None) -> str:
+    def analyze_comp(self, unit_names: list[str], emblems: list[str] | None = None,
+                     stars: list[str] | None = None, emblem_stars: list[str] | None = None) -> str:
         """计算一套阵容每个羁绊的数量与激活档位, 标出溢出/未激活。
         规则: 同名棋子只计一次; 拉克丝形态为其可变羁绊提供+2计数; 纹章+1。"""
         emblems = emblems or []
+        stars, emblem_stars = stars or [], emblem_stars or []
+        unresolved = set()
+        def contribution(trait, levels, position):
+            if trait_by_name.get(trait, {}).get('apiName') != 'DA_KDA19':
+                return 1
+            level = str(levels[position]) if position < len(levels) else ''
+            if level not in ('1', '2', '3', '4'):
+                unresolved.add(trait)
+                return 0
+            return int(level)
         trait_by_name = {t["name"]: t for t in self.traits}
         trait_by_api = {t["apiName"]: t["name"] for t in self.traits if t.get("apiName")}
         counts: dict[str, int] = {}
         notes, unknown = [], []
 
         seen = set()
-        for n in unit_names:
+        exclusive = set()
+        if self.set_number >= 19:
+            notes.append('Static trait counts only; ask the player for dynamic Collab assignments. Locked units require their unlock conditions.')
+        for position, n in enumerate(unit_names):
             hit = self.index.get(n)
             if hit and hit[0] == "summon":
                 # 召唤棋子(永恒之森植物等)占位但不计入羁绊档位
@@ -190,14 +211,19 @@ class Knowledge:
                 continue
             seen.add(n)
             e = hit[1]
+            group = e.get('exclusive_group')
+            if group and group in exclusive:
+                return 'Invalid composition: mutually exclusive forms cannot be played together: ' + group
+            if group:
+                exclusive.add(group)
             for t in e["traits"]:
-                inc = 1
-                if e.get("form_of") and t != "自然之力！大元素使":
+                inc = contribution(t, stars, position)
+                if self.set_number == 18 and e.get("form_of") and t != "自然之力！大元素使":
                     inc = 2
                     notes.append(f"{n} 为 {t} 提供+2计数")
                 counts[t] = counts.get(t, 0) + inc
 
-        for emb in emblems:
+        for position, emb in enumerate(emblems):
             hit = self.index.get(emb)
             trait = None
             if hit and hit[0].startswith("item"):
@@ -208,12 +234,15 @@ class Knowledge:
             if not trait and emb.endswith("纹章") and emb[:-2] in trait_by_name:
                 trait = emb[:-2]
             if trait:
-                counts[trait] = counts.get(trait, 0) + 1
+                counts[trait] = counts.get(trait, 0) + contribution(trait, emblem_stars, position)
             else:
                 unknown.append(emb)
 
         lines, waste = [], []
         for tname, c in sorted(counts.items(), key=lambda x: -x[1]):
+            if tname in unresolved:
+                lines.append(f'{tname}: cần số sao / requires star levels; chưa xác minh / not verified')
+                continue
             t = trait_by_name.get(tname)
             if not t or not t.get("thresholds"):
                 continue
@@ -238,8 +267,11 @@ class Knowledge:
             out.append("说明: " + "; ".join(notes))
         if unknown:
             out.append("无法识别(请用官方名重试): " + ", ".join(unknown))
-        out.append("结论: " + ("存在浪费/未激活羁绊: " + ", ".join(waste) + " —— 需要调整" if waste
-                              else "所有羁绊都正好落在档位上"))
+        if unresolved:
+            out.append('Chưa thể xác minh đầy đủ / Incomplete verification: supply unit and emblem-holder star levels for K/DA.')
+        else:
+            out.append("结论: " + ("存在浪费/未激活羁绊: " + ", ".join(waste) + " —— 需要调整" if waste
+                                  else "所有羁绊都正好落在档位上"))
         return "\n".join(out)
 
     # ---------- 阵容码 (游戏内可粘贴导入) ----------

@@ -8,3 +8,4 @@ scipy                 # ndimage, used by hud_regions.py for health-bar detection
 fastapi               # vision API service
 uvicorn
 python-multipart      # multipart upload for /api/recognize
+pyyaml                # active-season config; blocks incompatible recognition models

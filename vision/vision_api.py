@@ -28,6 +28,7 @@ from fastapi import Body, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from PIL import Image
+import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -41,6 +42,15 @@ from recognize import Recognizer
 app = FastAPI(title="TFT Copilot Vision API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 REC = Recognizer()   # loaded once per process (models stay warm)
+ACTIVE_SET = yaml.safe_load((HERE.parent / 'config.yaml').read_text(encoding='utf-8')).get('set', 18)
+MODEL_SET = 18
+
+
+def require_supported_season():
+    if ACTIVE_SET != MODEL_SET:
+        raise HTTPException(status_code=409, detail={
+            'code': 'unsupported_vision_season', 'active_set': ACTIVE_SET, 'model_set': MODEL_SET,
+            'message': f'Nhận diện ảnh chỉ hỗ trợ S{MODEL_SET}. Với S{ACTIVE_SET}, hãy nhập bàn đấu thủ công.'})
 
 
 def _warmup():
@@ -80,7 +90,8 @@ def _warmup():
 
 WARM = threading.Event()        # 预热完成 (无论成功/失败, 结束即置位)
 WARMUP_MS = {}                  # {"ms": 预热总耗时}
-threading.Thread(target=_warmup, daemon=True).start()
+if ACTIVE_SET == MODEL_SET:
+    threading.Thread(target=_warmup, daemon=True).start()
 
 # Optional auth: set VISION_API_KEY to require a matching X-API-Key header
 # (useful if you expose this service beyond localhost).
@@ -151,7 +162,8 @@ def to_state(rec: dict) -> dict:
 @app.get("/api/health")
 def health():
     """ok 恒真(进程存活); warm 表示后台预热是否已结束 —— 测冷启动耗时必须等 warm=true。"""
-    return {"ok": True, "warm": WARM.is_set(), "warmup_ms": WARMUP_MS.get("ms")}
+    return {"ok": True, "warm": WARM.is_set(), "warmup_ms": WARMUP_MS.get("ms"),
+            "supported": ACTIVE_SET == MODEL_SET, "active_set": ACTIVE_SET, "model_set": MODEL_SET}
 
 
 def _config_path():
@@ -224,6 +236,7 @@ def settings_page():
 async def recognize(image: UploadFile = File(...), mode: str = Form("ally"),
                     x_api_key: str | None = Header(default=None)):
     check_key(x_api_key)
+    require_supported_season()
     data = await image.read()
     img = Image.open(io.BytesIO(data)).convert("RGB")
     if img.size != (1920, 1080):

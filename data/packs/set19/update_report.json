@@ -1,0 +1,61 @@
+{
+ "set": 19,
+ "patch": "19.1",
+ "updated_at": "2026-12-02T06:04:03.650864+00:00",
+ "counts": {
+  "champions": 94,
+  "traits": 49,
+  "augments": 357,
+  "items": 140,
+  "unlocks": 32,
+  "comps": 5,
+  "units": 94,
+  "augment_tiers": 334,
+  "popular_items": 0
+ },
+ "unmapped_optional": [
+  "augment:DA_BronzeForLifeI",
+  "augment:DA_BronzeForLifeII",
+  "augment:DA_BundleOShrooms",
+  "augment:DA_ChallengersGrace",
+  "augment:DA_ClockworkAccelerator",
+  "augment:DA_CognitiveTax",
+  "augment:DA_CognitiveTaxPlus",
+  "augment:DA_ComponentBuffet",
+  "augment:DA_DangerousDuet",
+  "augment:DA_DangerousDuetII",
+  "augment:DA_DangerousDuetIII",
+  "augment:DA_ExplosiveGrowth",
+  "augment:DA_ExplosiveGrowthPlus",
+  "augment:DA_GoingLong",
+  "augment:DA_KnowYourEnemy",
+  "augment:DA_KnowledgeDownload",
+  "augment:DA_LoadedDice",
+  "augment:DA_MaliciousMonetization",
+  "augment:DA_Retribution",
+  "augment:DA_StandUnited",
+  "augment:DA_Steamroll",
+  "augment:DA_VIPAccess",
+  "augment:DA_VIPAccessII",
+  "augment:DA_VIPAccessIIPlus",
+  "augment:DA_VIPAccessPlus",
+  "augment:DA_VIPAccessPlusPlus",
+  "item:DA_Bard19_UniqueItem",
+  "item:DA_ChaliceOfPower",
+  "item:DA_Heavenscale19_DangerousItem",
+  "item:DA_Heavenscale19_HeavenlyPrayer",
+  "item:DA_RanduinsOmen",
+  "item:DA_ZZRotPortal",
+  "item:DA_ZekesHerald"
+ ],
+ "excluded_sources": [
+  "MetaTFT item feed has a different patch; omitted"
+ ],
+ "excluded_other_season_count": 0,
+ "source": "tactics.tools public S19 catalog; no S18 models, pool overrides or recipes reused",
+ "limitations": [
+  "Image recognition model supports S18 only",
+  "Unlock conditions are supplied by the source in English",
+  "Dynamic trait assignments must be supplied by the player"
+ ]
+}

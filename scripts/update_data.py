@@ -34,7 +34,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from backend.data_bundle import text_sha256
+from backend.data_bundle import text_sha256, verify_bundle
 URLS = {
     "cdragon_zh_cn": "https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json",
     "cdragon_vi_vn": "https://raw.communitydragon.org/latest/cdragon/tft/vi_vn.json",
@@ -71,27 +71,47 @@ def fetch_source(pair):
     return name, payload, metadata
 
 
-def download_all():
+def download_all(set_number=18):
     payloads, sources = {}, {}
+    urls = dict(URLS)
+    if set_number >= 19:
+        urls = {name: url for name, url in urls.items() if not name.startswith('cdragon_') and name != 'planner'}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
-        for name, payload, metadata in executor.map(fetch_source, URLS.items()):
+        for name, payload, metadata in executor.map(fetch_source, urls.items()):
             payloads[name], sources[name] = payload, metadata
             print(f"Downloaded {name}", flush=True)
+    if set_number >= 19:
+        from scripts.tactics_pack import download
+        payloads['tactics_game'], game_sources = download(set_number)
+        sources.update(game_sources)
     return payloads, sources
 
 
 def validate_sources(data, sources, set_number):
-    for name in ["cdragon_zh_cn", "cdragon_vi_vn"]:
-        if not any(s.get("mutator") == f"TFTSet{set_number}" for s in data[name]["setData"]):
-            raise ValueError(f"{name}: requested season is absent")
+    if set_number >= 19:
+        if data['tactics_game']['season'] != set_number:
+            raise ValueError('tactics.tools: requested season is absent')
+    else:
+        for name in ["cdragon_zh_cn", "cdragon_vi_vn"]:
+            if not any(s.get("mutator") == f"TFTSet{set_number}" for s in data[name]["setData"]):
+                raise ValueError(f"{name}: requested season is absent")
     patches = {sources[name]["patch"] for name in ["tactics_comps", "tactics_units", "tactics_items"]}
     for name in ["metatft_items", "metatft_augments"]:
         if data[name].get("tft_set") != f"TFTSet{set_number}" or data[name].get("queue_id") != 1100:
+            if set_number >= 19 and name == 'metatft_items':
+                data['_exclude_metatft_items'] = 'MetaTFT item feed has a different season or queue; omitted'
+                continue
             raise ValueError(f"{name}: wrong season or queue")
     adjustment = data["metatft_items"].get("region_patch_adjustment", {})
     selected_patch = adjustment.get("selected_patch", {}).get("patch")
     global_patch = adjustment.get("global_patch", {}).get("patch")
-    if not selected_patch or selected_patch != global_patch or patches != {selected_patch}:
+    if set_number >= 19 and len(patches) == 1:
+        if patches != {selected_patch} or selected_patch != global_patch:
+            data['_exclude_metatft_items'] = 'MetaTFT item feed has a different patch; omitted'
+        selected_patch = next(iter(patches))
+        if not selected_patch.startswith(f'{set_number}.'):
+            raise ValueError('tactics.tools patch does not match requested season')
+    elif not selected_patch or selected_patch != global_patch or patches != {selected_patch}:
         raise ValueError(f"Source patches disagree: tactics={patches}, MetaTFT={selected_patch}/{global_patch}")
     apertures = [data[name]["aperture"] for name in ["tactics_comps", "tactics_units", "tactics_items"]]
     if any(a != apertures[0] for a in apertures) or apertures[0].get("queue") != 1100:
@@ -100,7 +120,8 @@ def validate_sources(data, sources, set_number):
         raise ValueError("No composition statistics returned")
     # Reject stale snapshots rather than relabeling an old cache as today's data.
     updated = [data[n]["statsData"]["lastUpdated"] for n in ["tactics_units", "tactics_items"]]
-    updated += [data[n]["updated"] / 1000 for n in ["metatft_items", "metatft_augments"]]
+    updated += [data[n]["updated"] / 1000 for n in ["metatft_items", "metatft_augments"]
+                if not (n == 'metatft_items' and data.get('_exclude_metatft_items'))]
     now = datetime.now(timezone.utc).timestamp()
     if any(not -300 <= now - timestamp < 72 * 3600 for timestamp in updated):
         raise ValueError("A source snapshot is older than 72 hours or dated in the future")
@@ -122,6 +143,8 @@ class Mapper:
             "augment": {r["apiName"]: r["name"] for r in augments},
         }
         self.unmapped = set()
+        self.casefold = {kind: {api.casefold(): name for api, name in entries.items()}
+                         for kind, entries in self.exact.items()}
         self.other_season = set()
         self.legacy = legacy or {}
         self.aliases_used = {}
@@ -142,7 +165,7 @@ class Mapper:
                 raise ValueError(f"Wrong-season unit in a required composition: {api}")
             return None
         source_api = vi_builder.ALIASES.get(api, api)
-        name = self.exact[kind].get(api) or self.raw.get(source_api)
+        name = self.exact[kind].get(api) or self.casefold[kind].get(api.casefold()) or self.raw.get(source_api)
         if name not in self.names[kind] and api in self.legacy.get(kind, {}):
             name = self.legacy[kind][api]
             if name in self.names[kind]:
@@ -211,11 +234,11 @@ def normalize_meta(data, sources, patch, set_number, mapper):
                 if not any(a["name"] == name for a in tiers):
                     tiers.append({"name": name, "tier": row["label"], "source": "MetaTFT", "kind": "expert_tier"})
     popular = []
-    for api, record in data["metatft_items"]["units"].items():
+    for api, record in ({} if data.get('_exclude_metatft_items') else data["metatft_items"]["units"]).items():
         if name := mapper.get("unit", api):
             choices = [n for r in record.get("items", [])[:5] if (n := mapper.get("item", r["itemName"]))]
             popular.append({"name": name, "items": choices, "games": record["count"], "source": "MetaTFT", "kind": "popular_items"})
-    if len(units) < 50 or len(items) < 50 or len(tiers) < 100 or len(popular) < 50:
+    if len(units) < 50 or len(items) < 50 or len(tiers) < 100 or (len(popular) < 50 and not data.get('_exclude_metatft_items')):
         raise ValueError("Insufficient mapped data; refusing a partial update")
     aperture = data["tactics_comps"]["aperture"]
     # The current page explicitly defaults to Diamond+. Do not infer unknown enums.
@@ -240,6 +263,7 @@ def normalize_meta(data, sources, patch, set_number, mapper):
             "unmapped_optional": sorted(mapper.unmapped),
             "excluded_other_season": sorted(mapper.other_season),
             "mapped_legacy_ids": mapper.aliases_used,
+            "excluded_sources": [data['_exclude_metatft_items']] if data.get('_exclude_metatft_items') else [],
             "note": "Source filters differ. Do not average their statistics. Popular items are not necessarily best items. Expert tiers are not win-rate measurements. The MetaTFT augment feed identifies the season but does not state an exact patch for its expert ratings."}
 
 
@@ -253,7 +277,8 @@ def render_meta(meta):
     for comp in sorted(meta["comps"], key=lambda c: c["avg_placement"]):
         lines += [f"## {comp['name']} (avg {comp['avg_placement']}, top4 {comp['top4_pct']}%, win {comp['win_pct']}%, n={comp['games']})",
                   "Team: " + ", ".join(comp["team"])]
-        lines += [f"Carry {c['name']}; common items: {', '.join(c['bis'])}" for c in comp["core"]]
+        lines += [(f"Carry {c['name']}; common items: {', '.join(c['bis'])}" if c['bis']
+                   else f"Carry {c['name']}; item-build data unavailable for this group.") for c in comp["core"]]
     return "\n".join(lines) + "\n"
 
 
@@ -265,6 +290,7 @@ def write_json(path, payload):
 @contextlib.contextmanager
 def builder_paths(stage, set_number):
     changes = [(pack_builder, "ROOT", stage), (pack_builder, "SET_NUMBER", set_number),
+               (pack_builder, "SET_MUTATOR", f'TFTSet{set_number}'),
                (pack_builder, "PACK_DIR", stage / f"data/packs/set{set_number}"),
                (vi_builder, "ROOT", stage), (search_builder, "PACK", stage / f"data/packs/set{set_number}"),
                (search_builder, "ALIAS_FILE", stage / "data/aliases_cn.json")]
@@ -279,6 +305,8 @@ def builder_paths(stage, set_number):
 
 
 def prepare_bundle(stage, data, sources, patch, set_number):
+    if set_number >= 19:
+        return prepare_tactics_bundle(stage, data, sources, patch, set_number)
     active = ROOT / f"data/packs/set{set_number}"
     pack = stage / f"data/packs/set{set_number}"
     pack.mkdir(parents=True)
@@ -360,10 +388,61 @@ def prepare_bundle(stage, data, sources, patch, set_number):
     return report
 
 
+def prepare_tactics_bundle(stage, data, sources, patch, set_number):
+    from scripts.tactics_pack import build
+    pack = stage / f'data/packs/set{set_number}'
+    pack.mkdir(parents=True)
+    champions, traits, items, augments, localization = build(data['tactics_game'], set_number)
+    raw = {'items': [r for group in items.values() for r in group] + augments}
+    season = {'number': set_number, 'champions': champions, 'traits': traits}
+    mapper = Mapper(raw, season, champions, traits, items, augments)
+    meta = normalize_meta(data, sources, patch, set_number, mapper)
+    for filename, payload in [('champions', champions), ('traits', traits), ('items', items),
+                              ('augments', augments), ('localization.vi', localization), ('meta_raw', meta),
+                              ('summoned_units', {'units': []})]:
+        write_json(pack / f'{filename}.json', payload)
+    built_at = datetime.now(timezone(timedelta(hours=7))).date().isoformat()
+    strategy = (ROOT / 'knowledge/general_strategy.md').read_text(encoding='utf-8')
+    strategy = strategy.replace('，拉克丝形态为其可变羁绊 +2 计数', '')
+    strategy = strategy.replace('转职纹章为对应羁绊 +1 计数', '转职纹章按当季规则计数；S19 K/DA 按携带者星级计数，其余固定羁绊 +1')
+    strategy += ('\nSeason-specific rules: Locked units require their listed unlock condition. '
+                 'Do not assume they can be bought immediately. Read unlock fields via lookup_details. '
+                 'S19 K/DA thresholds count total star levels, not champion count. '
+                 'Pass stars aligned with units, and emblem_stars aligned with emblems, to verify_comp. '
+                 'Do not count a K/DA emblem on a native K/DA champion twice. '
+                 'Other static traits count distinct champions. Akali forms are mutually exclusive. '
+                 'Collab and other dynamic traits require the player to supply their current assignments; '
+                 'verify_comp counts static traits only. Do not invent shop odds or unlock conditions.\n')
+    (pack / 'general_strategy.md').write_text(strategy, encoding='utf-8')
+    with builder_paths(stage, set_number):
+        (pack / 'resident_pack.md').write_text(pack_builder.build_resident_pack(champions, traits, items, built_at + ' / ' + patch), encoding='utf-8')
+        search_builder.main()
+    (pack / 'meta_comps.md').write_text(render_meta(meta), encoding='utf-8')
+    report = {'set': set_number, 'patch': patch, 'updated_at': utc_now(),
+              'counts': {'champions': len(champions), 'traits': len(traits), 'augments': len(augments),
+                         'items': sum(map(len, items.values())), 'unlocks': sum(bool(c['unlock']) for c in champions),
+                         **{key: len(meta[key]) for key in ['comps', 'units', 'augment_tiers', 'popular_items']}},
+              'unmapped_optional': meta['unmapped_optional'],
+              'excluded_sources': meta['excluded_sources'],
+              'excluded_other_season_count': len(meta['excluded_other_season']),
+              'source': 'tactics.tools public S19 catalog; no S18 models, pool overrides or recipes reused',
+              'limitations': ['Image recognition model supports S18 only',
+                             'Unlock conditions are supplied by the source in English',
+                             'Dynamic trait assignments must be supplied by the player']}
+    write_json(pack / 'update_report.json', report)
+    version = {'set': set_number, 'patch': patch, 'built_at': built_at, 'locale': 'zh_cn',
+               'game_data_source': 'tactics.tools', 'download_sources': sources, 'meta_sources': meta['sources'],
+               'artifacts_sha256': {p.relative_to(stage).as_posix(): text_sha256(p.read_bytes())
+                                    for p in pack.iterdir() if p.is_file()}}
+    write_json(pack / 'version.json', version)
+    verify_bundle(stage, version)
+    return report
+
+
 def publish(stage):
     targets = [p for folder in [stage / "data/packs", stage / "knowledge"] for p in folder.rglob("*") if p.is_file()]
-    targets.append(stage / "data/pool_overrides.json")
-    targets.sort(key=lambda p: p.name == "version.json")
+    targets.extend(p for p in [stage / 'data/pool_overrides.json', stage / 'config.yaml'] if p.exists())
+    targets.sort(key=lambda p: 2 if p.name == 'config.yaml' else 1 if p.name == 'version.json' else 0)
     backup = {}
     temporary_files = []
     try:
@@ -394,20 +473,25 @@ def publish(stage):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument('--set', type=int, dest='set_number', help='Build and activate this season after validation')
     args = parser.parse_args()
     config = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    set_number = config.get("set", 18)
+    set_number = args.set_number or config.get("set", 18)
     scratch = ROOT / "scratch"
     scratch.mkdir(exist_ok=True)
     lock = scratch / "data-update.lock"
     descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     try:
         os.close(descriptor)
-        data, sources = download_all()
+        data, sources = download_all(set_number)
         patch = validate_sources(data, sources, set_number)
         with tempfile.TemporaryDirectory(prefix="data-update-", dir=scratch) as temporary:
             stage = Path(temporary).resolve()
             report = prepare_bundle(stage, data, sources, patch, set_number)
+            # Activate a requested season only after the complete pack validates.
+            config_text = (ROOT / 'config.yaml').read_text(encoding='utf-8')
+            config_text = re.sub(r'^set:\s*\d+', f'set: {set_number}', config_text, flags=re.M)
+            (stage / 'config.yaml').write_text(config_text, encoding='utf-8')
             if not args.dry_run:
                 publish(stage)
             write_json(scratch / "last-data-update-report.json", report)

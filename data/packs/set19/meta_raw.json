@@ -1,0 +1,4965 @@
+{
+ "schema_version": 1,
+ "set": 19,
+ "patch": "19.1",
+ "updated_at": "2026-12-02T06:04:03.501545+00:00",
+ "sources": [
+  {
+   "name": "tactics.tools",
+   "url": "https://tactics.tools/team-compositions",
+   "patch": "19.1",
+   "rank": "Diamond+",
+   "queue": "Ranked",
+   "region": "global",
+   "client_patch_id": {
+    "_0": 16240
+   },
+   "games": 17450,
+   "composition_samples": 9860,
+   "updated_at": "2026-12-02T05:52:14+00:00"
+  },
+  {
+   "name": "MetaTFT",
+   "url": "https://www.metatft.com/augments",
+   "patch": "19.1",
+   "rank": "not specified by source",
+   "queue": "Ranked",
+   "region": "global",
+   "augment_rating": "expert tier list, not measured win rate",
+   "augment_patch": "not specified by source; season only",
+   "author": "META Spencer",
+   "updated_at": "2026-12-02T06:02:43.935000+00:00"
+  }
+ ],
+ "comps": [
+  {
+   "id": "tactics-1",
+   "name": "烈娜塔·戈拉斯克 / 内瑟斯",
+   "games": 113,
+   "avg_placement": 3.8921,
+   "top4_pct": 67.26,
+   "win_pct": 7.96,
+   "team": [
+    "莉莉娅",
+    "贾克斯",
+    "内瑟斯",
+    "烈娜塔·戈拉斯克",
+    "奎桑提",
+    "提伯斯",
+    "盖伦",
+    "蕾欧娜"
+   ],
+   "core": [
+    {
+     "name": "烈娜塔·戈拉斯克",
+     "bis": []
+    },
+    {
+     "name": "内瑟斯",
+     "bis": []
+    },
+    {
+     "name": "贾克斯",
+     "bis": []
+    },
+    {
+     "name": "蕾欧娜",
+     "bis": []
+    }
+   ],
+   "team_code": "0241340744A423411433401412000000TFTSet19",
+   "source": "tactics.tools",
+   "scope": "composition_group",
+   "representative_board_games": 31,
+   "representative_board_avg_placement": 3.6561
+  },
+  {
+   "id": "tactics-2",
+   "name": "玛尔扎哈 / 拉露恩",
+   "games": 224,
+   "avg_placement": 3.9532,
+   "top4_pct": 62.05,
+   "win_pct": 10.27,
+   "team": [
+    "妮蔻",
+    "拉克丝",
+    "阿木木",
+    "布隆",
+    "艾克",
+    "玛尔扎哈",
+    "拉露恩",
+    "蒙多医生"
+   ],
+   "core": [
+    {
+     "name": "玛尔扎哈",
+     "bis": [
+      "珠光护手",
+      "海克斯科技枪刃",
+      "强袭者的链枷"
+     ]
+    },
+    {
+     "name": "拉露恩",
+     "bis": []
+    },
+    {
+     "name": "艾克",
+     "bis": [
+      "石像鬼石板甲"
+     ]
+    },
+    {
+     "name": "布隆",
+     "bis": []
+    }
+   ],
+   "team_code": "0241C4173EF3F63FC4183EE3FB000000TFTSet19",
+   "source": "tactics.tools",
+   "scope": "composition_group",
+   "representative_board_games": 14,
+   "representative_board_avg_placement": 3.2949
+  },
+  {
+   "id": "tactics-3",
+   "name": "雷克顿 / 艾希",
+   "games": 77,
+   "avg_placement": 4.1701,
+   "top4_pct": 57.14,
+   "win_pct": 6.49,
+   "team": [
+    "艾希",
+    "贾克斯",
+    "雷克顿",
+    "巴德",
+    "加里奥",
+    "奎桑提",
+    "扎克",
+    "蔚"
+   ],
+   "core": [
+    {
+     "name": "雷克顿",
+     "bis": []
+    },
+    {
+     "name": "艾希",
+     "bis": []
+    },
+    {
+     "name": "扎克",
+     "bis": []
+    },
+    {
+     "name": "贾克斯",
+     "bis": []
+    }
+   ],
+   "team_code": "023F24074243F4400411442438000000TFTSet19",
+   "source": "tactics.tools",
+   "scope": "composition_group",
+   "representative_board_games": 17,
+   "representative_board_avg_placement": 2.8616
+  },
+  {
+   "id": "tactics-4",
+   "name": "古拉加斯 / 妮蔻",
+   "games": 206,
+   "avg_placement": 4.2532,
+   "top4_pct": 53.4,
+   "win_pct": 14.08,
+   "team": [
+    "莉莉娅",
+    "妮蔻",
+    "古拉加斯",
+    "萨勒芬妮",
+    "艾克",
+    "伊芙琳",
+    "蕾欧娜",
+    "阿卡丽 (K/DA)"
+   ],
+   "core": [
+    {
+     "name": "古拉加斯",
+     "bis": [
+      "石像鬼石板甲"
+     ]
+    },
+    {
+     "name": "妮蔻",
+     "bis": [
+      "珠光护手",
+      "朔极之矛"
+     ]
+    },
+    {
+     "name": "萨勒芬妮",
+     "bis": [
+      "虚空之杖"
+     ]
+    },
+    {
+     "name": "阿卡丽 (K/DA)",
+     "bis": []
+    }
+   ],
+   "team_code": "0241341C4034273FC3FE4123EC000000TFTSet19",
+   "source": "tactics.tools",
+   "scope": "composition_group",
+   "representative_board_games": 25,
+   "representative_board_avg_placement": 3.6242
+  },
+  {
+   "id": "tactics-5",
+   "name": "佛耶戈 / 阿木木",
+   "games": 174,
+   "avg_placement": 4.297,
+   "top4_pct": 52.3,
+   "win_pct": 10.34,
+   "team": [
+    "凯隐",
+    "卡蜜尔",
+    "阿木木",
+    "贝蕾亚",
+    "佛耶戈",
+    "盖伦",
+    "亚索",
+    "永恩"
+   ],
+   "core": [
+    {
+     "name": "佛耶戈",
+     "bis": [
+      "无尽之刃",
+      "正义之手"
+     ]
+    },
+    {
+     "name": "阿木木",
+     "bis": [
+      "石像鬼石板甲"
+     ]
+    },
+    {
+     "name": "贝蕾亚",
+     "bis": []
+    },
+    {
+     "name": "亚索",
+     "bis": []
+    }
+   ],
+   "team_code": "0240E3F83EF3F743940143D43E000000TFTSet19",
+   "source": "tactics.tools",
+   "scope": "composition_group",
+   "representative_board_games": 66,
+   "representative_board_avg_placement": 4.5
+  }
+ ],
+ "units": [
+  {
+   "name": "伊芙琳",
+   "games": 1122,
+   "avg_placement": 4.42,
+   "top4_pct": 50.71,
+   "win_pct": 15.42,
+   "top_items": [
+    "强袭者的链枷",
+    "巨人杀手",
+    "纳什之牙",
+    "灭世者的死亡之帽",
+    "夜之锋刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "芸阿娜",
+   "games": 405,
+   "avg_placement": 5.32,
+   "top4_pct": 32.84,
+   "win_pct": 8.4,
+   "top_items": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "艾克",
+   "games": 1869,
+   "avg_placement": 4.47,
+   "top4_pct": 50.35,
+   "win_pct": 13.06,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "洛",
+   "games": 619,
+   "avg_placement": 2.05,
+   "top4_pct": 94.67,
+   "win_pct": 41.68,
+   "top_items": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "烬",
+   "games": 1832,
+   "avg_placement": 4.45,
+   "top4_pct": 50.66,
+   "win_pct": 12.66,
+   "top_items": [
+    "最后的轻语",
+    "无尽之刃",
+    "强袭者的链枷",
+    "海克斯科技枪刃",
+    "红霸符"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "阿木木",
+   "games": 775,
+   "avg_placement": 4.41,
+   "top4_pct": 53.16,
+   "win_pct": 11.35,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "巴德",
+   "games": 2442,
+   "avg_placement": 4.71,
+   "top4_pct": 45.86,
+   "win_pct": 13.6,
+   "top_items": [
+    "强袭者的链枷",
+    "纳什之牙",
+    "最后的轻语",
+    "灭世者的死亡之帽",
+    "红霸符"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "佛耶戈",
+   "games": 2181,
+   "avg_placement": 4.51,
+   "top4_pct": 49.79,
+   "win_pct": 11.51,
+   "top_items": [
+    "强袭者的链枷",
+    "无尽之刃",
+    "夜之锋刃",
+    "最后的轻语",
+    "斯特拉克的挑战护手"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "莉莉娅",
+   "games": 1769,
+   "avg_placement": 4.53,
+   "top4_pct": 49.41,
+   "win_pct": 14.02,
+   "top_items": [
+    "饮血剑",
+    "泰坦的坚决",
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "赛娜",
+   "games": 436,
+   "avg_placement": 5.42,
+   "top4_pct": 33.03,
+   "win_pct": 7.34,
+   "top_items": [
+    "鬼索的狂暴之刃",
+    "红霸符",
+    "巨人杀手",
+    "朔极之矛",
+    "无尽之刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "努努和威朗普",
+   "games": 1951,
+   "avg_placement": 3.96,
+   "top4_pct": 58.74,
+   "win_pct": 21.48,
+   "top_items": [
+    "红霸符",
+    "虚空之杖",
+    "饮血剑",
+    "灭世者的死亡之帽",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "艾希",
+   "games": 416,
+   "avg_placement": 4.57,
+   "top4_pct": 48.32,
+   "win_pct": 5.77,
+   "top_items": [
+    "红霸符",
+    "最后的轻语",
+    "无尽之刃",
+    "海妖之怒",
+    "鬼索的狂暴之刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "布隆",
+   "games": 3151,
+   "avg_placement": 4.33,
+   "top4_pct": 53.7,
+   "win_pct": 12.57,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "伊莉丝",
+   "games": 1230,
+   "avg_placement": 4.8,
+   "top4_pct": 43.66,
+   "win_pct": 8.86,
+   "top_items": [
+    "强袭者的链枷",
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "李青",
+   "games": 436,
+   "avg_placement": 3.8,
+   "top4_pct": 62.16,
+   "win_pct": 21.79,
+   "top_items": [
+    "泰坦的坚决",
+    "饮血剑",
+    "夜之锋刃",
+    "斯特拉克的挑战护手"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "孙悟空",
+   "games": 670,
+   "avg_placement": 4.65,
+   "top4_pct": 45.52,
+   "win_pct": 14.33,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "阿卡丽 (K/DA)",
+   "games": 679,
+   "avg_placement": 3.71,
+   "top4_pct": 63.77,
+   "win_pct": 21.06,
+   "top_items": [
+    "最后的轻语",
+    "红霸符",
+    "斯特拉克的挑战护手",
+    "饮血剑",
+    "夜之锋刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "辛德拉",
+   "games": 650,
+   "avg_placement": 4.52,
+   "top4_pct": 49.08,
+   "win_pct": 9.54,
+   "top_items": [
+    "朔极之矛"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "可酷伯",
+   "games": 1159,
+   "avg_placement": 4.32,
+   "top4_pct": 52.55,
+   "win_pct": 17.08,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "加里奥",
+   "games": 7056,
+   "avg_placement": 4.38,
+   "top4_pct": 52.07,
+   "win_pct": 14.34,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "蕾欧娜",
+   "games": 5428,
+   "avg_placement": 4.31,
+   "top4_pct": 53.08,
+   "win_pct": 16.1,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "派克",
+   "games": 2037,
+   "avg_placement": 4.26,
+   "top4_pct": 54.88,
+   "win_pct": 11.63,
+   "top_items": [
+    "斯特拉克的挑战护手",
+    "强袭者的链枷",
+    "夜之锋刃",
+    "饮血剑",
+    "最后的轻语"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "盖伦",
+   "games": 2628,
+   "avg_placement": 4.06,
+   "top4_pct": 58.45,
+   "win_pct": 17.16,
+   "top_items": [
+    "斯特拉克的挑战护手",
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "史密奇",
+   "games": 2712,
+   "avg_placement": 2.91,
+   "top4_pct": 80.2,
+   "win_pct": 28.87,
+   "top_items": [
+    "饮血剑",
+    "巨人杀手",
+    "泰坦的坚决",
+    "夜之锋刃",
+    "斯特拉克的挑战护手"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "雷克顿",
+   "games": 1135,
+   "avg_placement": 4.61,
+   "top4_pct": 48.55,
+   "win_pct": 8.55,
+   "top_items": [
+    "无尽之刃",
+    "斯特拉克的挑战护手",
+    "饮血剑",
+    "泰坦的坚决"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "贾克斯",
+   "games": 2061,
+   "avg_placement": 4.51,
+   "top4_pct": 50.17,
+   "win_pct": 15.14,
+   "top_items": [
+    "朔极之矛",
+    "泰坦的坚决",
+    "饮血剑",
+    "夜之锋刃",
+    "鬼索的狂暴之刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "扎克",
+   "games": 1664,
+   "avg_placement": 4.24,
+   "top4_pct": 55.83,
+   "win_pct": 11.12,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "泽丽",
+   "games": 1873,
+   "avg_placement": 4.19,
+   "top4_pct": 54.67,
+   "win_pct": 18.85,
+   "top_items": [
+    "巨人杀手",
+    "海克斯科技枪刃",
+    "红霸符",
+    "强袭者的链枷",
+    "朔极之矛"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "蒙多医生",
+   "games": 3035,
+   "avg_placement": 4.07,
+   "top4_pct": 57.46,
+   "win_pct": 19.74,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "亚索",
+   "games": 744,
+   "avg_placement": 4.57,
+   "top4_pct": 50.27,
+   "win_pct": 8.6,
+   "top_items": [
+    "巨人杀手",
+    "夜之锋刃",
+    "最后的轻语",
+    "斯特拉克的挑战护手",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "迦娜",
+   "games": 546,
+   "avg_placement": 4.38,
+   "top4_pct": 50.92,
+   "win_pct": 17.03,
+   "top_items": [
+    "虚空之杖",
+    "朔极之矛",
+    "灭世者的死亡之帽"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "娑娜",
+   "games": 372,
+   "avg_placement": 2.19,
+   "top4_pct": 87.63,
+   "win_pct": 56.18,
+   "top_items": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "锤石",
+   "games": 1730,
+   "avg_placement": 4.45,
+   "top4_pct": 50.4,
+   "win_pct": 13.12,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "内瑟斯",
+   "games": 2391,
+   "avg_placement": 4.55,
+   "top4_pct": 48.93,
+   "win_pct": 12.13,
+   "top_items": [
+    "狂徒铠甲",
+    "泰坦的坚决"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "卢锡安",
+   "games": 3953,
+   "avg_placement": 4.45,
+   "top4_pct": 50.8,
+   "win_pct": 12.65,
+   "top_items": [
+    "红霸符",
+    "朔极之矛",
+    "最后的轻语",
+    "海妖之怒",
+    "巨人杀手"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "厄斐琉斯",
+   "games": 512,
+   "avg_placement": 4.37,
+   "top4_pct": 53.71,
+   "win_pct": 9.57,
+   "top_items": [
+    "鬼索的狂暴之刃",
+    "无尽之刃",
+    "海妖之怒",
+    "巨人杀手",
+    "强袭者的链枷"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "萨勒芬妮",
+   "games": 1546,
+   "avg_placement": 4.12,
+   "top4_pct": 56.99,
+   "win_pct": 19.66,
+   "top_items": [
+    "虚空之杖",
+    "红霸符",
+    "纳什之牙",
+    "灭世者的死亡之帽",
+    "朔极之矛"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "莫德凯撒",
+   "games": 601,
+   "avg_placement": 4.15,
+   "top4_pct": 56.24,
+   "win_pct": 9.82,
+   "top_items": [
+    "饮血剑",
+    "夜之锋刃",
+    "巨人杀手",
+    "鬼索的狂暴之刃",
+    "灭世者的死亡之帽"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "奇亚娜",
+   "games": 390,
+   "avg_placement": 5.22,
+   "top4_pct": 37.18,
+   "win_pct": 11.28,
+   "top_items": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "莎弥拉",
+   "games": 721,
+   "avg_placement": 4.97,
+   "top4_pct": 42.16,
+   "win_pct": 9.85,
+   "top_items": [
+    "朔极之矛",
+    "无尽之刃",
+    "最后的轻语"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "奎桑提",
+   "games": 4870,
+   "avg_placement": 4.48,
+   "top4_pct": 50.08,
+   "win_pct": 12.9,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "弗拉基米尔",
+   "games": 2046,
+   "avg_placement": 4.35,
+   "top4_pct": 52.44,
+   "win_pct": 14.08,
+   "top_items": [
+    "红霸符",
+    "灭世者的死亡之帽",
+    "朔极之矛",
+    "海克斯科技枪刃",
+    "巨人杀手"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "阿利斯塔",
+   "games": 466,
+   "avg_placement": 4.74,
+   "top4_pct": 44.64,
+   "win_pct": 10.09,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "格温",
+   "games": 948,
+   "avg_placement": 4.18,
+   "top4_pct": 53.9,
+   "win_pct": 12.24,
+   "top_items": [
+    "虚空之杖",
+    "巨人杀手",
+    "纳什之牙",
+    "灭世者的死亡之帽",
+    "夜之锋刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "纳尔",
+   "games": 1431,
+   "avg_placement": 4.49,
+   "top4_pct": 51.57,
+   "win_pct": 10.06,
+   "top_items": [
+    "无尽之刃",
+    "鬼索的狂暴之刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "厄运小姐",
+   "games": 1387,
+   "avg_placement": 4.12,
+   "top4_pct": 55.37,
+   "win_pct": 19.32,
+   "top_items": [
+    "红霸符",
+    "海妖之怒",
+    "鬼索的狂暴之刃",
+    "强袭者的链枷",
+    "巨人杀手"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "芮尔",
+   "games": 1846,
+   "avg_placement": 3.97,
+   "top4_pct": 59.53,
+   "win_pct": 19.45,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "吉格斯",
+   "games": 1276,
+   "avg_placement": 4.47,
+   "top4_pct": 50.08,
+   "win_pct": 15.6,
+   "top_items": [
+    "强袭者的链枷",
+    "鬼索的狂暴之刃",
+    "海克斯科技枪刃",
+    "朔极之矛",
+    "巨人杀手"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "洛克",
+   "games": 1711,
+   "avg_placement": 4.52,
+   "top4_pct": 49.21,
+   "win_pct": 8.71,
+   "top_items": [
+    "泰坦的坚决",
+    "虚空之杖",
+    "强袭者的链枷",
+    "海克斯科技枪刃",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "永恩",
+   "games": 1410,
+   "avg_placement": 4.41,
+   "top4_pct": 51.91,
+   "win_pct": 12.2,
+   "top_items": [
+    "巨人杀手",
+    "最后的轻语",
+    "斯特拉克的挑战护手",
+    "饮血剑",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "卡特琳娜",
+   "games": 279,
+   "avg_placement": 5.47,
+   "top4_pct": 33.69,
+   "win_pct": 4.3,
+   "top_items": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "希瓦娜",
+   "games": 3116,
+   "avg_placement": 4.29,
+   "top4_pct": 53.69,
+   "win_pct": 12.07,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "德莱文",
+   "games": 916,
+   "avg_placement": 4.46,
+   "top4_pct": 52.4,
+   "win_pct": 12.55,
+   "top_items": [
+    "强袭者的链枷",
+    "巨人杀手",
+    "无尽之刃",
+    "海克斯科技枪刃",
+    "红霸符"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "凯隐",
+   "games": 967,
+   "avg_placement": 4.88,
+   "top4_pct": 43.95,
+   "win_pct": 6.2,
+   "top_items": [
+    "泰坦的坚决",
+    "无尽之刃",
+    "斯特拉克的挑战护手",
+    "饮血剑"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "薇恩",
+   "games": 1405,
+   "avg_placement": 4.24,
+   "top4_pct": 56.44,
+   "win_pct": 10.82,
+   "top_items": [
+    "海妖之怒",
+    "强袭者的链枷",
+    "鬼索的狂暴之刃",
+    "无尽之刃",
+    "海克斯科技枪刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "斯维因",
+   "games": 4835,
+   "avg_placement": 4.52,
+   "top4_pct": 49.72,
+   "win_pct": 12.2,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "阿萝拉",
+   "games": 1454,
+   "avg_placement": 4.54,
+   "top4_pct": 48.01,
+   "win_pct": 10.94,
+   "top_items": [
+    "红霸符",
+    "灭世者的死亡之帽",
+    "朔极之矛",
+    "虚空之杖",
+    "强袭者的链枷"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "璐璐",
+   "games": 1121,
+   "avg_placement": 4.3,
+   "top4_pct": 52.99,
+   "win_pct": 17.57,
+   "top_items": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "奈德丽",
+   "games": 965,
+   "avg_placement": 3.3,
+   "top4_pct": 72.12,
+   "win_pct": 25.08,
+   "top_items": [
+    "红霸符",
+    "虚空之杖",
+    "鬼索的狂暴之刃",
+    "夜之锋刃",
+    "朔极之矛"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "拉克丝",
+   "games": 734,
+   "avg_placement": 4.74,
+   "top4_pct": 45.23,
+   "win_pct": 9.4,
+   "top_items": [
+    "虚空之杖"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "烈娜塔·戈拉斯克",
+   "games": 665,
+   "avg_placement": 5.09,
+   "top4_pct": 40.3,
+   "win_pct": 8.12,
+   "top_items": [
+    "海克斯科技枪刃",
+    "虚空之杖",
+    "灭世者的死亡之帽"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "拉露恩",
+   "games": 1446,
+   "avg_placement": 4.52,
+   "top4_pct": 49.38,
+   "win_pct": 11.07,
+   "top_items": [
+    "红霸符",
+    "巨人杀手",
+    "虚空之杖",
+    "朔极之矛",
+    "海克斯科技枪刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "蔚",
+   "games": 2021,
+   "avg_placement": 3.94,
+   "top4_pct": 60.07,
+   "win_pct": 19.94,
+   "top_items": [
+    "泰坦的坚决",
+    "夜之锋刃",
+    "斯特拉克的挑战护手",
+    "无尽之刃",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "卡尔萨斯",
+   "games": 853,
+   "avg_placement": 4.8,
+   "top4_pct": 43.96,
+   "win_pct": 7.27,
+   "top_items": [
+    "海克斯科技枪刃",
+    "纳什之牙",
+    "朔极之矛",
+    "虚空之杖",
+    "灭世者的死亡之帽"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "崔斯特",
+   "games": 1464,
+   "avg_placement": 3.78,
+   "top4_pct": 64.21,
+   "win_pct": 17.42,
+   "top_items": [
+    "纳什之牙",
+    "灭世者的死亡之帽",
+    "虚空之杖",
+    "巨人杀手",
+    "红霸符"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "佐伊",
+   "games": 620,
+   "avg_placement": 4.87,
+   "top4_pct": 45,
+   "win_pct": 6.94,
+   "top_items": [
+    "朔极之矛",
+    "灭世者的死亡之帽"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "崔丝塔娜",
+   "games": 1110,
+   "avg_placement": 4.28,
+   "top4_pct": 52.97,
+   "win_pct": 17.57,
+   "top_items": [
+    "无尽之刃",
+    "鬼索的狂暴之刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "瑟提",
+   "games": 987,
+   "avg_placement": 5.2,
+   "top4_pct": 36.98,
+   "win_pct": 5.27,
+   "top_items": [
+    "饮血剑",
+    "无尽之刃",
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "贝蕾亚",
+   "games": 813,
+   "avg_placement": 4.77,
+   "top4_pct": 44.9,
+   "win_pct": 8.49,
+   "top_items": [
+    "泰坦的坚决",
+    "斯特拉克的挑战护手",
+    "无尽之刃",
+    "饮血剑",
+    "鬼索的狂暴之刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "凯尔",
+   "games": 944,
+   "avg_placement": 4.45,
+   "top4_pct": 50.74,
+   "win_pct": 9.11,
+   "top_items": [
+    "虚空之杖",
+    "强袭者的链枷",
+    "鬼索的狂暴之刃",
+    "灭世者的死亡之帽",
+    "巨人杀手"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "凯南",
+   "games": 528,
+   "avg_placement": 5.25,
+   "top4_pct": 37.69,
+   "win_pct": 8.14,
+   "top_items": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "约里克",
+   "games": 2629,
+   "avg_placement": 4.34,
+   "top4_pct": 53.67,
+   "win_pct": 11.26,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "奥拉夫",
+   "games": 2292,
+   "avg_placement": 4.52,
+   "top4_pct": 50.44,
+   "win_pct": 8.64,
+   "top_items": [
+    "海妖之怒",
+    "无尽之刃",
+    "鬼索的狂暴之刃",
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "提伯斯",
+   "games": 903,
+   "avg_placement": 4.36,
+   "top4_pct": 51.72,
+   "win_pct": 11.18,
+   "top_items": [
+    "狂徒铠甲",
+    "窃贼手套"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "俄洛伊",
+   "games": 979,
+   "avg_placement": 4.79,
+   "top4_pct": 45.25,
+   "win_pct": 9.6,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "塔莉垭",
+   "games": 770,
+   "avg_placement": 4.21,
+   "top4_pct": 56.1,
+   "win_pct": 10.65,
+   "top_items": [
+    "海克斯科技枪刃",
+    "虚空之杖",
+    "灭世者的死亡之帽",
+    "强袭者的链枷",
+    "朔极之矛"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "阿卡丽 (True Damage)",
+   "games": 251,
+   "avg_placement": 4.21,
+   "top4_pct": 56.18,
+   "win_pct": 18.33,
+   "top_items": [
+    "夜之锋刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "悠米",
+   "games": 2321,
+   "avg_placement": 4.13,
+   "top4_pct": 57.73,
+   "win_pct": 13.23,
+   "top_items": [
+    "灭世者的死亡之帽",
+    "纳什之牙",
+    "巨人杀手",
+    "海克斯科技枪刃",
+    "虚空之杖"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "卡蜜尔",
+   "games": 1132,
+   "avg_placement": 4.54,
+   "top4_pct": 50.18,
+   "win_pct": 7.33,
+   "top_items": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "提莫",
+   "games": 845,
+   "avg_placement": 3.38,
+   "top4_pct": 69.47,
+   "win_pct": 23.43,
+   "top_items": [
+    "灭世者的死亡之帽",
+    "强袭者的链枷",
+    "虚空之杖",
+    "鬼索的狂暴之刃",
+    "红霸符"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "卡莎",
+   "games": 1152,
+   "avg_placement": 4.64,
+   "top4_pct": 47.14,
+   "win_pct": 12.59,
+   "top_items": [
+    "最后的轻语",
+    "巨人杀手",
+    "无尽之刃",
+    "朔极之矛",
+    "鬼索的狂暴之刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "伊泽瑞尔",
+   "games": 775,
+   "avg_placement": 5.18,
+   "top4_pct": 36.65,
+   "win_pct": 6.32,
+   "top_items": [
+    "强袭者的链枷",
+    "无尽之刃",
+    "巨人杀手",
+    "朔极之矛",
+    "鬼索的狂暴之刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "金克丝",
+   "games": 2672,
+   "avg_placement": 4.34,
+   "top4_pct": 52.54,
+   "win_pct": 12.13,
+   "top_items": [
+    "无尽之刃",
+    "最后的轻语",
+    "鬼索的狂暴之刃",
+    "强袭者的链枷",
+    "巨人杀手"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "塔里克",
+   "games": 1277,
+   "avg_placement": 4.55,
+   "top4_pct": 49.73,
+   "win_pct": 10.18,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "霞",
+   "games": 825,
+   "avg_placement": 4.84,
+   "top4_pct": 42.06,
+   "win_pct": 12.48,
+   "top_items": [
+    "鬼索的狂暴之刃",
+    "海妖之怒",
+    "强袭者的链枷",
+    "朔极之矛",
+    "最后的轻语"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "妮蔻",
+   "games": 1625,
+   "avg_placement": 4.52,
+   "top4_pct": 49.85,
+   "win_pct": 12.25,
+   "top_items": [
+    "强袭者的链枷",
+    "朔极之矛",
+    "纳什之牙",
+    "巨人杀手",
+    "海克斯科技枪刃"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "格雷福斯",
+   "games": 1256,
+   "avg_placement": 4.37,
+   "top4_pct": 53.03,
+   "win_pct": 11.23,
+   "top_items": [
+    "强袭者的链枷",
+    "鬼索的狂暴之刃",
+    "最后的轻语",
+    "夜之锋刃",
+    "泰坦的坚决"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "阿狸",
+   "games": 2138,
+   "avg_placement": 4.27,
+   "top4_pct": 54.72,
+   "win_pct": 15.2,
+   "top_items": [
+    "虚空之杖",
+    "朔极之矛",
+    "海克斯科技枪刃",
+    "强袭者的链枷",
+    "纳什之牙"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "安妮",
+   "games": 2988,
+   "avg_placement": 4.5,
+   "top4_pct": 50,
+   "win_pct": 10.64,
+   "top_items": [
+    "海克斯科技枪刃",
+    "朔极之矛",
+    "强袭者的链枷",
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "梅尔",
+   "games": 5091,
+   "avg_placement": 4.24,
+   "top4_pct": 55.08,
+   "win_pct": 14.02,
+   "top_items": [
+    "虚空之杖",
+    "朔极之矛",
+    "海克斯科技枪刃",
+    "巨人杀手",
+    "灭世者的死亡之帽"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "古拉加斯",
+   "games": 1929,
+   "avg_placement": 4.57,
+   "top4_pct": 48.26,
+   "win_pct": 14.72,
+   "top_items": [
+    "狂徒铠甲"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "纳什男爵",
+   "games": 191,
+   "avg_placement": 3.02,
+   "top4_pct": 81.15,
+   "win_pct": 20.42,
+   "top_items": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "玛尔扎哈",
+   "games": 735,
+   "avg_placement": 4.47,
+   "top4_pct": 51.29,
+   "win_pct": 10.2,
+   "top_items": [
+    "强袭者的链枷",
+    "海克斯科技枪刃",
+    "巨人杀手",
+    "灭世者的死亡之帽",
+    "虚空之杖"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "韦鲁斯",
+   "games": 698,
+   "avg_placement": 4.81,
+   "top4_pct": 45.13,
+   "win_pct": 5.73,
+   "top_items": [],
+   "source": "tactics.tools"
+  }
+ ],
+ "items": [
+  {
+   "name": "金锅铲冠冕",
+   "games": 233,
+   "avg_placement": 4.25,
+   "top4_pct": 52.36,
+   "win_pct": 11.59,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "主宰纹章",
+   "games": 418,
+   "avg_placement": 3.6,
+   "top4_pct": 64.59,
+   "win_pct": 25.84,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "迅击鼓手纹章",
+   "games": 572,
+   "avg_placement": 3.72,
+   "top4_pct": 64.34,
+   "win_pct": 21.85,
+   "top_users": [
+    "史密奇",
+    "格雷福斯"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版石像鬼石板甲",
+   "games": 121,
+   "avg_placement": 4.43,
+   "top4_pct": 51.24,
+   "win_pct": 14.05,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "棘刺背心",
+   "games": 1914,
+   "avg_placement": 3.95,
+   "top4_pct": 60.14,
+   "win_pct": 16.2,
+   "top_users": [
+    "扎克",
+    "布隆",
+    "希瓦娜",
+    "盖伦",
+    "约里克"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "大天使之杖",
+   "games": 2330,
+   "avg_placement": 4.03,
+   "top4_pct": 60.09,
+   "win_pct": 15.28,
+   "top_users": [
+    "梅尔",
+    "阿狸",
+    "烈娜塔·戈拉斯克",
+    "拉露恩",
+    "崔斯特"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "最后的轻语",
+   "games": 6143,
+   "avg_placement": 4.26,
+   "top4_pct": 54.53,
+   "win_pct": 14.57,
+   "top_users": [
+    "烬",
+    "金克丝",
+    "卡莎",
+    "卢锡安",
+    "格雷福斯"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "永恒契约",
+   "games": 80,
+   "avg_placement": 4.25,
+   "top4_pct": 53.75,
+   "win_pct": 12.5,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "夜之锋刃",
+   "games": 3486,
+   "avg_placement": 3.96,
+   "top4_pct": 60.53,
+   "win_pct": 15.95,
+   "top_users": [
+    "佛耶戈",
+    "派克",
+    "莫德凯撒",
+    "蔚",
+    "史密奇"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版泰坦的坚决",
+   "games": 35,
+   "avg_placement": 4.29,
+   "top4_pct": 57.14,
+   "win_pct": 17.14,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版巨人杀手",
+   "games": 78,
+   "avg_placement": 3.68,
+   "top4_pct": 65.38,
+   "win_pct": 21.79,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "金锅锅冠冕",
+   "games": 47,
+   "avg_placement": 3.91,
+   "top4_pct": 63.83,
+   "win_pct": 19.15,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "编舞师纹章",
+   "games": 447,
+   "avg_placement": 3.66,
+   "top4_pct": 66.89,
+   "win_pct": 21.48,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "大触打击乐纹章",
+   "games": 371,
+   "avg_placement": 3.81,
+   "top4_pct": 63.34,
+   "win_pct": 21.56,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "心之钢纹章",
+   "games": 442,
+   "avg_placement": 4.17,
+   "top4_pct": 56.56,
+   "win_pct": 16.97,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版巨龙之爪",
+   "games": 31,
+   "avg_placement": 4.29,
+   "top4_pct": 61.29,
+   "win_pct": 6.45,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光盾徽章",
+   "games": 132,
+   "avg_placement": 4.42,
+   "top4_pct": 53.79,
+   "win_pct": 9.09,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "坚定之心",
+   "games": 2249,
+   "avg_placement": 3.93,
+   "top4_pct": 59.85,
+   "win_pct": 17.52,
+   "top_users": [
+    "斯维因",
+    "蕾欧娜",
+    "蒙多医生",
+    "希瓦娜",
+    "芮尔"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "禁忌雕像",
+   "games": 42,
+   "avg_placement": 4.9,
+   "top4_pct": 42.86,
+   "win_pct": 2.38,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "泰坦的坚决",
+   "games": 3195,
+   "avg_placement": 3.97,
+   "top4_pct": 60.25,
+   "win_pct": 16.24,
+   "top_users": [
+    "贾克斯",
+    "贝蕾亚",
+    "蔚",
+    "洛克",
+    "史密奇"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "恶火小斧",
+   "games": 57,
+   "avg_placement": 4.28,
+   "top4_pct": 49.12,
+   "win_pct": 17.54,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "巨人杀手",
+   "games": 3798,
+   "avg_placement": 4.01,
+   "top4_pct": 59.37,
+   "win_pct": 15.8,
+   "top_users": [
+    "梅尔",
+    "泽丽",
+    "史密奇",
+    "金克丝",
+    "崔斯特"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版振奋盔甲",
+   "games": 85,
+   "avg_placement": 3.93,
+   "top4_pct": 56.47,
+   "win_pct": 21.18,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版最后的轻语",
+   "games": 60,
+   "avg_placement": 4.1,
+   "top4_pct": 56.67,
+   "win_pct": 13.33,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "窃贼手套",
+   "games": 4066,
+   "avg_placement": 3.8,
+   "top4_pct": 62.4,
+   "win_pct": 19.09,
+   "top_users": [
+    "洛克",
+    "蔚",
+    "派克",
+    "史密奇",
+    "蕾欧娜"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "顽强不屈",
+   "games": 152,
+   "avg_placement": 4.09,
+   "top4_pct": 59.21,
+   "win_pct": 15.13,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "摇滚恶魔纹章",
+   "games": 545,
+   "avg_placement": 3.72,
+   "top4_pct": 65.87,
+   "win_pct": 17.25,
+   "top_users": [
+    "史密奇",
+    "崔斯特",
+    "纳尔"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版狂徒铠甲",
+   "games": 104,
+   "avg_placement": 4.7,
+   "top4_pct": 46.15,
+   "win_pct": 10.58,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版薄暮法袍",
+   "games": 15,
+   "avg_placement": 4.4,
+   "top4_pct": 53.33,
+   "win_pct": 20,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "真实伤害纹章",
+   "games": 282,
+   "avg_placement": 4.26,
+   "top4_pct": 54.26,
+   "win_pct": 17.02,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "巨龙之爪",
+   "games": 2445,
+   "avg_placement": 4.22,
+   "top4_pct": 55.79,
+   "win_pct": 13.13,
+   "top_users": [
+    "扎克",
+    "布隆",
+    "古拉加斯",
+    "蕾欧娜",
+    "芮尔"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "鱼骨头",
+   "games": 89,
+   "avg_placement": 3.98,
+   "top4_pct": 61.8,
+   "win_pct": 12.36,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "珠光护手",
+   "games": 7807,
+   "avg_placement": 4.26,
+   "top4_pct": 54.41,
+   "win_pct": 13.87,
+   "top_users": [
+    "吉格斯",
+    "妮蔻",
+    "玛尔扎哈",
+    "凯尔",
+    "阿狸"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "海克斯科技枪刃",
+   "games": 3048,
+   "avg_placement": 4.03,
+   "top4_pct": 58.76,
+   "win_pct": 15.26,
+   "top_users": [
+    "烈娜塔·戈拉斯克",
+    "梅尔",
+    "玛尔扎哈",
+    "弗拉基米尔",
+    "吉格斯"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "中娅悖论",
+   "games": 67,
+   "avg_placement": 4.3,
+   "top4_pct": 55.22,
+   "win_pct": 14.93,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "棱彩版冕卫",
+   "games": 36,
+   "avg_placement": 4.86,
+   "top4_pct": 44.44,
+   "win_pct": 5.56,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版灭世者的死亡之帽",
+   "games": 107,
+   "avg_placement": 3.95,
+   "top4_pct": 67.29,
+   "win_pct": 15.89,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版饮血剑",
+   "games": 56,
+   "avg_placement": 3.48,
+   "top4_pct": 69.64,
+   "win_pct": 25,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "飞升护符",
+   "games": 53,
+   "avg_placement": 4.49,
+   "top4_pct": 50.94,
+   "win_pct": 9.43,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "经纪人纹章",
+   "games": 568,
+   "avg_placement": 3.8,
+   "top4_pct": 61.62,
+   "win_pct": 24.12,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "法师纹章",
+   "games": 388,
+   "avg_placement": 4.05,
+   "top4_pct": 59.28,
+   "win_pct": 17.01,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版日炎斗篷",
+   "games": 29,
+   "avg_placement": 3.66,
+   "top4_pct": 72.41,
+   "win_pct": 13.79,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "石像鬼石板甲",
+   "games": 12799,
+   "avg_placement": 4.36,
+   "top4_pct": 52.32,
+   "win_pct": 13.2,
+   "top_users": [
+    "希瓦娜",
+    "锤石",
+    "古拉加斯",
+    "可酷伯",
+    "阿木木"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "疾射火炮",
+   "games": 75,
+   "avg_placement": 4.97,
+   "top4_pct": 40,
+   "win_pct": 6.67,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "冕卫",
+   "games": 5198,
+   "avg_placement": 4.1,
+   "top4_pct": 57.6,
+   "win_pct": 15.35,
+   "top_users": [
+    "阿木木",
+    "锤石",
+    "蕾欧娜",
+    "希瓦娜",
+    "古拉加斯"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "视界专注",
+   "games": 29,
+   "avg_placement": 3.93,
+   "top4_pct": 65.52,
+   "win_pct": 13.79,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "灭世者的死亡之帽",
+   "games": 3440,
+   "avg_placement": 3.98,
+   "top4_pct": 59.88,
+   "win_pct": 16.54,
+   "top_users": [
+    "弗拉基米尔",
+    "梅尔",
+    "玛尔扎哈",
+    "悠米",
+    "阿萝拉"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "饮血剑",
+   "games": 4212,
+   "avg_placement": 4.06,
+   "top4_pct": 58.12,
+   "win_pct": 16.05,
+   "top_users": [
+    "贾克斯",
+    "莫德凯撒",
+    "史密奇",
+    "派克",
+    "贝蕾亚"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版海妖之怒",
+   "games": 42,
+   "avg_placement": 4.17,
+   "top4_pct": 54.76,
+   "win_pct": 14.29,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版海克斯科技枪刃",
+   "games": 56,
+   "avg_placement": 4.29,
+   "top4_pct": 53.57,
+   "win_pct": 14.29,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版死亡之刃",
+   "games": 107,
+   "avg_placement": 4.15,
+   "top4_pct": 55.14,
+   "win_pct": 19.63,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "舞者纹章",
+   "games": 900,
+   "avg_placement": 3.3,
+   "top4_pct": 71.67,
+   "win_pct": 26.22,
+   "top_users": [
+    "烬",
+    "弗拉基米尔",
+    "奈德丽",
+    "厄斐琉斯"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "天才纹章",
+   "games": 449,
+   "avg_placement": 3.71,
+   "top4_pct": 63.7,
+   "win_pct": 23.61,
+   "top_users": [
+    "阿木木"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "古典乐纹章",
+   "games": 420,
+   "avg_placement": 4.17,
+   "top4_pct": 53.81,
+   "win_pct": 17.38,
+   "top_users": [
+    "史密奇"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "卢登的激荡",
+   "games": 74,
+   "avg_placement": 4.58,
+   "top4_pct": 51.35,
+   "win_pct": 9.46,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "离子火花",
+   "games": 2244,
+   "avg_placement": 3.93,
+   "top4_pct": 61.63,
+   "win_pct": 16.76,
+   "top_users": [
+    "蕾欧娜",
+    "扎克",
+    "约里克",
+    "内瑟斯",
+    "洛克"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "巫妖之祸",
+   "games": 83,
+   "avg_placement": 4.34,
+   "top4_pct": 53.01,
+   "win_pct": 12.05,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "红霸符",
+   "games": 3830,
+   "avg_placement": 4.05,
+   "top4_pct": 58.49,
+   "win_pct": 15.2,
+   "top_users": [
+    "弗拉基米尔",
+    "拉露恩",
+    "泽丽",
+    "阿萝拉",
+    "梅尔"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "大亨之铠",
+   "games": 354,
+   "avg_placement": 4.57,
+   "top4_pct": 46.89,
+   "win_pct": 10.73,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "斯特拉克的挑战护手",
+   "games": 3358,
+   "avg_placement": 3.86,
+   "top4_pct": 61.7,
+   "win_pct": 18.55,
+   "top_users": [
+    "派克",
+    "贝蕾亚",
+    "佛耶戈",
+    "蔚",
+    "雷克顿"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版蓝霸符",
+   "games": 93,
+   "avg_placement": 4.06,
+   "top4_pct": 56.99,
+   "win_pct": 18.28,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版朔极之矛",
+   "games": 95,
+   "avg_placement": 4.05,
+   "top4_pct": 61.05,
+   "win_pct": 17.89,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "水银",
+   "games": 1427,
+   "avg_placement": 3.89,
+   "top4_pct": 61.46,
+   "win_pct": 15.91,
+   "top_users": [
+    "派克",
+    "蔚",
+    "史密奇",
+    "佛耶戈",
+    "亚索"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "纳沃利烁刃",
+   "games": 140,
+   "avg_placement": 4.44,
+   "top4_pct": 47.86,
+   "win_pct": 7.86,
+   "top_users": [
+    "金克丝"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "音乐制作人纹章",
+   "games": 684,
+   "avg_placement": 3.69,
+   "top4_pct": 64.47,
+   "win_pct": 22.08,
+   "top_users": [
+    "烬",
+    "史密奇"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版强袭者的链枷",
+   "games": 87,
+   "avg_placement": 3.84,
+   "top4_pct": 63.22,
+   "win_pct": 16.09,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版水银",
+   "games": 35,
+   "avg_placement": 4.69,
+   "top4_pct": 54.29,
+   "win_pct": 8.57,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "连指手套",
+   "games": 85,
+   "avg_placement": 4.39,
+   "top4_pct": 50.59,
+   "win_pct": 11.76,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "薄暮法袍",
+   "games": 2578,
+   "avg_placement": 4.01,
+   "top4_pct": 58.88,
+   "win_pct": 16.1,
+   "top_users": [
+    "蒙多医生",
+    "扎克",
+    "盖伦",
+    "斯维因",
+    "阿木木"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "枯萎珠宝",
+   "games": 97,
+   "avg_placement": 3.99,
+   "top4_pct": 56.7,
+   "win_pct": 14.43,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "蓝霸符",
+   "games": 4224,
+   "avg_placement": 4.09,
+   "top4_pct": 58,
+   "win_pct": 15.81,
+   "top_users": [
+    "烈娜塔·戈拉斯克",
+    "伊泽瑞尔",
+    "梅尔",
+    "阿萝拉",
+    "萨勒芬妮"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "帽子饮品",
+   "games": 49,
+   "avg_placement": 4.31,
+   "top4_pct": 55.1,
+   "win_pct": 16.33,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "朔极之矛",
+   "games": 7731,
+   "avg_placement": 4.31,
+   "top4_pct": 53.25,
+   "win_pct": 15.24,
+   "top_users": [
+    "梅尔",
+    "妮蔻",
+    "拉露恩",
+    "阿萝拉",
+    "泽丽"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "三相之力",
+   "games": 162,
+   "avg_placement": 4.24,
+   "top4_pct": 58.02,
+   "win_pct": 13.58,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版离子火花",
+   "games": 23,
+   "avg_placement": 4.48,
+   "top4_pct": 52.17,
+   "win_pct": 8.7,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版大天使之杖",
+   "games": 53,
+   "avg_placement": 4.49,
+   "top4_pct": 47.17,
+   "win_pct": 11.32,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "黎明核心",
+   "games": 165,
+   "avg_placement": 4.56,
+   "top4_pct": 46.67,
+   "win_pct": 14.55,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版斯特拉克的挑战护手",
+   "games": 40,
+   "avg_placement": 3.9,
+   "top4_pct": 65,
+   "win_pct": 7.5,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "斯塔缇克电刃",
+   "games": 68,
+   "avg_placement": 4.07,
+   "top4_pct": 52.94,
+   "win_pct": 19.12,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "高能流行纹章",
+   "games": 3,
+   "avg_placement": 3.67,
+   "top4_pct": 66.67,
+   "win_pct": 33.33,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版窃贼手套",
+   "games": 154,
+   "avg_placement": 4.1,
+   "top4_pct": 62.99,
+   "win_pct": 11.69,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版正义之手",
+   "games": 92,
+   "avg_placement": 4.33,
+   "top4_pct": 56.52,
+   "win_pct": 15.22,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "振奋盔甲",
+   "games": 7259,
+   "avg_placement": 4.21,
+   "top4_pct": 55.17,
+   "win_pct": 13.87,
+   "top_users": [
+    "锤石",
+    "古拉加斯",
+    "蒙多医生",
+    "蕾欧娜",
+    "可酷伯"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "探索者的护臂",
+   "games": 71,
+   "avg_placement": 4.44,
+   "top4_pct": 52.11,
+   "win_pct": 11.27,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "圣盾使的誓约",
+   "games": 3369,
+   "avg_placement": 4.08,
+   "top4_pct": 58.09,
+   "win_pct": 15.49,
+   "top_users": [
+    "蒙多医生",
+    "希瓦娜",
+    "约里克",
+    "布隆",
+    "斯维因"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "海妖之怒",
+   "games": 2181,
+   "avg_placement": 4.11,
+   "top4_pct": 58.18,
+   "win_pct": 12.52,
+   "top_users": [
+    "奥拉夫",
+    "薇恩",
+    "史密奇",
+    "霞",
+    "厄运小姐"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "虚空护手",
+   "games": 60,
+   "avg_placement": 4.6,
+   "top4_pct": 45,
+   "win_pct": 8.33,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版莫雷洛秘典",
+   "games": 35,
+   "avg_placement": 4.51,
+   "top4_pct": 48.57,
+   "win_pct": 11.43,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版鬼索的狂暴之刃",
+   "games": 176,
+   "avg_placement": 4.22,
+   "top4_pct": 56.25,
+   "win_pct": 13.07,
+   "top_users": [
+    "金克丝"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版无尽之刃",
+   "games": 149,
+   "avg_placement": 4.46,
+   "top4_pct": 49.66,
+   "win_pct": 16.11,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "智慧末刃",
+   "games": 56,
+   "avg_placement": 3.93,
+   "top4_pct": 62.5,
+   "win_pct": 16.07,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "金铲铲冠冕",
+   "games": 471,
+   "avg_placement": 3.91,
+   "top4_pct": 62.85,
+   "win_pct": 18.68,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "主唱纹章",
+   "games": 406,
+   "avg_placement": 3.85,
+   "top4_pct": 60.59,
+   "win_pct": 19.21,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "护卫纹章",
+   "games": 418,
+   "avg_placement": 3.75,
+   "top4_pct": 62.92,
+   "win_pct": 23.68,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "K/DA纹章",
+   "games": 726,
+   "avg_placement": 4.03,
+   "top4_pct": 57.58,
+   "win_pct": 20.52,
+   "top_users": [
+    "萨勒芬妮",
+    "艾克"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "密银黎明",
+   "games": 55,
+   "avg_placement": 4.44,
+   "top4_pct": 49.09,
+   "win_pct": 23.64,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "莫雷洛秘典",
+   "games": 5163,
+   "avg_placement": 3.98,
+   "top4_pct": 59.23,
+   "win_pct": 17.2,
+   "top_users": [
+    "拉露恩",
+    "梅尔",
+    "萨勒芬妮",
+    "弗拉基米尔",
+    "悠米"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "鬼索的狂暴之刃",
+   "games": 8082,
+   "avg_placement": 4.4,
+   "top4_pct": 52.08,
+   "win_pct": 12.03,
+   "top_users": [
+    "金克丝",
+    "吉格斯",
+    "薇恩",
+    "莫德凯撒",
+    "厄斐琉斯"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "死亡蔑视",
+   "games": 84,
+   "avg_placement": 4.58,
+   "top4_pct": 47.62,
+   "win_pct": 8.33,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "无尽之刃",
+   "games": 8111,
+   "avg_placement": 4.31,
+   "top4_pct": 53.19,
+   "win_pct": 14.02,
+   "top_users": [
+    "金克丝",
+    "佛耶戈",
+    "烬",
+    "薇恩",
+    "伊泽瑞尔"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版圣盾使的誓约",
+   "games": 29,
+   "avg_placement": 5.1,
+   "top4_pct": 37.93,
+   "win_pct": 13.79,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版夜之锋刃",
+   "games": 43,
+   "avg_placement": 4.37,
+   "top4_pct": 55.81,
+   "win_pct": 11.63,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "狂徒铠甲",
+   "games": 7672,
+   "avg_placement": 4.28,
+   "top4_pct": 54.16,
+   "win_pct": 13.86,
+   "top_users": [
+    "可酷伯",
+    "古拉加斯",
+    "希瓦娜",
+    "约里克",
+    "扎克"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "非主流纹章",
+   "games": 481,
+   "avg_placement": 3.99,
+   "top4_pct": 60.71,
+   "win_pct": 16.84,
+   "top_users": [
+    "洛克"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "离子火花纹章",
+   "games": 435,
+   "avg_placement": 4.04,
+   "top4_pct": 58.39,
+   "win_pct": 16.09,
+   "top_users": [
+    "厄运小姐"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "海之歌纹章",
+   "games": 540,
+   "avg_placement": 3.92,
+   "top4_pct": 62.04,
+   "win_pct": 15.93,
+   "top_users": [
+    "派克",
+    "悠米"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版坚定之心",
+   "games": 15,
+   "avg_placement": 4.87,
+   "top4_pct": 46.67,
+   "win_pct": 6.67,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "日炎斗篷",
+   "games": 3916,
+   "avg_placement": 4.14,
+   "top4_pct": 56.87,
+   "win_pct": 14.43,
+   "top_users": [
+    "约里克",
+    "蕾欧娜",
+    "斯维因",
+    "扎克",
+    "奎桑提"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "黎明圣盾",
+   "games": 102,
+   "avg_placement": 4.4,
+   "top4_pct": 49.02,
+   "win_pct": 17.65,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "虚空之杖",
+   "games": 5305,
+   "avg_placement": 3.99,
+   "top4_pct": 59.38,
+   "win_pct": 16.63,
+   "top_users": [
+    "萨勒芬妮",
+    "梅尔",
+    "阿狸",
+    "凯尔",
+    "格温"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "投机者之刃",
+   "games": 244,
+   "avg_placement": 4.15,
+   "top4_pct": 55.33,
+   "win_pct": 16.39,
+   "top_users": [
+    "金克丝"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "死亡之刃",
+   "games": 3286,
+   "avg_placement": 4.14,
+   "top4_pct": 56.57,
+   "win_pct": 14.67,
+   "top_users": [
+    "烬",
+    "派克",
+    "史密奇",
+    "泽丽",
+    "金克丝"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "魔蕴",
+   "games": 118,
+   "avg_placement": 4.27,
+   "top4_pct": 51.69,
+   "win_pct": 14.41,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版适应性头盔",
+   "games": 44,
+   "avg_placement": 4.61,
+   "top4_pct": 40.91,
+   "win_pct": 11.36,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版纳什之牙",
+   "games": 32,
+   "avg_placement": 3.94,
+   "top4_pct": 65.63,
+   "win_pct": 9.38,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "强袭者的链枷",
+   "games": 4018,
+   "avg_placement": 4.06,
+   "top4_pct": 58.04,
+   "win_pct": 16.53,
+   "top_users": [
+    "妮蔻",
+    "吉格斯",
+    "金克丝",
+    "格雷福斯",
+    "玛尔扎哈"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "巨型九头蛇",
+   "games": 54,
+   "avg_placement": 4.48,
+   "top4_pct": 44.44,
+   "win_pct": 12.96,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "爵士乐纹章",
+   "games": 325,
+   "avg_placement": 4.32,
+   "top4_pct": 53.23,
+   "win_pct": 14.77,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "五杀乐队纹章",
+   "games": 545,
+   "avg_placement": 3.5,
+   "top4_pct": 69.72,
+   "win_pct": 21.1,
+   "top_users": [
+    "史密奇",
+    "洛克"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版棘刺背心",
+   "games": 28,
+   "avg_placement": 4.21,
+   "top4_pct": 60.71,
+   "win_pct": 7.14,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "正义之手",
+   "games": 3796,
+   "avg_placement": 4.11,
+   "top4_pct": 57.72,
+   "win_pct": 14.04,
+   "top_users": [
+    "佛耶戈",
+    "雷克顿",
+    "派克",
+    "史密奇",
+    "永恩"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "黄昏圣盾",
+   "games": 70,
+   "avg_placement": 4.13,
+   "top4_pct": 52.86,
+   "win_pct": 15.71,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "适应性头盔",
+   "games": 3471,
+   "avg_placement": 3.96,
+   "top4_pct": 60.3,
+   "win_pct": 16.71,
+   "top_users": [
+    "弗拉基米尔",
+    "梅尔",
+    "萨勒芬妮",
+    "盖伦",
+    "努努和威朗普"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "碎舰者",
+   "games": 77,
+   "avg_placement": 4.25,
+   "top4_pct": 51.95,
+   "win_pct": 12.99,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "纳什之牙",
+   "games": 1900,
+   "avg_placement": 4.01,
+   "top4_pct": 58.84,
+   "win_pct": 16.16,
+   "top_users": [
+    "巴德",
+    "崔斯特",
+    "悠米",
+    "妮蔻",
+    "萨勒芬妮"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "金币收集者",
+   "games": 384,
+   "avg_placement": 3.84,
+   "top4_pct": 62.5,
+   "win_pct": 21.35,
+   "top_users": [
+    "烬",
+    "金克丝"
+   ],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版珠光护手",
+   "games": 135,
+   "avg_placement": 4.2,
+   "top4_pct": 55.56,
+   "win_pct": 17.04,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版虚空之杖",
+   "games": 43,
+   "avg_placement": 4.4,
+   "top4_pct": 46.51,
+   "win_pct": 16.28,
+   "top_users": [],
+   "source": "tactics.tools"
+  },
+  {
+   "name": "光明版红霸符",
+   "games": 47,
+   "avg_placement": 4.13,
+   "top4_pct": 61.7,
+   "win_pct": 10.64,
+   "top_users": [],
+   "source": "tactics.tools"
+  }
+ ],
+ "augment_tiers": [
+  {
+   "name": "潘朵拉的备战席",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "Drop",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "存心失利",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "8级D干的传说",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "魔法投掷",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "蔓延之根",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "蔓延之根+",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "Drop II",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "巨星能量",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "男爵幻域",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩门票",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "羁绊树",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "羁绊树+",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "D个痛快！",
+   "tier": "S",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "节外生枝+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "带之工匠",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "人生切片",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "拳击课程",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "游神的盟友",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "战时补给：暴风大剑",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "法师学徒",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "弈子配送+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "弈子配送++",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "远征",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "战时补给：女神之泪",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "集中火力",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "玻璃大炮",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "黑铁资产",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "装备百宝袋",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "别再错过",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "潘朵拉的装备",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "白银命运+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "冲进舞池",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "白银命运++",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "轻量魔法投掷",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "杖之工匠",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "小小福袋",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "剑之工匠",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "耐心是一种美德",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "双子守护神",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "世界巡演",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "利落保镖",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "闪若金鳞",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "闪若金鳞+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "后排蓝图",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "志存高远",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "带之工匠 II",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "生日聚会",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "作弊代码II",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "玻璃大炮 II",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "纷乱头脑",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "扩展包",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "扩展包+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "扩展包++",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "能量圣杯",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "源计划植入",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "源计划上行链路",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "宝宝学院",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "双排",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "专属定制",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "便携锻炉",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "镀金钢铁",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "英勇福袋",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "英勇福袋+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "英勇福袋++",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "获得21金币",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "三幻神",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "救生员值班中",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "各绽异彩，光芒万丈",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "夜空正被点亮",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "DD街区",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "耐心学习",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "反响",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "物尽其用+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "独自升级",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "单身板甲",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "杖之工匠 II",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "打捞桶",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "打捞桶+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "基克的先驱",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "剑之工匠 II",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "时间跳跃",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "刷新.exe",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "纺织魔法",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "混沌召唤",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "珍藏财宝 III",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "贸易中心",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "盗宗逆徒",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "意料之中的意外",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "黄金赌约",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "腰带溢流",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "黄金赌约+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "黄金赌约++",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "投资++",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "值得等待 II",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "羁绊天梯",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "四分之三拍",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "节外生枝",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "作弊码",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "大百宝袋",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "在剧院中永生",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "股东大会",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "股东大会+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "法杖溢流",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "锅铲厨房",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "大剑溢流",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "成吨的属性！",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "迅击鼓手之冕",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "金色星光秀",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩命运+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "锻造器套娃+",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "锻造器套娃",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "古典乐之冕",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "海之歌之冕",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "爵士乐之冕",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "他是电 他是光",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "博弈开启",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "手气不错",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "暴击符文",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "丶掷骰犭王人灬",
+   "tier": "A",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "强化之能量",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "战时补给：反曲之弓",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "四分之四拍",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "资本利得",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "星界赐福",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "弈子配送",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "精心打造",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "假人化",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "电火花",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "战时补给：巨人腰带",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "海之歌之环",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "战士学徒",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "战斗机编队",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "C位的觉悟",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "高瞻远瞩",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "锻造挚友",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "拥抱",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "变形重组器",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "有用之材",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "白银命运",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "治疗法球",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "弑君突刺",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "后期专家",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "应急护甲",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "一，二，五！",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "部分飞升",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "连败连胜才能连鸡",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "重聚演出",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "银汤匙",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "坦克学徒",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "射手学徒",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "不拘一格",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "高塔",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "团队建设",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "高级贷款",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "高级贷款+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "双城赢家",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "盔甲架",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "飞升",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "资本利得 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "星界赐福 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "游神的眷顾",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "意外之礼+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "值得等待",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "意外之礼",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "认知过载",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "挑个好伙计！",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "千刀万剐",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "寄灭绝于偶像",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "洗耳恭听",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "电火花 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "新纪元",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "新纪元+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "四之力",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "战斗机编队 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "风暴聚集",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "应急护甲 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "黄金命运+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "一枝独秀",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "拥抱 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "治疗法球 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "小分队",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "砍价高手",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "心之钢",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "顶尖构筑",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "三相庇护",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "是我，宝贝！",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "珠光莲花",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "后期收益",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "贪财",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "贪财+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "兹若特传送门",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "不侦察，不变阵",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "声浪高涨，心跳合拍",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "应急护盾",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "承诺之护",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "兰顿之兆",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "稀有珍藏",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "四喜临门",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "重聚演出 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "救赎盔甲",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "DD街区+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "纵深 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "炽天使之拥",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "物尽其用",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "一波带走俩",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "征战之路",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "弈子空投",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "前线地基",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "悬枪济世",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "成吨的属性",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "金霖龙",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "叫嚣着狂乱的极致",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "乐队之战",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "好事成双",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "窃贼帮派 II+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "窃贼帮派 II++",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "作弊码 III",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "生日礼物",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "诅咒冠冕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "基础装备大冒险",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "更要命的战刃",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "潘朵拉的盒子",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "更要命的帽子",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "灵活",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "大而有力",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "对冲基金",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "坚守防线",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "投资+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "科学狂人",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "灵魂唤醒",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "版税",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "潘朵拉的装备 III",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "纵深 III",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "大买特买",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "升级咯！",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "水乳交融",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "齿痕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "潘朵拉的装备 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "潘朵拉的装备 II++",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "潘朵拉的装备 II+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "假人祭品",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "彻夜摇滚",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "厨神阿福",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "等待得值",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "金色炊具",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "珠光莲花 II",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "幸运手套",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "摇钱树",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "幸运手套+",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "舞者之冕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "上进心",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "阿福的百宝袋",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "甜点",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "赶海",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "武者之心，灭而后生",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "法师之冕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "真实伤害之冕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "摇滚恶魔之冕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "非主流之冕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "非主流之环",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "光明圣物",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩命运",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "金字塔骗局",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "1个霸符，2个霸符",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "可大可小",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "活体锻炉",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "心之钢之冕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "音乐制作人之冕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "大触打击乐之冕",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "属性叠属性",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "休眠锻炉",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "狂斧渐强音",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "纵深",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "窃贼帮派",
+   "tier": "B",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "进攻宣告",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "腐蚀",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "一二二三",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "清晰头脑",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "泪流成河",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "舞蹈派对",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "浓缩咖啡",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "黄金命运",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "花到上头",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "投资策略",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "挖角",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "皮纳塔",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": " 我看不到舞台",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "属性叠属性 II",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "窃贼帮派 II",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "来个好伙计",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "星界赐福 III",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "绝境反击",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "神力天铸",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "K/DA之冕",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "投资策略 II",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "金鳞精萃",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "光明无赖",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "克隆",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "爆梗重拳",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "化痛苦为激情",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "奢侈品订购",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "生涯规划+",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "生涯规划",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "强化宝盒",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "大触打击乐之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "舞者之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "五杀乐队之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "金蛋",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "爵士乐之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "K/DA之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "法师之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩巡演：真实伤害",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "真实伤害之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "迅击鼓手之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "摇滚恶魔之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "五杀乐队之冕",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩巡演：K/DA+",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩巡演：K/DA",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "编舞师之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "编舞师之冕",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "古典乐之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "心之钢之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "离子火花之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "离子火花之冕",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "音乐制作人之环",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "我又蹦又唱",
+   "tier": "C",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "我欲成仙",
+   "tier": "D",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩巡演：五杀乐队",
+   "tier": "D",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "五杀炫彩巡回+",
+   "tier": "D",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩巡演：离子火花",
+   "tier": "D",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "离子火花棱彩巡回+",
+   "tier": "D",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩巡演：心之钢",
+   "tier": "D",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  },
+  {
+   "name": "棱彩巡演：心之钢+",
+   "tier": "D",
+   "source": "MetaTFT",
+   "kind": "expert_tier"
+  }
+ ],
+ "popular_items": [],
+ "unmapped_optional": [
+  "augment:DA_BronzeForLifeI",
+  "augment:DA_BronzeForLifeII",
+  "augment:DA_BundleOShrooms",
+  "augment:DA_ChallengersGrace",
+  "augment:DA_ClockworkAccelerator",
+  "augment:DA_CognitiveTax",
+  "augment:DA_CognitiveTaxPlus",
+  "augment:DA_ComponentBuffet",
+  "augment:DA_DangerousDuet",
+  "augment:DA_DangerousDuetII",
+  "augment:DA_DangerousDuetIII",
+  "augment:DA_ExplosiveGrowth",
+  "augment:DA_ExplosiveGrowthPlus",
+  "augment:DA_GoingLong",
+  "augment:DA_KnowYourEnemy",
+  "augment:DA_KnowledgeDownload",
+  "augment:DA_LoadedDice",
+  "augment:DA_MaliciousMonetization",
+  "augment:DA_Retribution",
+  "augment:DA_StandUnited",
+  "augment:DA_Steamroll",
+  "augment:DA_VIPAccess",
+  "augment:DA_VIPAccessII",
+  "augment:DA_VIPAccessIIPlus",
+  "augment:DA_VIPAccessPlus",
+  "augment:DA_VIPAccessPlusPlus",
+  "item:DA_Bard19_UniqueItem",
+  "item:DA_ChaliceOfPower",
+  "item:DA_Heavenscale19_DangerousItem",
+  "item:DA_Heavenscale19_HeavenlyPrayer",
+  "item:DA_RanduinsOmen",
+  "item:DA_ZZRotPortal",
+  "item:DA_ZekesHerald"
+ ],
+ "excluded_other_season": [],
+ "mapped_legacy_ids": {},
+ "excluded_sources": [
+  "MetaTFT item feed has a different patch; omitted"
+ ],
+ "note": "Source filters differ. Do not average their statistics. Popular items are not necessarily best items. Expert tiers are not win-rate measurements. The MetaTFT augment feed identifies the season but does not state an exact patch for its expert ratings."
+}

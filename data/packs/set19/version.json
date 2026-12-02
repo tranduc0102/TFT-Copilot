@@ -1,0 +1,114 @@
+{
+ "set": 19,
+ "patch": "19.1",
+ "built_at": "2026-12-02",
+ "locale": "zh_cn",
+ "game_data_source": "tactics.tools",
+ "download_sources": {
+  "tactics_comps": {
+   "url": "https://tactics.tools/team-compositions",
+   "fetched_at": "2026-12-02T06:03:57.067440+00:00",
+   "sha256": "7e81fbca785831c1ae7598444154d81c5866689c8979dd35ba60523565b23214",
+   "last_modified": null,
+   "patch": "19.1"
+  },
+  "tactics_items": {
+   "url": "https://tactics.tools/items",
+   "fetched_at": "2026-12-02T06:03:57.050381+00:00",
+   "sha256": "b2979a7284c12da35915eaf65d5498faecd8b5d77f0514ed2ac2cc11724bf00c",
+   "last_modified": null,
+   "patch": "19.1"
+  },
+  "tactics_units": {
+   "url": "https://tactics.tools/units",
+   "fetched_at": "2026-12-02T06:03:57.076082+00:00",
+   "sha256": "220279b708e91ec0795026c16571f5821082c549ba8f284780e301e220002c47",
+   "last_modified": null,
+   "patch": "19.1"
+  },
+  "metatft_items": {
+   "url": "https://api-hc.metatft.com/tft-comps-api/unit_items_processed",
+   "fetched_at": "2026-12-02T06:03:58.159282+00:00",
+   "sha256": "cb5048789983c4d53a8e814b1c975ba362032c396a6afd86ce1517a667d44088",
+   "last_modified": null
+  },
+  "metatft_augments": {
+   "url": "https://api-hc.metatft.com/tft-stat-api/augments_tiers",
+   "fetched_at": "2026-12-02T06:03:58.169970+00:00",
+   "sha256": "d034dd294c40de2a034e0476be9e52930bbd099d0a87c0654bee260b80bcf2f7",
+   "last_modified": null
+  },
+  "tactics_catalog_page": {
+   "url": "https://tactics.tools/info/units",
+   "sha256": "715a847375b378fc80a723116226b93fd3615708064476d246b45c00a5a19020",
+   "fetched_at": "2026-12-02T06:03:58.425725+00:00"
+  },
+  "tactics_catalog": {
+   "url": "https://tactics.tools/_next/static/chunks/pages/_app-70044bdb519cc06e.js",
+   "sha256": "6513a3b70d2499b63ca052c9f61c0db9ea3ad9cb36bce13ff626f46bba588438",
+   "fetched_at": "2026-12-02T06:03:58.685504+00:00"
+  },
+  "tactics_game_data": {
+   "url": "https://ap.tft.tools/static/s19/data.js",
+   "sha256": "63f2dcbd87b991840697b5469ffaf5cd6a68a23b9a405ce42635ccba19e3b337",
+   "fetched_at": "2026-12-02T06:03:58.880932+00:00"
+  },
+  "tactics_locale_zh": {
+   "url": "https://ap.tft.tools/static/s19/zh.js",
+   "sha256": "b6ac8448af4211436e78c52acea0e26d822230371783fcfdc7505a80f525274b",
+   "fetched_at": "2026-12-02T06:03:59.072738+00:00"
+  },
+  "tactics_locale_vie": {
+   "url": "https://ap.tft.tools/static/s19/vie.js",
+   "sha256": "3b6368bb867016c97380850b4514d82f6fe069ddc08c88cd8ff4786b6e75d175",
+   "fetched_at": "2026-12-02T06:03:59.272223+00:00"
+  },
+  "tactics_locale_en": {
+   "url": "https://ap.tft.tools/static/s19/en.js",
+   "sha256": "6ac18aa4e067b82019ef269dd581a95ba8fe158352729e2c876c0f7ce75173a7",
+   "fetched_at": "2026-12-02T06:03:59.465366+00:00"
+  }
+ },
+ "meta_sources": [
+  {
+   "name": "tactics.tools",
+   "url": "https://tactics.tools/team-compositions",
+   "patch": "19.1",
+   "rank": "Diamond+",
+   "queue": "Ranked",
+   "region": "global",
+   "client_patch_id": {
+    "_0": 16240
+   },
+   "games": 17450,
+   "composition_samples": 9860,
+   "updated_at": "2026-12-02T05:52:14+00:00"
+  },
+  {
+   "name": "MetaTFT",
+   "url": "https://www.metatft.com/augments",
+   "patch": "19.1",
+   "rank": "not specified by source",
+   "queue": "Ranked",
+   "region": "global",
+   "augment_rating": "expert tier list, not measured win rate",
+   "augment_patch": "not specified by source; season only",
+   "author": "META Spencer",
+   "updated_at": "2026-12-02T06:02:43.935000+00:00"
+  }
+ ],
+ "artifacts_sha256": {
+  "data/packs/set19/augments.json": "7bc84274e05c89ac67c71fe31e8f56ce57ac9c12b58ae7de6d1928b7f35d52fe",
+  "data/packs/set19/champions.json": "0ac0df97f58a5e14dab5e90f362fe81ff9531d64c9a7f018932cb4b3b556ee4d",
+  "data/packs/set19/general_strategy.md": "860148d3299488ada46af69a062eef24b485edcdcfbca2a72b6cedca7a487316",
+  "data/packs/set19/items.json": "ed86933ee0bdd6c9e083af4996948ce5063d8900ba940d76ed9acb91c470e2e0",
+  "data/packs/set19/localization.vi.json": "90544e99abb5f1e1900291645ae7b4721f09d8ac4027129e301f6c8cd19775a8",
+  "data/packs/set19/meta_comps.md": "17875507b243871e927438cf1b8f8825c5fd2e7185cf7380dd522dde6523f26a",
+  "data/packs/set19/meta_raw.json": "8a9fc38ddeef047cac42a5db7d1bd748491eec1e1572f7dea2b1d64d70cc8a2f",
+  "data/packs/set19/resident_pack.md": "c369e1b93fd53b9c4c9d8bb9ba4dc7a3a919f8f09b985d6c2adb5489b11a3aa8",
+  "data/packs/set19/search_index.json": "7b9ebf5f2cd6b70e064f55e794d47bedef388173cb567de5ac8bf73dd9aed8ac",
+  "data/packs/set19/summoned_units.json": "a8be94dadee61c9b88be2a542a6c68794a04cb424219fa9d60389d5b593f9b1e",
+  "data/packs/set19/traits.json": "54cd5b1bd9ccc4fa6d6c8ea1169a9ab3b5420d787a299535394bff65702a4a6f",
+  "data/packs/set19/update_report.json": "d71b6fa869126a749a0f1d7184b9eb238b7ec8b1d11b11f92276ca05755f4b3e"
+ }
+}

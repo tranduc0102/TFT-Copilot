@@ -52,6 +52,8 @@ button.active { background: var(--accent); color: #000; border-color: var(--acce
 
 .cost1 { color: #b0b6c3; } .cost2 { color: #5ac87a; } .cost3 { color: #4a9ac8; }
 .cost4 { color: #b06ae0; } .cost5 { color: #e0b34a; }
+.cost7 { color: #f398ff; }
+.btile.cost7 { border-bottom: 2px solid #f398ff; }
 
 /* 浏览面板 (无输入时的二级菜单) */
 .suggest { max-height: 380px; }

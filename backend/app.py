@@ -267,7 +267,7 @@ def api_codex_status(request: Request):
 TOOL_HANDLERS = {
     "lookup_meta": lambda args: KN.lookup_meta(args.get("names") or []),
     "lookup_details": lambda args: KN.lookup(args.get("names") or []),
-    "verify_comp": lambda args: KN.analyze_comp(args.get("units") or [], args.get("emblems") or []),
+    "verify_comp": lambda args: KN.analyze_comp(args.get("units") or [], args.get("emblems") or [], args.get('stars'), args.get('emblem_stars')),
 }
 
 
@@ -276,15 +276,22 @@ def attach_trait_check(structured: dict | None):
     棋子携带的纹章类装备计入羁绊。"""
     if not structured or not structured.get("target_comp"):
         return
-    units, emblems = [], []
+    units, emblems, stars, emblem_stars = [], [], [], []
     for u in structured["target_comp"]:
         if u.get("unit"):
             units.append(u["unit"])
+            stars.append(str(u.get('star', 1)))
         for it in u.get("items") or []:
             if isinstance(it, str) and it.endswith("纹章"):
+                unit_entry = KN.index.get(u.get('unit'), ('', {}))[1]
+                item_entry = KN.index.get(it, ('', {}))[1]
+                kda = next((t['name'] for t in KN.traits if t['apiName'] == 'DA_KDA19'), None)
+                if 'DA_KDA19' in item_entry.get('traits', []) and kda in unit_entry.get('traits', []):
+                    continue
                 emblems.append(it)
+                emblem_stars.append(str(u.get('star', 1)))
     if units:
-        structured["trait_check"] = KN.analyze_comp(units, emblems).splitlines()
+        structured["trait_check"] = KN.analyze_comp(units, emblems, stars, emblem_stars).splitlines()
         code = KN.team_code(units)
         if code:
             structured["team_code"] = code
@@ -305,6 +312,8 @@ def parse_structured(text: str) -> dict | None:
 def icon_url(path: str) -> str:
     if not path:
         return ""
+    if path.startswith('https://ap.tft.tools/'):
+        return path
     p = path.lower().replace(".tex", ".png").replace(".dds", ".png")
     return f"https://raw.communitydragon.org/latest/game/{p}"
 
@@ -312,6 +321,7 @@ def icon_url(path: str) -> str:
 @app.get("/api/data")
 def api_data(request: Request):
     champs = [{"name": c["name"], "apiName": c["apiName"], "cost": c["cost"], "traits": c["traits"], "icon": icon_url(c["icon"]),
+               "unlock": c.get('unlock', []), "unlock_level": c.get('unlock_level'), "unlock_locale": c.get('unlock_locale'),
                **({"forms": c["forms"], "all_traits": c["all_traits"]} if c.get("forms") else {}),
                **({"form_of": c["form_of"]} if c.get("form_of") else {})}
               for c in KN.champions]
@@ -325,6 +335,7 @@ def api_data(request: Request):
     search_file = ROOT / "data" / "packs" / f"set{CFG.get('set', 18)}" / "search_index.json"
     search = json.loads(search_file.read_text(encoding="utf-8")) if search_file.exists() else {}
     return {"version": KN.version, "champions": champs, "items": items,
+            "vision": {"supported": KN.set_number == 18, "model_set": 18, "active_set": KN.set_number},
             "localization": {"vi": VI_LOCALIZATION},
             "meta_info": {"patch": KN.meta_stats.get("patch"), "updated_at": KN.meta_stats.get("updated_at"),
                           "sources": KN.meta_stats.get("sources", []),

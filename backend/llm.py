@@ -30,7 +30,9 @@ TOOL_DEFS = [
             "type": "object",
             "properties": {
                 "units": {"type": "array", "items": {"type": "string"}, "description": "阵容棋子名列表(官方中文名; 拉克丝写具体形态如 '拉克丝 (魔女)')"},
-                "emblems": {"type": "array", "items": {"type": "string"}, "description": "阵容携带的转职纹章列表, 没有则省略"}
+                "emblems": {"type": "array", "items": {"type": "string"}, "description": "阵容携带的转职纹章列表, 没有则省略"},
+                "stars": {"type": "array", "items": {"type": "string", "enum": ["1", "2", "3", "4"]}, "description": "Star levels aligned with units. Required to calculate S19 K/DA, whose thresholds count total stars."},
+                "emblem_stars": {"type": "array", "items": {"type": "string", "enum": ["1", "2", "3", "4"]}, "description": "Holder star levels aligned with emblems. K/DA emblems count their holder's stars. Do not include an emblem already held by a native K/DA unit."}
             },
             "required": ["units"],
         },

@@ -1,0 +1,2424 @@
+[
+ {
+  "name": "伊莉丝",
+  "apiName": "DA_Elise19",
+  "cost": 1,
+  "traits": [
+   "离子火花",
+   "主唱"
+  ],
+  "ability_name": "结茧",
+  "ability_desc": "变为蜘蛛形态，获得280/330/400/470 生命值。随后向本回合造成最多伤害的敌人发射蛛网，晕眩命中的第一个敌人1.5秒，并造成90/135/200/345 魔法伤害。后续施放会治疗230/300/350/400 生命值，然后发射蛛网。",
+  "stats": {
+   "hp": 700,
+   "ad": 50,
+   "as": 0.6,
+   "armor": 40,
+   "mr": 40,
+   "range": 1,
+   "mana": "60/120"
+  },
+  "planner_code": 1021,
+  "icon": "https://ap.tft.tools/img/s99/face/da_elise19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "佐伊",
+  "apiName": "DA_Zoe19",
+  "cost": 1,
+  "traits": [
+   "海之歌",
+   "法师"
+  ],
+  "ability_name": "板式网球",
+  "ability_desc": "向后方发射一颗板式网球并将其引导向相距最远的敌人，对第一个命中的敌人造成470/705/1200/2000 魔法伤害。如果目标阵亡，则该球继续弹射，对下一个命中的敌人造成溢出的伤害。",
+  "stats": {
+   "hp": 500,
+   "ad": 30,
+   "as": 0.7,
+   "armor": 25,
+   "mr": 25,
+   "range": 4,
+   "mana": "15/90"
+  },
+  "planner_code": 1093,
+  "icon": "https://ap.tft.tools/img/s99/face/da_zoe19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "凯南",
+  "apiName": "DA_Kennen19",
+  "cost": 1,
+  "traits": [
+   "真实伤害",
+   "护卫"
+  ],
+  "ability_name": "电流冲击",
+  "ability_desc": "被动：受到的所有伤害降低7 + 6/9/14/17 。每秒电击相邻的敌人，造成12/18/30/50 魔法伤害。",
+  "stats": {
+   "hp": 700,
+   "ad": 45,
+   "as": 0.65,
+   "armor": 45,
+   "mr": 45,
+   "range": 1,
+   "mana": "0/0"
+  },
+  "planner_code": 1039,
+  "icon": "https://ap.tft.tools/img/s99/face/da_kennen19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "凯隐",
+  "apiName": "DA_Kayn19",
+  "cost": 1,
+  "traits": [
+   "心之钢",
+   "舞者"
+  ],
+  "ability_name": "夜之黑影",
+  "ability_desc": "冲刺并横扫，对2格直线内的敌人造成105/160/240/410 + 15/25/45/75 物理伤害。【心之钢】升级：在70%生命值时，化身为影流刺客，短暂进入不可被选取状态，并在本场战斗剩余期间造成35%额外魔法伤害。",
+  "stats": {
+   "hp": 650,
+   "ad": 42,
+   "as": 0.75,
+   "armor": 35,
+   "mr": 35,
+   "range": 1,
+   "mana": "0/30"
+  },
+  "planner_code": 1038,
+  "icon": "https://ap.tft.tools/img/s99/face/da_kayn19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "卡特琳娜",
+  "apiName": "DA_Katarina19",
+  "cost": 1,
+  "traits": [
+   "古典乐",
+   "舞者"
+  ],
+  "ability_name": "刀锋奏鸣曲",
+  "ability_desc": "转动身体，斩击邻格的敌人，造成120/180/285/485 魔法伤害。然后，将当前目标大卸八块，造成240/360/610/1040 魔法伤害。命中的敌人会被沉醉8秒。陷入【沉醉】的敌人会为【古典乐】弈子提供加成。",
+  "stats": {
+   "hp": 650,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 35,
+   "mr": 35,
+   "range": 1,
+   "mana": "0/40"
+  },
+  "planner_code": 1036,
+  "icon": "https://ap.tft.tools/img/s99/face/da_katarina19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "可酷伯",
+  "apiName": "DA_Kobuko19",
+  "cost": 1,
+  "traits": [
+   "高能流行",
+   "主唱"
+  ],
+  "ability_name": "燥起来！",
+  "ability_desc": "被动：你最强大的那个【可酷伯】会获得额外生命值，数额相当于来自你【高能流行】的75%【热度】。主动：激活强化，持续8秒，每秒治疗7/13/23/33 + 35/45/60/85 生命值。",
+  "stats": {
+   "hp": 700,
+   "ad": 65,
+   "as": 0.6,
+   "armor": 40,
+   "mr": 40,
+   "range": 1,
+   "mana": "40/90"
+  },
+  "planner_code": 1040,
+  "icon": "https://ap.tft.tools/img/s99/face/da_kobuko19.jpg",
+  "unlock": [
+   "2-star Ziggs with 1 item"
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "吉格斯",
+  "apiName": "DA_Ziggs19",
+  "cost": 1,
+  "traits": [
+   "高能流行",
+   "法师",
+   "迅击鼓手"
+  ],
+  "ability_name": "闪耀三连弹",
+  "ability_desc": "被动：攻击造成40/60/90/150 额外魔法伤害。主动：向目标投掷一颗炸弹，对其造成155/235/355/600 魔法伤害，并对邻格的敌人们造成70/105/160/275 魔法伤害。",
+  "stats": {
+   "hp": 500,
+   "ad": 10,
+   "as": 0.7,
+   "armor": 25,
+   "mr": 25,
+   "range": 4,
+   "mana": "0/50"
+  },
+  "planner_code": 1092,
+  "icon": "https://ap.tft.tools/img/s99/face/da_ziggs19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "塔里克",
+  "apiName": "DA_Taric19",
+  "cost": 1,
+  "traits": [
+   "海之歌",
+   "主宰"
+  ],
+  "ability_name": "美妙回响",
+  "ability_desc": "为【塔里克】和附近一名受伤的友军提供持续4秒的275/350/500/650 护盾值。",
+  "stats": {
+   "hp": 700,
+   "ad": 65,
+   "as": 0.65,
+   "armor": 40,
+   "mr": 40,
+   "range": 1,
+   "mana": "30/90"
+  },
+  "planner_code": 1072,
+  "icon": "https://ap.tft.tools/img/s99/face/da_taric19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "奥拉夫",
+  "apiName": "DA_Olaf19",
+  "cost": 1,
+  "traits": [
+   "五杀乐队",
+   "摇滚恶魔",
+   "主宰"
+  ],
+  "ability_name": "末日摇滚",
+  "ability_desc": "被动：攻击时，治疗自身6.5/12/21/30 + 12/16/25/34 生命值。阵亡时，转而治疗至满生命值并获得100%攻击速度，但每秒持续失去22%最大生命值。",
+  "stats": {
+   "hp": 650,
+   "ad": 60,
+   "as": 0.6,
+   "armor": 40,
+   "mr": 40,
+   "range": 1,
+   "mana": "0/0"
+  },
+  "planner_code": 1095,
+  "icon": "https://ap.tft.tools/img/s99/face/da_olaf19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "妮蔻",
+  "apiName": "DA_Neeko19",
+  "cost": 1,
+  "traits": [
+   "K/DA",
+   "安可",
+   "天才"
+  ],
+  "ability_name": "K/DA粉丝俱乐部",
+  "ability_desc": "召集K/DA粉丝俱乐部，向目标投掷3条彩带，每条彩带造成70/105/155/275 魔法伤害。如果该伤害击杀了敌人，则永久获得1%法术加成。",
+  "stats": {
+   "hp": 500,
+   "ad": 30,
+   "as": 0.7,
+   "armor": 25,
+   "mr": 25,
+   "range": 4,
+   "mana": "0/40"
+  },
+  "planner_code": 1052,
+  "icon": "https://ap.tft.tools/img/s99/face/da_neeko19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "瑟提",
+  "apiName": "DA_Sett19",
+  "cost": 1,
+  "traits": [
+   "心之钢",
+   "主唱"
+  ],
+  "ability_name": "我行我路",
+  "ability_desc": "被动：从所有来源中额外获得30%最大生命值。主动：治疗200/210/220/230 + 28/50/91/131 生命值。对目标打击两次，每次造成49/88/159/229 物理伤害。【心之钢】升级：每4秒，治疗4%最大生命值，治疗量根据已损失生命值最多提升100%。",
+  "stats": {
+   "hp": 700,
+   "ad": 45,
+   "as": 0.6,
+   "armor": 30,
+   "mr": 30,
+   "range": 1,
+   "mana": "30/90"
+  },
+  "planner_code": 1064,
+  "icon": "https://ap.tft.tools/img/s99/face/da_sett19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "纳尔",
+  "apiName": "DA_Gnar19",
+  "cost": 1,
+  "traits": [
+   "五杀乐队",
+   "花式射手"
+  ],
+  "ability_name": "硬石摇滚",
+  "ability_desc": "被动：每第三次攻击会转为投掷岩石，造成120/180/270/460 物理伤害，并为【纳尔】提供9% 攻击速度。",
+  "stats": {
+   "hp": 500,
+   "ad": 40,
+   "as": 0.7,
+   "armor": 25,
+   "mr": 25,
+   "range": 4,
+   "mana": "0/3"
+  },
+  "planner_code": 1026,
+  "icon": "https://ap.tft.tools/img/s99/face/da_gnar19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "芸阿娜",
+  "apiName": "DA_Yunara19",
+  "cost": 1,
+  "traits": [
+   "离子火花",
+   "迅击鼓手"
+  ],
+  "ability_name": "青春灵蕴拳",
+  "ability_desc": "本场战斗结束前，攻击会额外发射一颗法球，造成13/20/30/50 + 3/5/7/12 物理伤害。",
+  "stats": {
+   "hp": 500,
+   "ad": 50,
+   "as": 0.7,
+   "armor": 25,
+   "mr": 25,
+   "range": 4,
+   "mana": "50/80"
+  },
+  "planner_code": 1088,
+  "icon": "https://ap.tft.tools/img/s99/face/da_yunara19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "莉莉娅",
+  "apiName": "DA_Lillia19",
+  "cost": 1,
+  "traits": [
+   "K/DA",
+   "护卫"
+  ],
+  "ability_name": "我们爱你们，K/DA",
+  "ability_desc": "治疗305/375/575/775 生命值并打击目标位置，对半径1格内的敌人造成120/180/270/460 魔法伤害和持续5秒的10%弱化。弱化：降低伤害增幅",
+  "stats": {
+   "hp": 700,
+   "ad": 45,
+   "as": 0.6,
+   "armor": 40,
+   "mr": 40,
+   "range": 1,
+   "mana": "40/100"
+  },
+  "planner_code": 1043,
+  "icon": "https://ap.tft.tools/img/s99/face/da_lillia19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "韦鲁斯",
+  "apiName": "DA_Varus19",
+  "cost": 1,
+  "traits": [
+   "摇滚恶魔",
+   "安可"
+  ],
+  "ability_name": "一千根箭",
+  "ability_desc": "射出一阵箭雨，对目标造成245/370/590/1000 + 30/45/70/115 物理伤害，并对邻格的敌人们造成122.5/185/295/500 + 15/22.5/35/57.5 伤害。施加持续4秒的20%缓速。缓速：降低攻击速度",
+  "stats": {
+   "hp": 500,
+   "ad": 35,
+   "as": 0.7,
+   "armor": 25,
+   "mr": 25,
+   "range": 4,
+   "mana": "30/70"
+  },
+  "planner_code": 1078,
+  "icon": "https://ap.tft.tools/img/s99/face/da_varus19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "伊泽瑞尔",
+  "apiName": "DA_Ezreal19",
+  "cost": 2,
+  "traits": [
+   "心之钢",
+   "安可"
+  ],
+  "ability_name": "咬紧牙关",
+  "ability_desc": "发射一枚飞弹标记目标，随后发射一道震波将其引爆。爆炸对目标造成190/285/440 + 30/45/70 物理伤害，并对1格内的敌人造成62.7/94.05/145.2 + 9.9/14.85/23.1 物理伤害。【心之钢】升级：引爆造成25%额外伤害。每第3次施放会改为命中半径2格内的敌人。",
+  "stats": {
+   "hp": 550,
+   "ad": 40,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 4,
+   "mana": "0/35"
+  },
+  "planner_code": 1023,
+  "icon": "https://ap.tft.tools/img/s99/face/da_ezreal19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "俄洛伊",
+  "apiName": "DA_Illaoi19",
+  "cost": 2,
+  "traits": [
+   "酷炫节拍",
+   "主唱"
+  ],
+  "ability_name": "金曲版税",
+  "ability_desc": "主动：治疗300/350/550 生命值并在一条长2格的直线上造成 120/180/270 魔法伤害。任务：在玩家战斗期间施放技能时，【俄洛伊】获得2名望，且你每拥有10金币，【俄洛伊】便额外多获得1名望，每次获得名望最大值出现在70金币。在185名望时，【俄洛伊】晋升为白金认证，从而获得15%伤害减免，并且每次施放技能时转而掉落1金币。【俄洛伊】晋升为白金认证！",
+  "stats": {
+   "hp": 950,
+   "ad": 50,
+   "as": 0.65,
+   "armor": 45,
+   "mr": 45,
+   "range": 1,
+   "mana": "30/90"
+  },
+  "planner_code": 1029,
+  "icon": "https://ap.tft.tools/img/s99/face/da_illaoi19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "内瑟斯",
+  "apiName": "DA_Nasus19",
+  "cost": 2,
+  "traits": [
+   "古典乐",
+   "护卫"
+  ],
+  "ability_name": "文艺恩主",
+  "ability_desc": "创造一个大小为2格的华丽领域，持续5秒。在激活状态下，每秒治疗自身100/130/225 生命值，并为领域内的友军治疗20/30/50 生命值。敌人会受到30/45/70 魔法伤害，如果他们的最大生命值低于【内瑟斯】，则会被沉醉。陷入【沉醉】的敌人会为【古典乐】弈子提供加成。",
+  "stats": {
+   "hp": 950,
+   "ad": 50,
+   "as": 0.6,
+   "armor": 45,
+   "mr": 45,
+   "range": 1,
+   "mana": "25/75"
+  },
+  "planner_code": 1098,
+  "icon": "https://ap.tft.tools/img/s99/face/da_nasus19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "卡尔萨斯",
+  "apiName": "DA_Karthus19",
+  "cost": 2,
+  "traits": [
+   "五杀乐队",
+   "法师"
+  ],
+  "ability_name": "安魂曲",
+  "ability_desc": "短暂延迟后，对当前目标造成440/660/1000 魔法伤害。如果目标阵亡，则以70%效能重新施放该技能。",
+  "stats": {
+   "hp": 550,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 4,
+   "mana": "10/50"
+  },
+  "planner_code": 1035,
+  "icon": "https://ap.tft.tools/img/s99/face/da_karthus19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "卡蜜尔",
+  "apiName": "DA_Camille19",
+  "cost": 2,
+  "traits": [
+   "摇滚恶魔",
+   "舞者"
+  ],
+  "ability_name": "穿心钩索",
+  "ability_desc": "被动：目标阵亡时，向下一个目标射出钩索，并对其造成90/135/210 物理伤害。主动：挥腿横扫，在锥形范围内造成180/270/450 + 60/90/135 物理伤害。",
+  "stats": {
+   "hp": 750,
+   "ad": 45,
+   "as": 0.8,
+   "armor": 45,
+   "mr": 45,
+   "range": 1,
+   "mana": "0/40"
+  },
+  "planner_code": 1016,
+  "icon": "https://ap.tft.tools/img/s99/face/da_camille19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "卢锡安",
+  "apiName": "DA_Lucian19",
+  "cost": 2,
+  "traits": [
+   "爵士乐",
+   "音乐制作人",
+   "安可"
+  ],
+  "ability_name": "冷酷追击",
+  "ability_desc": "冲刺至附近的一个格子，随后向目标射出两发子弹，每发造成90/135/205 + 8/12/18 物理伤害。",
+  "stats": {
+   "hp": 550,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 4,
+   "mana": "0/20"
+  },
+  "planner_code": 1045,
+  "icon": "https://ap.tft.tools/img/s99/face/da_lucian19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "古拉加斯",
+  "apiName": "DA_Gragas19",
+  "cost": 2,
+  "traits": [
+   "K/DA",
+   "主宰"
+  ],
+  "ability_name": "粉丝欢闹",
+  "ability_desc": "在5秒内变得活力四射，从而每秒回复19/34/62 + 60/66/74 生命值并且攻击造成57/103/185 + 60/80/100 额外魔法伤害。每有一名3星【K/DA】友军，这两个效果都会提升12%。",
+  "stats": {
+   "hp": 950,
+   "ad": 50,
+   "as": 0.55,
+   "armor": 45,
+   "mr": 45,
+   "range": 1,
+   "mana": "30/80"
+  },
+  "planner_code": 1027,
+  "icon": "https://ap.tft.tools/img/s99/face/da_gragas19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "奇亚娜",
+  "apiName": "DA_Qiyana19",
+  "cost": 2,
+  "traits": [
+   "真实伤害",
+   "非主流"
+  ],
+  "ability_name": "随机播放歌单",
+  "ability_desc": "被动：【奇亚娜】的环刃会定期改变颜色，为她的技能提供加成效果。主动：冲刺，攻击一条直线上的敌人，对目标造成210/315/475 + 30/45/70 物理伤害，对其他命中的敌人造成105/157.5/237.5 + 15/22.5/35 物理伤害。红色：造成20%额外伤害绿色：治疗自身相当于20%造成伤害的生命值蓝色：返还10法力值金色：获得1金币，并随机使用另一种效果。",
+  "stats": {
+   "hp": 750,
+   "ad": 45,
+   "as": 0.8,
+   "armor": 40,
+   "mr": 40,
+   "range": 1,
+   "mana": "0/40"
+  },
+  "planner_code": 1057,
+  "icon": "https://ap.tft.tools/img/s99/face/da_qiyana19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "安妮",
+  "apiName": "DA_Annie19",
+  "cost": 2,
+  "traits": [
+   "离子火花",
+   "法师",
+   "主宰"
+  ],
+  "ability_name": "就是我们点的火",
+  "ability_desc": "获得持续4秒的325/375/525 护盾。释放一道锥形火焰，造成80/120/180 魔法伤害和持续4秒的1%灼烧和重伤。",
+  "stats": {
+   "hp": 900,
+   "ad": 50,
+   "as": 0.6,
+   "armor": 45,
+   "mr": 45,
+   "range": 1,
+   "mana": "20/80"
+  },
+  "planner_code": 1008,
+  "icon": "https://ap.tft.tools/img/s99/face/da_annie19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "崔丝塔娜",
+  "apiName": "DA_Tristana19",
+  "cost": 2,
+  "traits": [
+   "高能流行",
+   "音乐制作人"
+  ],
+  "ability_name": "爆头狂摇",
+  "ability_desc": "向附近3名敌人投掷炸弹并引爆，每颗炸弹造成 125/190/285 + 15/20/30 物理伤害。最后一次引爆会改为造成250/380/570 + 30/40/60 物理伤害。",
+  "stats": {
+   "hp": 550,
+   "ad": 45,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 4,
+   "mana": "0/55"
+  },
+  "planner_code": 1076,
+  "icon": "https://ap.tft.tools/img/s99/face/da_tristana19.jpg",
+  "unlock": [
+   "Get 5 kills with Hyperpop active."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "拉克丝",
+  "apiName": "DA_Lux19",
+  "cost": 2,
+  "traits": [
+   "离子火花",
+   "天才"
+  ],
+  "ability_name": "拉克丝拉克丝射线！",
+  "ability_desc": "将棱镜抛向空中，随后发出光束轰击棱镜。光束分裂，对目标造成 300/450/675 魔法伤害，并对另一名附近的敌人造成160/240/360 伤害。每有一个敌人因此阵亡，就会获得8法力值。",
+  "stats": {
+   "hp": 550,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 4,
+   "mana": "0/40"
+  },
+  "planner_code": 1047,
+  "icon": "https://ap.tft.tools/img/s99/face/da_lux19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "烈娜塔·戈拉斯克",
+  "apiName": "DA_RenataGlasc19",
+  "cost": 2,
+  "traits": [
+   "古典乐",
+   "编舞师"
+  ],
+  "ability_name": "音谋诡计",
+  "ability_desc": "向目标发射一道音符，为其施加2层毒素。毒素层数会在15秒内持续造成160/240/580 魔法伤害。此外，对2个附近的敌人施加1层毒素，优先选择未中毒的敌人。敌人在被施加毒素时会被沉醉3秒，如果其星级小于【烈娜塔·戈拉斯克】，则持续6秒。陷入【沉醉】的敌人会为【古典乐】弈子提供加成。",
+  "stats": {
+   "hp": 550,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 4,
+   "mana": "0/45"
+  },
+  "planner_code": 1059,
+  "icon": "https://ap.tft.tools/img/s99/face/da_renataglasc19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "璐璐",
+  "apiName": "DA_Lulu19",
+  "cost": 2,
+  "traits": [
+   "高能流行",
+   "编舞师"
+  ],
+  "ability_name": "气氛女孩",
+  "ability_desc": "在两种效果间轮换：奇思妙想！：为一名友军提供45%/55%/65% + 35%持续衰减的攻击速度和20/30/45 普攻附加魔法伤害，持续5秒。狂野生长：在5秒内，使一名友军的生命值提升175/260/395 。在激活状态下，邻格的敌人们每秒受到20/30/45 魔法伤害。",
+  "stats": {
+   "hp": 550,
+   "ad": 35,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 4,
+   "mana": "0/40"
+  },
+  "planner_code": 1046,
+  "icon": "https://ap.tft.tools/img/s99/face/da_lulu19.jpg",
+  "unlock": [
+   "Have your Hyperpop champions cast 10 times with the trait active."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "艾希",
+  "apiName": "DA_Ashe19",
+  "cost": 2,
+  "traits": [
+   "海之歌",
+   "迅击鼓手"
+  ],
+  "ability_name": "感觉火力全开",
+  "ability_desc": "接下来的6次攻击获得30% + 20% 攻击速度，且攻击会替换为连射3支箭矢。每支箭矢造成35/53/80 物理伤害。",
+  "stats": {
+   "hp": 550,
+   "ad": 50,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 5,
+   "mana": "20/60"
+  },
+  "planner_code": 1010,
+  "icon": "https://ap.tft.tools/img/s99/face/da_ashe19.jpg",
+  "unlock": [
+   "A Beach Pop champion with 2 items."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "莎弥拉",
+  "apiName": "DA_Samira19",
+  "cost": 2,
+  "traits": [
+   "古典乐",
+   "非主流",
+   "花式射手"
+  ],
+  "ability_name": "子弹与玫瑰",
+  "ability_desc": "被动：【莎弥拉】对敌人造成暴击时，目标会被沉醉7秒。主动：向当前目标射出10发子弹，每发造成31/47/70 + 4/6/9 伤害。陷入【沉醉】的敌人会为【古典乐】弈子提供加成。",
+  "stats": {
+   "hp": 550,
+   "ad": 42,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 4,
+   "mana": "0/55"
+  },
+  "planner_code": 1061,
+  "icon": "https://ap.tft.tools/img/s99/face/da_samira19.jpg",
+  "unlock": [
+   "2 items on a Classical, Renegade, or Trickshot champion."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "萨勒芬妮",
+  "apiName": "DA_Seraphine19_Indie",
+  "cost": 2,
+  "traits": [
+   "独立音乐人"
+  ],
+  "ability_name": "宠粉直播",
+  "ability_desc": "独立音乐人：向目标释放音符洪流，同时为粉丝摆出造型，在2.5秒里持续造成550/825/1240 魔法伤害。明日新星：对附近的敌人释放额外音符。超级巨星：对每个敌人投掷高音音符。",
+  "stats": {
+   "hp": 700,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 30,
+   "mr": 30,
+   "range": 4,
+   "mana": "0/50"
+  },
+  "planner_code": 1063,
+  "icon": "https://ap.tft.tools/img/s99/face/da_seraphine19_indie.jpg",
+  "unlock": [
+   "Reroll 4 times before Stage 2 Carousel."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "贾克斯",
+  "apiName": "DA_Jax19",
+  "cost": 2,
+  "traits": [
+   "电子舞曲",
+   "护卫",
+   "迅击鼓手"
+  ],
+  "ability_name": "瞬间上头",
+  "ability_desc": "猛击当前目标，造成200/300/480 魔法伤害，并治疗相当于20%造成伤害的生命值。获得持续到战斗环节结束的15%攻击速度。【电子舞曲】升级：向距离最近的2个敌人发射光束，造成50/75/115 魔法伤害，每穿过一个敌人则伤害降低40%。",
+  "stats": {
+   "hp": 750,
+   "ad": 15,
+   "as": 0.75,
+   "armor": 50,
+   "mr": 50,
+   "range": 1,
+   "mana": "0/30"
+  },
+  "planner_code": 1031,
+  "icon": "https://ap.tft.tools/img/s99/face/da_jax19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "雷克顿",
+  "apiName": "DA_Renekton19",
+  "cost": 2,
+  "traits": [
+   "海之歌",
+   "主唱"
+  ],
+  "ability_name": "鳄鱼摇滚",
+  "ability_desc": "体型变大，获得180/230/325 最大生命值，持续到本场战斗结束。随后旋转，从而对邻格的敌人们造成76/137/246 + 100/145/240 物理伤害。",
+  "stats": {
+   "hp": 950,
+   "ad": 50,
+   "as": 0.65,
+   "armor": 40,
+   "mr": 40,
+   "range": 1,
+   "mana": "60/110"
+  },
+  "planner_code": 1060,
+  "icon": "https://ap.tft.tools/img/s99/face/da_renekton19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "伊芙琳",
+  "apiName": "DA_Evelynn19",
+  "cost": 3,
+  "traits": [
+   "K/DA",
+   "非主流"
+  ],
+  "ability_name": "VILLAIN(反派)",
+  "ability_desc": "被动：战斗开始时，传送至当前目标的背后，然后获得持续15秒的隐蔽状态。处于隐蔽状态时，不可被普攻选取，在至少有3名其他友军存活时，获得50%伤害减免。主动：对当前目标造成230/345/550 魔法伤害，并对半圆范围内的其他敌人造成90/135/215 魔法伤害。无视敌人的40%魔法抗性。",
+  "stats": {
+   "hp": 850,
+   "ad": 30,
+   "as": 0.8,
+   "armor": 50,
+   "mr": 50,
+   "range": 1,
+   "mana": "0/40"
+  },
+  "planner_code": 1022,
+  "icon": "https://ap.tft.tools/img/s99/face/da_evelynn19.jpg",
+  "unlock": [
+   "3 unique K/DA or Renegade champions."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "佛耶戈",
+  "apiName": "DA_Viego19",
+  "cost": 3,
+  "traits": [
+   "五杀乐队",
+   "编舞师",
+   "舞者"
+  ],
+  "ability_name": "特别对待",
+  "ability_desc": "在目标周围召唤10把剑。短暂延迟后，将其贯穿，每把剑造成26/40/63 + 3/5/7 物理伤害。每参与击杀8次，就会永久获得一把剑。",
+  "stats": {
+   "hp": 850,
+   "ad": 55,
+   "as": 0.8,
+   "armor": 55,
+   "mr": 55,
+   "range": 1,
+   "mana": "0/40"
+  },
+  "planner_code": 1081,
+  "icon": "https://ap.tft.tools/img/s99/face/da_viego19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "加里奥",
+  "apiName": "DA_Galio19",
+  "cost": 3,
+  "traits": [
+   "爵士乐",
+   "主唱"
+  ],
+  "ability_name": "奏响风暴",
+  "ability_desc": "获得持续4秒的110/198/356 + 325/400/550 护盾值。晕眩本场战斗中造成最多伤害的敌人1秒，并对其造成120/180/300 魔法伤害。",
+  "stats": {
+   "hp": 1100,
+   "ad": 50,
+   "as": 0.65,
+   "armor": 50,
+   "mr": 50,
+   "range": 1,
+   "mana": "50/120"
+  },
+  "planner_code": 1024,
+  "icon": "https://ap.tft.tools/img/s99/face/da_galio19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "卡莎",
+  "apiName": "DA_KaiSa19",
+  "cost": 3,
+  "traits": [
+   "K/DA",
+   "花式射手"
+  ],
+  "ability_name": "弹如雨下",
+  "ability_desc": "被动：每3次攻击发射3枚飞弹，造成33/50/80 + 6/9/15 物理伤害。主动：获得持续到战斗结束的15%攻击速度。",
+  "stats": {
+   "hp": 650,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 35,
+   "mr": 35,
+   "range": 5,
+   "mana": "0/30"
+  },
+  "planner_code": 1034,
+  "icon": "https://ap.tft.tools/img/s99/face/da_kaisa19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "奎桑提",
+  "apiName": "DA_KSante19",
+  "cost": 3,
+  "traits": [
+   "心之钢",
+   "护卫"
+  ],
+  "ability_name": "在你的世界！",
+  "ability_desc": "获得持续4秒的550/650/800 护盾值。冲锋并将目标向后击退，使目标和命中的其他敌人晕眩1.25秒。然后猛击目标，造成150/225/360 物理伤害。冲锋结束后，嘲讽附近的敌人。【心之钢】升级：获得25护甲和魔法抗性，并在攻击时造成0.5/0.75/1.2 + 0.5/0.75/1.2 额外物理伤害。",
+  "stats": {
+   "hp": 1100,
+   "ad": 50,
+   "as": 0.65,
+   "armor": 50,
+   "mr": 50,
+   "range": 1,
+   "mana": "70/140"
+  },
+  "planner_code": 1041,
+  "icon": "https://ap.tft.tools/img/s99/face/da_ksante19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "巴德",
+  "apiName": "DA_Bard19",
+  "cost": 3,
+  "traits": [
+   "爵士乐",
+   "迅击鼓手"
+  ],
+  "ability_name": "来与我共嗡",
+  "ability_desc": "被动：获得【旅者号角】。在被装备的状态下，施放技能会生成经验值并且攻击会提供额外法力值。主动：召唤一波木灵，对命中的敌人造成265/400/650 魔法伤害，每穿过一个敌人，造成的伤害就会降低30%(最低为30%)。",
+  "stats": {
+   "hp": 650,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 35,
+   "mr": 35,
+   "range": 4,
+   "mana": "20/80"
+  },
+  "planner_code": 1012,
+  "icon": "https://ap.tft.tools/img/s99/face/da_bard19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "布隆",
+  "apiName": "DA_Braum19",
+  "cost": 3,
+  "traits": [
+   "酷炫节拍",
+   "主宰"
+  ],
+  "ability_name": "重打猛击",
+  "ability_desc": "获得持续4秒的275/325/375 + 110/198/356 护盾。然后猛击地面，对邻格的敌人们造成120/180/300 魔法伤害，并将其晕眩1.5秒。",
+  "stats": {
+   "hp": 1100,
+   "ad": 55,
+   "as": 0.6,
+   "armor": 50,
+   "mr": 50,
+   "range": 1,
+   "mana": "75/135"
+  },
+  "planner_code": 1014,
+  "icon": "https://ap.tft.tools/img/s99/face/da_braum19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "德莱文",
+  "apiName": "DA_Draven19",
+  "cost": 3,
+  "traits": [
+   "酷炫节拍",
+   "花式射手"
+  ],
+  "ability_name": "你让我团团转(就像把飞斧)",
+  "ability_desc": "向目标投掷一张巨大的旋转唱片，造成155/235/370 物理伤害。唱片会留下一个持续3秒的漩涡，使1格内的敌人每秒分摊125/190/300 + 15/25/35 物理伤害。",
+  "stats": {
+   "hp": 650,
+   "ad": 45,
+   "as": 0.75,
+   "armor": 35,
+   "mr": 35,
+   "range": 4,
+   "mana": "0/60"
+  },
+  "planner_code": 1018,
+  "icon": "https://ap.tft.tools/img/s99/face/da_draven19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "提伯斯",
+  "apiName": "DA_Tibbers19",
+  "cost": 3,
+  "traits": [
+   "离子火花",
+   "护卫"
+  ],
+  "ability_name": "女孩最好的朋友",
+  "ability_desc": "被动：在30%生命值时，或当你最强大的那个【安妮】阵亡时，进入狂暴状态，获得300/500/800最大生命值、100%物理加成，以及在6秒内持续衰减的200%攻击速度。主动：获得持续4秒的550/650/800 护盾。如果已处于狂暴状态，则刷新该持续衰减的攻击速度。",
+  "stats": {
+   "hp": 0,
+   "ad": 50,
+   "as": 0.65,
+   "armor": 50,
+   "mr": 50,
+   "range": 1,
+   "mana": "40/100"
+  },
+  "planner_code": 1075,
+  "icon": "https://ap.tft.tools/img/s99/face/da_tibbers19.jpg",
+  "unlock": [
+   "2-star Annie holding 1 item."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "斯维因",
+  "apiName": "DA_Swain19",
+  "cost": 3,
+  "traits": [
+   "摇滚恶魔",
+   "法师",
+   "主唱"
+  ],
+  "ability_name": "残酷恶魔的行动纲领",
+  "ability_desc": "进入恶魔形态，获得220/275/400 最大生命值，且每秒对邻格的敌人们造成20/30/48 魔法伤害。后续施放时治疗275/350/475 生命值，并使伤害提升5/8/12 。",
+  "stats": {
+   "hp": 1100,
+   "ad": 40,
+   "as": 0.6,
+   "armor": 50,
+   "mr": 50,
+   "range": 1,
+   "mana": "70/120"
+  },
+  "planner_code": 1069,
+  "icon": "https://ap.tft.tools/img/s99/face/da_swain19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "玛尔扎哈",
+  "apiName": "DA_Malzahar19",
+  "cost": 3,
+  "traits": [
+   "作曲家",
+   "天才"
+  ],
+  "ability_name": "禁忌魔音",
+  "ability_desc": "对目标发射一道光束达2秒，造成260/390/625 魔法伤害。该能量会按一定节奏爆炸4次，对1格范围内的敌人施加持续4秒的30%魔抗击碎，且每次爆发都会造成36/54/86 魔法伤害。魔抗击碎：降低魔法抗性",
+  "stats": {
+   "hp": 800,
+   "ad": 35,
+   "as": 0.8,
+   "armor": 35,
+   "mr": 35,
+   "range": 4,
+   "mana": "0/55"
+  },
+  "planner_code": 1048,
+  "icon": "https://ap.tft.tools/img/s99/face/da_malzahar19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "艾克",
+  "apiName": "DA_Ekko19",
+  "cost": 3,
+  "traits": [
+   "真实伤害",
+   "主宰",
+   "天才"
+  ],
+  "ability_name": "时光倒流",
+  "ability_desc": "被动：回溯4秒内的30%所受伤害。主动：立即治疗自身，相当于正在回溯的所有伤害+125/150/200 生命值。随后敲击当前目标，造成230/345/675 魔法伤害。",
+  "stats": {
+   "hp": 1100,
+   "ad": 50,
+   "as": 0.65,
+   "armor": 50,
+   "mr": 50,
+   "range": 1,
+   "mana": "30/120"
+  },
+  "planner_code": 1020,
+  "icon": "https://ap.tft.tools/img/s99/face/da_ekko19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "贝蕾亚",
+  "apiName": "DA_Briar19",
+  "cost": 3,
+  "traits": [
+   "离子火花",
+   "舞者"
+  ],
+  "ability_name": "零食噬击",
+  "ability_desc": "治疗80/120/160 生命值，并向3格内相距最远的敌人踢出一份零食。冲向它，在1格区域内造成95/145/230 物理伤害。随后大快朵颐，在接下来的3次攻击中获得200%攻击速度，并将这些攻击替换为斩击，造成80/120/190 物理伤害。",
+  "stats": {
+   "hp": 850,
+   "ad": 50,
+   "as": 0.8,
+   "armor": 45,
+   "mr": 45,
+   "range": 1,
+   "mana": "0/30"
+  },
+  "planner_code": 1015,
+  "icon": "https://ap.tft.tools/img/s99/face/da_briar19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "赛娜",
+  "apiName": "DA_Senna19",
+  "cost": 3,
+  "traits": [
+   "真实伤害",
+   "音乐制作人"
+  ],
+  "ability_name": "毁灭回响",
+  "ability_desc": "轰击目标，造成175/265/450 + 25/35/60 物理伤害并标记该目标。如果其已被标记，则转而将它引爆，造成262.5/397.5/675 + 37.5/52.5/90 伤害。在引爆或击杀被标记的敌人后，获得持续到战斗结束的8%伤害增幅。",
+  "stats": {
+   "hp": 650,
+   "ad": 55,
+   "as": 0.75,
+   "armor": 35,
+   "mr": 35,
+   "range": 4,
+   "mana": "0/20"
+  },
+  "planner_code": 1062,
+  "icon": "https://ap.tft.tools/img/s99/face/da_senna19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "辛德拉",
+  "apiName": "DA_Syndra19",
+  "cost": 3,
+  "traits": [
+   "海之歌",
+   "编舞师"
+  ],
+  "ability_name": "发球时间",
+  "ability_desc": "向当前目标扣杀一记排球，造成350/525/850 魔法伤害。它会弹射到他们身后装备最少的敌人，造成 110/165/265 魔法伤害。",
+  "stats": {
+   "hp": 650,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 35,
+   "mr": 35,
+   "range": 4,
+   "mana": "0/30"
+  },
+  "planner_code": 1070,
+  "icon": "https://ap.tft.tools/img/s99/face/da_syndra19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "阿木木",
+  "apiName": "DA_Amumu19",
+  "cost": 3,
+  "traits": [
+   "EMO"
+  ],
+  "ability_name": "如此悲伤而孤独",
+  "ability_desc": "治疗450/575/725 生命值。向相距最近的4名敌人投掷绷带，造成100/150/240 魔法伤害并使其晕眩1.25/1.5/1.75秒。",
+  "stats": {
+   "hp": 1200,
+   "ad": 50,
+   "as": 0.65,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "60/120"
+  },
+  "planner_code": 1007,
+  "icon": "https://ap.tft.tools/img/s99/face/da_amumu19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "亚索",
+  "apiName": "DA_Yasuo19",
+  "cost": 4,
+  "traits": [
+   "真实伤害",
+   "舞者"
+  ],
+  "ability_name": "狂风绝息斩",
+  "ability_desc": "冲刺并向前突刺，对一条直线内的敌人们造成180/270/1400 物理伤害。每第3次施放会击飞当前目标，并对其造成400/600/2500 物理伤害。然后将其猛砸下来，对1/1/2格内的敌人们造成180/270/2000 + 30/45/200 物理伤害。",
+  "stats": {
+   "hp": 1100,
+   "ad": 60,
+   "as": 0.85,
+   "armor": 65,
+   "mr": 65,
+   "range": 1,
+   "mana": "0/30"
+  },
+  "planner_code": 1085,
+  "icon": "https://ap.tft.tools/img/s99/face/da_yasuo19.jpg",
+  "unlock": [
+   "6 unique star levels of True Damage or Slayer champions."
+  ],
+  "unlock_level": 7,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "凯尔",
+  "apiName": "DA_Kayle19",
+  "cost": 4,
+  "traits": [
+   "五杀乐队",
+   "迅击鼓手"
+  ],
+  "ability_name": "前往地狱的阶梯",
+  "ability_desc": "被动：攻击会造成40/60/500 额外魔法伤害。主动：在4秒内，获得80%攻击速度、无限距离，并且每次攻击都会召唤一把圣剑。随后，对目标降下剑雨，对2格内的所有敌人造成180/270/2000 伤害，并且每把圣剑会对目标额外造成42/63/480 魔法伤害。",
+  "stats": {
+   "hp": 850,
+   "ad": 10,
+   "as": 0.8,
+   "armor": 40,
+   "mr": 40,
+   "range": 4,
+   "mana": "0/50"
+  },
+  "planner_code": 1037,
+  "icon": "https://ap.tft.tools/img/s99/face/da_kayle19.jpg",
+  "unlock": [
+   "4 unique Pentakill or Swiftstriker champions."
+  ],
+  "unlock_level": 7,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "孙悟空",
+  "apiName": "DA_Wukong19",
+  "cost": 4,
+  "traits": [
+   "国风"
+  ],
+  "ability_name": "万千幻象戏法",
+  "ability_desc": "治疗108/194/350 + 375/450/2000 生命值，并在一个2格圆形范围中派出6个分身，随后分身会迅速折返。分身会从它们途经的敌人身上偷取5护甲和魔法抗性，并造成30/45/2500 物理伤害。当它们返回时，【孙悟空】获得这些偷来的防御属性。",
+  "stats": {
+   "hp": 1350,
+   "ad": 60,
+   "as": 0.65,
+   "armor": 65,
+   "mr": 65,
+   "range": 1,
+   "mana": "40/100"
+  },
+  "planner_code": 1083,
+  "icon": "https://ap.tft.tools/img/s99/face/da_wukong19.jpg",
+  "unlock": [
+   "Allies deal 25000 damage while fielding Xayah."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "希瓦娜",
+  "apiName": "DA_Shyvana19",
+  "cost": 4,
+  "traits": [
+   "离子火花",
+   "主唱"
+  ],
+  "ability_name": "龙之力量",
+  "ability_desc": "被动：在70%/70%/95%生命值时，变身为魔龙形态。在变身状态下，获得250/450/3000最大生命值、150%/150%/250%攻击速度，并且每第3次攻击会在1格范围内造成100/150/3000 额外魔法伤害。主动：获得持续4秒的10% + 350/400/1000 护盾。",
+  "stats": {
+   "hp": 0,
+   "ad": 55,
+   "as": 0.65,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "40/100"
+  },
+  "planner_code": 1065,
+  "icon": "https://ap.tft.tools/img/s99/face/da_shyvana19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "悠米",
+  "apiName": "DA_Yuumi19",
+  "cost": 4,
+  "traits": [
+   "酷炫节拍",
+   "安可"
+  ],
+  "ability_name": "女孩，把你的唱片放在 (你的头上)",
+  "ability_desc": "投掷一张旋转光碟，对目标造成195/295/1500 魔法伤害并堆叠在目标头顶，每秒降低其1魔法抗性。敌人拥有5枚光碟时，已堆叠的光碟会倒塌，对目标造成40%的总堆叠光碟伤害，并将除此之外的40%伤害分摊给附近的4个敌人。如果身上带有光碟的敌人阵亡，则它会转移到另一名敌人身上。",
+  "stats": {
+   "hp": 850,
+   "ad": 30,
+   "as": 0.8,
+   "armor": 40,
+   "mr": 40,
+   "range": 4,
+   "mana": "0/20"
+  },
+  "planner_code": 1089,
+  "icon": "https://ap.tft.tools/img/s99/face/da_yuumi19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "扎克",
+  "apiName": "DA_Zac19",
+  "cost": 4,
+  "traits": [
+   "海之歌",
+   "主宰"
+  ],
+  "ability_name": "炮弹式入水！",
+  "ability_desc": "蓄力2/2/1秒，获得15%/15%/50%伤害减免并治疗475/525/2500 + 156/281/505 生命值。然后跃击并撞向目标，对邻格的敌人们造成250/375/3500 魔法伤害并将其短暂击飞。",
+  "stats": {
+   "hp": 1300,
+   "ad": 65,
+   "as": 0.6,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "60/110"
+  },
+  "planner_code": 1090,
+  "icon": "https://ap.tft.tools/img/s99/face/da_zac19.jpg",
+  "unlock": [
+   "5 unique Beach Pop or Juggernaut champions."
+  ],
+  "unlock_level": 7,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "拉露恩",
+  "apiName": "DA_Alune19",
+  "cost": 4,
+  "traits": [
+   "心之钢",
+   "经纪人",
+   "天才"
+  ],
+  "ability_name": "聚光灯",
+  "ability_desc": "召唤一个聚光灯到目标上，造成315/475/2250 魔法伤害。所有在其2格内的敌人会分摊340/510/2750 魔法伤害。如果该目标死亡，则将溢出伤害分摊给2个相距最近的敌人。【心之钢】升级：向目标发射5道震波以造成30/45/72 魔法伤害。",
+  "stats": {
+   "hp": 800,
+   "ad": 30,
+   "as": 0.75,
+   "armor": 40,
+   "mr": 40,
+   "range": 4,
+   "mana": "20/65"
+  },
+  "planner_code": 1006,
+  "icon": "https://ap.tft.tools/img/s99/face/da_alune19.jpg",
+  "unlock": [
+   "4 unique Heartsteel or Prodigy champions."
+  ],
+  "unlock_level": 7,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "格雷福斯",
+  "apiName": "DA_Graves19",
+  "cost": 4,
+  "traits": [
+   "海之歌",
+   "非主流"
+  ],
+  "ability_name": "左手腾空",
+  "ability_desc": "接下来的2次攻击获得125%攻击速度，冲刺至目标，并且将普通攻击替换为以锥形范围发射5发子弹，每发造成42/63/325 + 5/7/35 物理伤害。击杀时，强化额外的一次攻击。",
+  "stats": {
+   "hp": 1100,
+   "ad": 85,
+   "as": 0.6,
+   "armor": 60,
+   "mr": 60,
+   "range": 2,
+   "mana": "0/30"
+  },
+  "planner_code": 1097,
+  "icon": "https://ap.tft.tools/img/s99/face/da_graves19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "梅尔",
+  "apiName": "DA_Mel19",
+  "cost": 4,
+  "traits": [
+   "R&B",
+   "法师"
+  ],
+  "ability_name": "蓝调之锁链",
+  "ability_desc": "发射30/30/60枚飞弹，由3个相距最近的敌人分摊，每枚飞弹造成19/29/200 魔法伤害，并施加一层【蓝调】。每拥有3层【蓝调】，敌人受到的该技能伤害就会增加5%。",
+  "stats": {
+   "hp": 850,
+   "ad": 30,
+   "as": 0.8,
+   "armor": 40,
+   "mr": 40,
+   "range": 4,
+   "mana": "0/40"
+  },
+  "planner_code": 1049,
+  "icon": "https://ap.tft.tools/img/s99/face/da_mel19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "永恩",
+  "apiName": "DA_Yone19",
+  "cost": 4,
+  "traits": [
+   "心之钢",
+   "舞者"
+  ],
+  "ability_name": "两面",
+  "ability_desc": "被动：该技能受益于物理加成或法术加成中较高的那一项。攻击造成58/87/130.5 物理伤害。主动：对目标及附近至多2个敌人迅速发动10/10/30次打击，每次造成40/60/350 物理伤害。突袭后释放一次强力斩击，对目标造成185/280/1500 物理伤害。【心之钢】升级：施放时会额外打击2次，并无视25%护甲。",
+  "stats": {
+   "hp": 1150,
+   "ad": 58,
+   "as": 0.85,
+   "armor": 70,
+   "mr": 70,
+   "range": 1,
+   "mana": "0/50"
+  },
+  "planner_code": 1086,
+  "icon": "https://ap.tft.tools/img/s99/face/da_yone19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "洛克",
+  "apiName": "DA_Locke19",
+  "cost": 4,
+  "traits": [
+   "摇滚恶魔",
+   "迅击鼓手"
+  ],
+  "ability_name": "逐罪 (驱魔大钉之歌)",
+  "ability_desc": "被动：攻击造成50/75/500 额外魔法伤害。敌人身上的每个标记都会使【洛克】对其造成的所有伤害提高15%。主动：向4格内相距最远的敌人投掷3枚驱魔大钉，每枚造成15/22/400 魔法伤害，并标记所有命中的敌人。然后，传送到该敌人身边，造成125/185/2500 魔法伤害。",
+  "stats": {
+   "hp": 0,
+   "ad": 10,
+   "as": 0.9,
+   "armor": 65,
+   "mr": 65,
+   "range": 1,
+   "mana": "0/25"
+  },
+  "planner_code": 1044,
+  "icon": "https://ap.tft.tools/img/s99/face/da_locke19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "烬",
+  "apiName": "DA_Jhin19",
+  "cost": 4,
+  "traits": [
+   "古典乐",
+   "安可"
+  ],
+  "ability_name": "弦乐四重奏",
+  "ability_desc": "被动：将1%额外攻击速度转化为0.8%物理加成。攻击会召唤小提琴发起同步攻击，造成25/38/124 物理伤害并使该目标沉醉4秒。每第4次攻击将获得强化，造成80/120/744 + 14/21/104 物理伤害，并重置小提琴。从第4个序列开始，所有小提琴将持续存在，【烬】获得无限距离，并且攻击会贯穿，每命中一个目标，造成的伤害就会降低60%。",
+  "stats": {
+   "hp": 804,
+   "ad": 30,
+   "as": 0.84,
+   "armor": 44,
+   "mr": 44,
+   "range": 5,
+   "mana": "4/4"
+  },
+  "planner_code": 1032,
+  "icon": "https://ap.tft.tools/img/s99/face/da_jhin19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "盖伦",
+  "apiName": "DA_Garen19",
+  "cost": 4,
+  "traits": [
+   "合成器浪潮",
+   "编舞师"
+  ],
+  "ability_name": "真理之剑",
+  "ability_desc": "治疗156/281/505 + 350/400/2400 生命值，然后向当前目标发射一道波纹，对命中的敌人造成70/105/2800 物理伤害和持续4秒的10%弱化。弱化：降低造成的伤害",
+  "stats": {
+   "hp": 1300,
+   "ad": 60,
+   "as": 0.65,
+   "armor": 70,
+   "mr": 70,
+   "range": 1,
+   "mana": "30/100"
+  },
+  "planner_code": 1025,
+  "icon": "https://ap.tft.tools/img/s99/face/da_garen19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "约里克",
+  "apiName": "DA_Yorick19",
+  "cost": 4,
+  "traits": [
+   "五杀乐队",
+   "主宰"
+  ],
+  "ability_name": "死之舞",
+  "ability_desc": "表演一段技惊四座的独奏，从而回复104/187/337 + 440/525/2000 生命值，并创造一片2格大的地带，每秒对敌人们造成25/40/1250 魔法伤害。最后一记音符会对该地带内的敌人们造成100/150/2400 伤害和持续4秒的20%缓速。缓速：降低攻击速度",
+  "stats": {
+   "hp": 1300,
+   "ad": 65,
+   "as": 0.6,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "50/100"
+  },
+  "planner_code": 1087,
+  "icon": "https://ap.tft.tools/img/s99/face/da_yorick19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "蕾欧娜",
+  "apiName": "DA_Leona19",
+  "cost": 4,
+  "traits": [
+   "K/DA",
+   "护卫",
+   "经纪人"
+  ],
+  "ability_name": "协调灯光秀",
+  "ability_desc": "获得持续4秒的600/750/2000 护盾值。召唤7/7/25道光束轰击附近的敌人，每道光束造成50/75/1500 魔法伤害，并使目标的魔法抗性降低4。",
+  "stats": {
+   "hp": 1300,
+   "ad": 60,
+   "as": 0.65,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "60/115"
+  },
+  "planner_code": 1042,
+  "icon": "https://ap.tft.tools/img/s99/face/da_leona19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "薇恩",
+  "apiName": "DA_Vayne19",
+  "cost": 4,
+  "traits": [
+   "摇滚恶魔",
+   "花式射手"
+  ],
+  "ability_name": "至暗时刻",
+  "ability_desc": "被动：在施放或被命中时，翻滚并获得持续2秒的50% 伤害减免。(4秒冷却时间)主动：接下来的3次攻击获得强化，造成175/265/2400 物理伤害+相当于目标1.5%/2.5%/20%最大生命值的真实伤害。",
+  "stats": {
+   "hp": 850,
+   "ad": 62,
+   "as": 0.8,
+   "armor": 40,
+   "mr": 40,
+   "range": 5,
+   "mana": "0/50"
+  },
+  "planner_code": 1079,
+  "icon": "https://ap.tft.tools/img/s99/face/da_vayne19.jpg",
+  "unlock": [
+   "5 unique star levels of Rock or Trickshot."
+  ],
+  "unlock_level": 7,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "金克丝",
+  "apiName": "DA_Jinx19",
+  "cost": 4,
+  "traits": [
+   "离子火花",
+   "音乐制作人"
+  ],
+  "ability_name": "轰轰砰砰",
+  "ability_desc": "使用鱼骨头快速向附近的敌人发射16 枚导弹，每枚造成43/65/350 + 6/9/30 物理伤害。",
+  "stats": {
+   "hp": 850,
+   "ad": 55,
+   "as": 0.8,
+   "armor": 40,
+   "mr": 40,
+   "range": 4,
+   "mana": "30/90"
+  },
+  "planner_code": 1033,
+  "icon": "https://ap.tft.tools/img/s99/face/da_jinx19.jpg",
+  "unlock": [
+   "3 items on an Ionic Spark or Hitmaker champion."
+  ],
+  "unlock_level": 7,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "锤石",
+  "apiName": "DA_Thresh19",
+  "cost": 4,
+  "traits": [
+   "古典乐",
+   "主唱"
+  ],
+  "ability_name": "魂引之灯 (再现)",
+  "ability_desc": "被动：每6秒，使相距最远且暂未沉醉的敌人沉醉12秒。主动：治疗300/400/2000 生命值。随后，在3秒内从至多3个附近的敌人身上汲取80/100/1000 最大生命值。在汲取状态下，获得15%伤害减免。陷入【沉醉】的敌人会为【古典乐】弈子提供加成。",
+  "stats": {
+   "hp": 1200,
+   "ad": 50,
+   "as": 0.6,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "40/100"
+  },
+  "planner_code": 1074,
+  "icon": "https://ap.tft.tools/img/s99/face/da_thresh19.jpg",
+  "unlock": [
+   "Enemies spend 250 seconds Captivated by Classical."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "阿利斯塔",
+  "apiName": "DA_Alistar19",
+  "cost": 4,
+  "traits": [
+   "乡村音乐"
+  ],
+  "ability_name": "雨中哭泣的蓝奶牛",
+  "ability_desc": "治疗285/320/2000 生命值，根据已损失生命值，最多可提升100%。随后猛击目标，将其周围3格内的敌人击飞1.5/1.75/8秒，并对所有命中的敌人造成100/150/2500 魔法伤害。",
+  "stats": {
+   "hp": 1400,
+   "ad": 60,
+   "as": 0.65,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "70/155"
+  },
+  "planner_code": 1005,
+  "icon": "https://ap.tft.tools/img/s99/face/da_alistar19.jpg",
+  "unlock": [
+   "A Chain Vest equipped to a Caster or Marksman."
+  ],
+  "unlock_level": 7,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "阿狸",
+  "apiName": "DA_19_Ahri",
+  "cost": 4,
+  "traits": [
+   "K/DA",
+   "编舞师"
+  ],
+  "ability_name": "让星火坠落",
+  "ability_desc": "被动：战斗开始时拥有6团狐火，并且在施放技能后获得2/2/4团，最多至14团。然后进入心流状态，移动速度提升，并强化后续技能。主动：向目标发射所有狐火，每团造成28/42/400 魔法伤害。如果在心流状态中，改为向目标发射一颗爱心，造成235/350/2000 魔法伤害，并将狐火分摊给2格内的所有敌人。",
+  "stats": {
+   "hp": 850,
+   "ad": 30,
+   "as": 0.8,
+   "armor": 40,
+   "mr": 40,
+   "range": 4,
+   "mana": "0/30"
+  },
+  "planner_code": 1001,
+  "icon": "https://ap.tft.tools/img/s99/face/da_19_ahri.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "阿萝拉",
+  "apiName": "DA_Aurora19",
+  "cost": 4,
+  "traits": [
+   "离子火花",
+   "非主流"
+  ],
+  "ability_name": "双界缝隙",
+  "ability_desc": "闪烁离开，并发射一道震波穿过最佳直线。该震波会对生命值最高的两名敌人造成320/480/2000 魔法伤害，并对其余敌人造成95/145/1500 魔法伤害。随后，闪烁回来。",
+  "stats": {
+   "hp": 850,
+   "ad": 35,
+   "as": 0.75,
+   "armor": 40,
+   "mr": 40,
+   "range": 4,
+   "mana": "0/60"
+  },
+  "planner_code": 1011,
+  "icon": "https://ap.tft.tools/img/s99/face/da_aurora19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "霞",
+  "apiName": "DA_Xayah19",
+  "cost": 4,
+  "traits": [
+   "国风",
+   "音乐制作人"
+  ],
+  "ability_name": "羽刃飞如风中叶",
+  "ability_desc": "召唤30/30/60根羽刃攻击当前目标，每根羽刃造成22/33/150 + 3/5/16 物理伤害并降低1护甲。",
+  "stats": {
+   "hp": 850,
+   "ad": 55,
+   "as": 0.8,
+   "armor": 40,
+   "mr": 40,
+   "range": 4,
+   "mana": "0/60"
+  },
+  "planner_code": 1084,
+  "icon": "https://ap.tft.tools/img/s99/face/da_xayah19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "努努和威朗普",
+  "apiName": "DA_Nunu19",
+  "cost": 5,
+  "traits": [
+   "迪斯科",
+   "主唱"
+  ],
+  "ability_name": "迪斯科时间到！",
+  "ability_desc": "被动：获得10/10/40法力回复。在四周缓慢滚动一颗迪斯科球，对它途经的所有敌人造成120/180/1500 魔法伤害。主动：获得移动速度，并使迪斯科球的体型和伤害提升30%/30%/200%，持续到本场战斗结束。",
+  "stats": {
+   "hp": 1200,
+   "ad": 15,
+   "as": 0.5,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "20/75"
+  },
+  "planner_code": 1054,
+  "icon": "https://ap.tft.tools/img/s99/face/da_nunu19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "厄斐琉斯",
+  "apiName": "DA_Aphelios19",
+  "cost": 5,
+  "traits": [
+   "心之钢"
+  ],
+  "ability_name": "“邦呀 邦呀 邦呀”",
+  "ability_desc": "被动：每4次攻击获得获得一把飞轮刃，最多至15把。每装备一把飞轮刃，攻击就会造成7/10/200 额外物理伤害。收集15把飞轮刃后，获得30%/30%/500%物理加成和无限距离。主动：向3个最近的敌人发射弩箭，造成315/475/3000 + 60/90/300 物理伤害，然后分裂成16支弩箭，对它们途经的敌人们造成47.25/71.25/3000 + 9/13.5/300 物理伤害。获得持续4秒的75%攻击速度。【心之钢】升级：战斗开始时装备5把飞轮刃。",
+  "stats": {
+   "hp": 900,
+   "ad": 60,
+   "as": 0.8,
+   "armor": 45,
+   "mr": 45,
+   "range": 5,
+   "mana": "40/180"
+  },
+  "planner_code": 1009,
+  "icon": "https://ap.tft.tools/img/s99/face/da_aphelios19.jpg",
+  "unlock": [
+   "2-star Alune or Yone."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "厄运小姐",
+  "apiName": "DA_MissFortune19",
+  "cost": 5,
+  "traits": [
+   "8比特音乐",
+   "音乐制作人"
+  ],
+  "ability_name": "弹球奇才",
+  "ability_desc": "向目标发射一颗弹球，造成150/225/1337 + 15/25/908 物理伤害。弹球命中敌人后会继续弹跳，直至累计对敌人造成12次伤害，每次命中都会使它的伤害降低30%。(最低伤害：20%)",
+  "stats": {
+   "hp": 900,
+   "ad": 80,
+   "as": 0.8,
+   "armor": 45,
+   "mr": 45,
+   "range": 4,
+   "mana": "0/50"
+  },
+  "planner_code": 1050,
+  "icon": "https://ap.tft.tools/img/s99/face/da_missfortune19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "塔莉垭",
+  "apiName": "DA_Taliyah19",
+  "cost": 5,
+  "traits": [
+   "海之歌",
+   "安可"
+  ],
+  "ability_name": "人群冲浪",
+  "ability_desc": "向目标投掷3块岩石，每块造成200/300/2000 魔法伤害。每第3/3/1次施放时，转而迅速变换位置并沿直线冲浪。命中的敌人会受到160/240/2000 +相当于其3%/4%/50% 最大生命值的魔法伤害，并被短暂击飞。",
+  "stats": {
+   "hp": 950,
+   "ad": 30,
+   "as": 0.8,
+   "armor": 50,
+   "mr": 50,
+   "range": 4,
+   "mana": "0/40"
+  },
+  "planner_code": 1071,
+  "icon": "https://ap.tft.tools/img/s99/face/da_taliyah19.jpg",
+  "unlock": [
+   "A champion of each cost starts in a Beach Pop hex."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "奈德丽",
+  "apiName": "DA_Nidalee19",
+  "cost": 5,
+  "traits": [
+   "马里亚奇",
+   "编舞师"
+  ],
+  "ability_name": "猛扑派对/生命之舞",
+  "ability_desc": "猛扑派对：对敌人们猛扑4/4/99次，每次造成140/210/2000 魔法伤害，每次猛扑的伤害提升40%/40%/75%。生命之舞：治疗325/500/2000 。随后对当前目标投掷标枪，造成360/540/3000 魔法伤害并在其周围散落3朵花。花朵会在短暂延迟后，对半径1格内的敌人造成80/120/500 魔法伤害。在美洲狮形态下施放【猛扑派对】，在人类形态下施放【生命之舞】。",
+  "stats": {
+   "hp": 1200,
+   "ad": 50,
+   "as": 0.8,
+   "armor": 65,
+   "mr": 65,
+   "range": 6,
+   "mana": "20/45"
+  },
+  "planner_code": 1053,
+  "icon": "https://ap.tft.tools/img/s99/face/da_nidalee19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "崔斯特",
+  "apiName": "DA_TwistedFate19",
+  "cost": 5,
+  "traits": [
+   "探戈",
+   "花式射手"
+  ],
+  "ability_name": "百搭可塔朵",
+  "ability_desc": "被动：战斗开始时，商店中每有一个弈子，便抽一张牌。如果你的商店本回合已刷新过，则根据已抽到的卡牌获得战利品！两条及以下：1/1/100金币三条：随机弈子四条：神秘宝箱五条：皇家神秘宝箱！主动：接下来的5次攻击获得100%攻击速度，并替换为投掷卡牌，对目标造成110/165/2000 魔法伤害，并对附近2名敌人造成30/45/1000 魔法伤害。",
+  "stats": {
+   "hp": 900,
+   "ad": 30,
+   "as": 0.8,
+   "armor": 45,
+   "mr": 45,
+   "range": 4,
+   "mana": "0/50"
+  },
+  "planner_code": 1077,
+  "icon": "https://ap.tft.tools/img/s99/face/da_twistedfate19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "弗拉基米尔",
+  "apiName": "DA_Vladimir19",
+  "cost": 5,
+  "traits": [
+   "古典乐",
+   "法师"
+  ],
+  "ability_name": "歌剧魅影",
+  "ability_desc": "被动：获得30%/30%/100%全能吸血。处于减益状态的敌人陷入沉醉。主动：对3个相距最近的敌人造成120/180/999 魔法伤害和持续3秒的沉醉。每第5/5/1次施放技能时，会在棋盘上掉落一盏吊灯。吊灯会对所有敌人造成400/640/9999 魔法伤害，敌人每远离爆炸中心一格，这个伤害就会降低10%。减益：灼烧、重伤、魔抗击碎、护甲击碎、破法、弱化、缓速、易损",
+  "stats": {
+   "hp": 1150,
+   "ad": 40,
+   "as": 0.75,
+   "armor": 60,
+   "mr": 60,
+   "range": 2,
+   "mana": "0/40"
+  },
+  "planner_code": 1082,
+  "icon": "https://ap.tft.tools/img/s99/face/da_vladimir19.jpg",
+  "unlock": [
+   "Only 1 champion in the 2 front rows of the battlefield."
+  ],
+  "unlock_level": 8,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "提莫",
+  "apiName": "DA_Teemo19",
+  "cost": 5,
+  "traits": [
+   "高能流行",
+   "气氛大王"
+  ],
+  "ability_name": "病毒式传播",
+  "ability_desc": "被动：攻击会施加病毒效果，在15秒里持续造成85/130/1337 魔法伤害。被感染的敌人阵亡时会变成丧尸，追踪未受感染的敌人并自爆，对邻格的敌人们造成70/105/800 伤害并施加病毒效果。主动：投掷一个蘑菇，对半径3格内的敌人施加病毒效果，并造成460/725/13337 魔法伤害，每远离中心一格，该伤害就会降低20%。",
+  "stats": {
+   "hp": 900,
+   "ad": 55,
+   "as": 0.8,
+   "armor": 45,
+   "mr": 45,
+   "range": 4,
+   "mana": "0/100"
+  },
+  "planner_code": 1073,
+  "icon": "https://ap.tft.tools/img/s99/face/da_teemo19.jpg",
+  "unlock": [
+   "Collect 900 Hyperpop Hype."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "李青",
+  "apiName": "DA_LeeSin19",
+  "cost": 5,
+  "traits": [
+   "国风"
+  ],
+  "ability_name": "天界连击，震慑苍穹",
+  "ability_desc": "释放一套强力的2/2/99段连击，以神龙猛击起手，并依次施展后续招式。后续释放会延长连招长度。神龙猛击：对目标造成175/280/9900 + 15/20/660 物理伤害。在2格内的其他敌人会受到40%的该伤害。风回雷转：对目标造成236.25/378/13365 + 20.25/27/891 物理伤害，并将其击飞1/1/10秒。在1格内的其他敌人会受到50%的该伤害。天穹重拳：对目标造成437.5/700/24750 + 37.5/50/1650 物理伤害并标记该目标。如果该目标已被标记，则该次重拳将直击要害，造成400%额外真实伤害。",
+  "stats": {
+   "hp": 1200,
+   "ad": 60,
+   "as": 0.85,
+   "armor": 70,
+   "mr": 70,
+   "range": 1,
+   "mana": "0/50"
+  },
+  "planner_code": 1103,
+  "icon": "https://ap.tft.tools/img/s99/face/da_leesin19.jpg",
+  "unlock": [
+   "Deal 40 player damage while fielding Xayah."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "格温",
+  "apiName": "DA_Gwen19",
+  "cost": 5,
+  "traits": [
+   "离子火花",
+   "灵罗吉他"
+  ],
+  "ability_name": "长夜发亮的花火",
+  "ability_desc": "被动：攻击对目标额外造成60/90/1000 魔法伤害，对锥形范围内的其他敌人造成22/35/500 魔法伤害。冲刺至新目标。主动：在战场上召唤一把巨大的剪刀。短暂延迟后，在目标处切出一道横线，对所有命中的敌人造成90/135/4000 魔法伤害，以及由他们分摊的830/1300/8000 伤害。如果命中的敌人数量不超过1个，则返还50/50/200法力值。",
+  "stats": {
+   "hp": 1200,
+   "ad": 10,
+   "as": 0.8,
+   "armor": 60,
+   "mr": 60,
+   "range": 2,
+   "mana": "0/100"
+  },
+  "planner_code": 1028,
+  "icon": "https://ap.tft.tools/img/s99/face/da_gwen19.jpg",
+  "unlock": [
+   "Ionic Spark fans cheer 250 times."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "泽丽",
+  "apiName": "DA_Zeri19",
+  "cost": 5,
+  "traits": [
+   "哥特",
+   "迅击鼓手"
+  ],
+  "ability_name": "午夜镭射",
+  "ability_desc": "在棋盘上快速冲刺，将6道激光瞄准当前目标。激光连续发射，每道激光对命中的敌人们造成125/190/1000 + 30/45/500 物理伤害，并无视其40%护甲。",
+  "stats": {
+   "hp": 900,
+   "ad": 60,
+   "as": 0.8,
+   "armor": 45,
+   "mr": 45,
+   "range": 4,
+   "mana": "0/150"
+  },
+  "planner_code": 1091,
+  "icon": "https://ap.tft.tools/img/s99/face/da_zeri19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "派克",
+  "apiName": "DA_Pyke19",
+  "cost": 5,
+  "traits": [
+   "摇滚恶魔",
+   "非主流"
+  ],
+  "ability_name": "赐你处决",
+  "ability_desc": "被动：每当一名敌人生命值低于8% + 2%/2%/85% 时，立即对其施放技能，然后冲刺回当前目标。主动：对目标造成320/515/4000 物理伤害，并对一个X型区域内的敌人们造成100/150/800 伤害。处决任何生命值低于8% + 2%/2%/85% 的敌人。",
+  "stats": {
+   "hp": 1200,
+   "ad": 70,
+   "as": 0.85,
+   "armor": 65,
+   "mr": 65,
+   "range": 1,
+   "mana": "0/30"
+  },
+  "planner_code": 1056,
+  "icon": "https://ap.tft.tools/img/s99/face/da_pyke19.jpg",
+  "unlock": [
+   "Have 85 or more gold at the end of combat."
+  ],
+  "unlock_level": 7,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "芮尔",
+  "apiName": "DA_Rell19",
+  "cost": 5,
+  "traits": [
+   "R&B",
+   "节奏大师"
+  ],
+  "ability_name": "韵律爆音 / 金属小马俱乐部",
+  "ability_desc": "韵律爆音：在4秒期间，获得650/800/2000 护盾值，并召唤3个扬声器。扬声器每秒释放一道音波，对命中的敌人造成0.8/1.2/15 + 0.8/1.2/15 魔法伤害。金属小马俱乐部：猛击一个敌群，对中心的敌人造成0.96/1.44/300 + 0.96/1.44/300 魔法伤害，以及由2格范围内的敌人分摊的1.44/2.16/300 + 1.44/2.16/300 伤害。非骑乘状态施放【韵律爆音】，骑乘状态施放【金属小马俱乐部】。",
+  "stats": {
+   "hp": 1400,
+   "ad": 50,
+   "as": 0.7,
+   "armor": 65,
+   "mr": 65,
+   "range": 1,
+   "mana": "40/100"
+  },
+  "planner_code": 1058,
+  "icon": "https://ap.tft.tools/img/s99/face/da_rell19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "莫德凯撒",
+  "apiName": "DA_Mordekaiser19",
+  "cost": 5,
+  "traits": [
+   "五杀乐队"
+  ],
+  "ability_name": "末日之手",
+  "ability_desc": "短暂获得40%伤害减免。召唤一只利爪，在一条宽广的直线上造成100/150/800 魔法伤害。相距最近的4名敌人受到的伤害提升25%，并被拉向【莫德凯撒】。在战斗的剩余时间里，获得20%全能吸血与+1攻击距离，同时将普通攻击替换为猛击，对目标造成300/480/3000 魔法伤害，并对2格内的所有其他敌人造成70/105/1500 魔法伤害。",
+  "stats": {
+   "hp": 1200,
+   "ad": 75,
+   "as": 0.5,
+   "armor": 65,
+   "mr": 65,
+   "range": 1,
+   "mana": "0/60"
+  },
+  "planner_code": 1099,
+  "icon": "https://ap.tft.tools/img/s99/face/da_mordekaiser19.jpg",
+  "unlock": [
+   "9 unique star levels of Pentakill."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "蒙多医生",
+  "apiName": "DA_DrMundo19",
+  "cost": 5,
+  "traits": [
+   "唱片大亨",
+   "经纪人"
+  ],
+  "ability_name": "大买卖",
+  "ability_desc": "被动：当【蒙多医生】拥有3000或更多最大生命值时，会进入【斗志满满】状态，从而获得25%/25%/300%最大生命值，并使攻击额外造成39/70/4212 + 50/75/1000魔法伤害。主动：在5/5/3.5秒内回复130/234/4212 + 425/475/3000生命值，并每秒对2/2/5格内的所有敌人造成13/23/168 + 12/16/50 魔法伤害。",
+  "stats": {
+   "hp": 1300,
+   "ad": 80,
+   "as": 0.6,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "20/80"
+  },
+  "planner_code": 1019,
+  "icon": "https://ap.tft.tools/img/s99/face/da_drmundo19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "蔚",
+  "apiName": "DA_Vi19",
+  "cost": 5,
+  "traits": [
+   "电子舞曲",
+   "主宰"
+  ],
+  "ability_name": "节拍痛击",
+  "ability_desc": "召唤2个巨型全息拳头。获得持续2秒的300/400/500 护盾值，并为2/2/10名附近的友军提供125/165/215 护盾值。猛击当前目标5/5/40次，每次对其造成130/200/1000 物理伤害，并对2格内的所有其他敌人造成35/55/400 伤害。【电子舞曲】升级：额外猛击1次，并获得相当于该技能15%造成伤害的治疗。",
+  "stats": {
+   "hp": 1200,
+   "ad": 80,
+   "as": 0.9,
+   "armor": 65,
+   "mr": 65,
+   "range": 1,
+   "mana": "0/50"
+  },
+  "planner_code": 1080,
+  "icon": "https://ap.tft.tools/img/s99/face/da_vi19.jpg",
+  "unlock": [],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "迦娜",
+  "apiName": "DA_Janna19",
+  "cost": 5,
+  "traits": [
+   "国风",
+   "乐风仙子",
+   "天才"
+  ],
+  "ability_name": "天风赞歌",
+  "ability_desc": "向附近至多3个敌人释放天龙，每只天龙造成155/250/9999 魔法伤害。施放第4/4/1次技能后，天风将席卷全场，在45秒内对所有敌人造成1950/3000/9000 魔法伤害。",
+  "stats": {
+   "hp": 900,
+   "ad": 35,
+   "as": 0.85,
+   "armor": 45,
+   "mr": 45,
+   "range": 4,
+   "mana": "0/45"
+  },
+  "planner_code": 1030,
+  "icon": "https://ap.tft.tools/img/s99/face/da_janna19.jpg",
+  "unlock": [
+   "Earn 25 interest while fielding Xayah."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "阿卡丽 (K/DA)",
+  "apiName": "DA_AkaliKDA19",
+  "cost": 5,
+  "traits": [
+   "K/DA"
+  ],
+  "ability_name": "滑板少女",
+  "ability_desc": "踩着滑板滑过由未被喷涂的敌人所连成的最长直线，对这些敌人造成70/105/5000 + 10/15/999 物理伤害并且对他们及沿途的格子喷涂颜料。被涂上颜料或处于颜料格子上的敌人会被施加10%的易损效果。每施放3次技能后，将引燃颜料，对所有被涂上颜料或处于颜料格子上的敌人造成227.5/341.25/16250 + 32.5/48.75/3246.75 物理伤害。易损：提升受到的伤害",
+  "stats": {
+   "hp": 1200,
+   "ad": 60,
+   "as": 0.85,
+   "armor": 60,
+   "mr": 60,
+   "range": 1,
+   "mana": "0/45"
+  },
+  "planner_code": 1004,
+  "icon": "https://ap.tft.tools/img/s99/face/da_akalikda19.jpg",
+  "unlock": [
+   "12 unique star levels of K/DA without True Damage Akali unlocked."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en",
+  "exclusive_group": "Akali"
+ },
+ {
+  "name": "阿卡丽 (True Damage)",
+  "apiName": "DA_Akali_TrueDamage19",
+  "cost": 5,
+  "traits": [
+   "真实伤害",
+   "说唱女王"
+  ],
+  "ability_name": "像多米诺被推翻",
+  "ability_desc": "B面被动：每参与击杀4次，获得1/1/10玩家生命值。主动：快速斩击当前目标，造成520/780/9999 魔法伤害，对坦克额外造成50%伤害。在施放技能的状态下，获得25%伤害减免并且无法被攻击选作目标。随后，闪烁越过目标并投掷一枚炸弹，造成560/875/9999 魔法伤害，该伤害由2/2/8格内的所有敌人分摊。",
+  "stats": {
+   "hp": 1200,
+   "ad": 50,
+   "as": 0.9,
+   "armor": 65,
+   "mr": 65,
+   "range": 1,
+   "mana": "0/50"
+  },
+  "planner_code": 1002,
+  "icon": "https://ap.tft.tools/img/s99/face/da_akali_truedamage19.jpg",
+  "unlock": [
+   "Earn 320 True Damage Bling without K/DA Akali unlocked."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en",
+  "exclusive_group": "Akali"
+ },
+ {
+  "name": "史密奇",
+  "apiName": "DA_Smeech19",
+  "cost": 7,
+  "traits": [
+   "爵士乐",
+   "舞者"
+  ],
+  "ability_name": "节奏上扬",
+  "ability_desc": "被动：每次攻击获得1/1/4到4/4/10节拍值。每4秒施放一次。主动：获得持续3/3/10秒的250/375/40000 护盾并对2格内的所有敌人造成100/150/4000 物理伤害。随后打击当前目标4次，每次造成215/325/2600 物理伤害+12/18/350 ×节拍值的物理伤害。在释放15节拍值后，获得一个你并未激活的羁绊纹章，并提升所需节拍值数量。",
+  "stats": {
+   "hp": 1300,
+   "ad": 70,
+   "as": 0.9,
+   "armor": 65,
+   "mr": 65,
+   "range": 1,
+   "mana": "0/4"
+  },
+  "planner_code": 1066,
+  "icon": "https://ap.tft.tools/img/s99/face/da_smeech19.jpg",
+  "unlock": [
+   "Activate 9 or more non-unique traits."
+  ],
+  "unlock_level": 9,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "娑娜",
+  "apiName": "DA_Sona19",
+  "cost": 7,
+  "traits": [
+   "音乐总监",
+   "合奏"
+  ],
+  "ability_name": "客串：娑娜",
+  "ability_desc": "被动：无法攻击，转而每3秒获得30/30/100 + 1 ManaPerAttack法力值，对3/3/10个相距最近的敌人造成120/180/1000 魔法伤害，并且使2/2/5名友军获得持续3/3/10秒的40/65/9999 护盾值。【娑娜】获得不可阻挡效果。主动：在战场上释放一道音波，造成由所有敌人分摊的1650/2600/9999999 魔法伤害，并晕眩他们2/2/30秒。友军获得由他们分摊且持续5/5/10秒的250/500/99999 护盾值。",
+  "stats": {
+   "hp": 0,
+   "ad": 0,
+   "as": 0.8,
+   "armor": 50,
+   "mr": 50,
+   "range": 10,
+   "mana": "0/220"
+  },
+  "planner_code": 1068,
+  "icon": "https://ap.tft.tools/img/s99/face/da_sona19.jpg",
+  "unlock": [
+   "Collab champions are inspired 20 times during player combat."
+  ],
+  "unlock_level": 10,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "洛",
+  "apiName": "DA_Rakan19",
+  "cost": 7,
+  "traits": [
+   "幻翎BOYS",
+   "编舞师"
+  ],
+  "ability_name": "翩若孔雀",
+  "ability_desc": "冲向附近的一群敌人，然后猛掷8/8/32根羽毛，由1格内的敌人们分摊，每根造成115/190/2400 魔法伤害。【洛】的本尊会命中2格内的敌人，并将他们短暂击飞。",
+  "stats": {
+   "hp": 1450,
+   "ad": 65,
+   "as": 0.9,
+   "armor": 80,
+   "mr": 80,
+   "range": 2,
+   "mana": "0/55"
+  },
+  "planner_code": 1096,
+  "icon": "https://ap.tft.tools/img/s99/face/da_rakan19.jpg",
+  "unlock": [
+   "Win 4 combats in a row at Level 8+",
+   "Lose 3 combats in a row at Level 8+"
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ },
+ {
+  "name": "纳什男爵",
+  "apiName": "DA_BaronNashor19",
+  "cost": 7,
+  "traits": [
+   "一只怪乐团"
+  ],
+  "ability_name": "乐团成团",
+  "ability_desc": "召唤一支8人乐团和一只即兴先锋，将所有敌人击飞1秒，并造成550/825/2475 物理伤害和650/1000/3000 魔法伤害，由所有敌人分摊。每个小兵攻击4次，每次攻击造成35/55/250 物理伤害。",
+  "stats": {
+   "hp": 2500,
+   "ad": 140,
+   "as": 0.55,
+   "armor": 80,
+   "mr": 80,
+   "range": 2,
+   "mana": "80/120"
+  },
+  "planner_code": 1013,
+  "icon": "https://ap.tft.tools/img/s99/face/da_baronnashor19.jpg",
+  "unlock": [
+   "Collect all 5 members of Baron's ensemble.",
+   "Deal 60000 damage with your strongest Malzahar."
+  ],
+  "unlock_level": null,
+  "unlock_locale": "en"
+ }
+]

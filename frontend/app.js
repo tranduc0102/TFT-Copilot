@@ -41,6 +41,16 @@ function saveState() { localStorage.setItem("tft_state", JSON.stringify(S)); }
 // ---------------- 初始化 ----------------
 async function init() {
   DATA = await (await fetch(API + "/api/data")).json();
+  const previousSet = Number(localStorage.getItem('tft_state_set') || 18);
+  if (previousSet !== DATA.version.set) {
+    const saved = localStorage.getItem('tft_state');
+    if (saved) localStorage.setItem(`tft_state_set${previousSet}_backup`, saved);
+    S = EMPTY(); SESSION = null;
+    localStorage.removeItem('tft_session');
+    localStorage.setItem('tft_state_set', String(DATA.version.set));
+    saveState();
+  }
+  setupRecognize();
   setGameLocalization(DATA.localization);
   $("data-version").textContent = `${T("数据", "Data", "Dữ liệu")} S${DATA.version.set}`
     + (DATA.version.patch ? ` · ${DATA.version.patch}` : "") + ` · ${DATA.version.built_at}`;
@@ -145,7 +155,7 @@ function makeChampBrowse() {
   const f = { cost: 0, trait: "" };   // 筛选状态跨开合保留
   return (box, refresh, onPick) => {
     const fr = document.createElement("div"); fr.className = "browse-filters";
-    [0, 1, 2, 3, 4, 5].forEach((c) => {
+    [0, ...new Set(DATA.champions.map(c => c.cost).sort((a, b) => a - b))].forEach((c) => {
       const b = document.createElement("button");
       b.textContent = c === 0 ? T("全部", "All", "Tất cả") : T(c + "费", c + " cost", c + " vàng");
       if (f.cost === c) b.classList.add("active");
@@ -172,7 +182,9 @@ function makeChampBrowse() {
       .forEach((c) => {
         const label = c.forms ? c.name + " ◈" : c.name;
         const title = c.forms ? T(`${c.cost}费 形态可变: ${(c.all_traits || []).join("/")}`, `${c.cost} cost, has forms: ${(c.all_traits || []).join("/")}`, `${c.cost} vàng, có nhiều dạng: ${(c.all_traits || []).join("/")}`) : T(`${c.cost}费 ${c.traits.join("/")}`, `${c.cost} cost ${c.traits.join("/")}`, `${c.cost} vàng ${c.traits.join("/")}`);
-        const t = tile(label, c.icon, "cost" + c.cost, title);
+        const unlock = c.unlock?.length ? T('\n解锁条件 (English): ', '\nUnlock required: ', '\nĐiều kiện mở khóa (tiếng Anh): ') + c.unlock.join('; ')
+          + (c.unlock_level ? ` · Level ${c.unlock_level}` : '') : '';
+        const t = tile(label + (unlock ? ' 🔒' : ''), c.icon, "cost" + c.cost, gameText(title) + unlock);
         t.onclick = () => { onPick(c); refresh(); };
         grid.appendChild(t);
       });
@@ -221,6 +233,8 @@ function makeAugBrowse() {
 }
 const champOpt = (div, c) => {
   const desc = c.forms ? T(`${c.cost}费 点击展开形态选择 (未定形态可直接再点一次)`, `${c.cost} cost, click to expand form choices (click again for the base/unresolved form)`, `${c.cost} vàng, nhấn để chọn dạng (nhấn lần nữa để giữ dạng cơ bản/chưa chọn)`) : T(`${c.cost}费 ${c.traits.join("/")}`, `${c.cost} cost ${c.traits.join("/")}`, `${c.cost} vàng ${c.traits.join("/")}`);
+  if (c.unlock?.length) div.title = T('解锁条件 (English): ', 'Unlock required: ', 'Điều kiện mở khóa (tiếng Anh): ') + c.unlock.join('; ')
+    + (c.unlock_level ? ` · Level ${c.unlock_level}` : '');
   div.innerHTML = `<img src="${c.icon}" onerror="this.style.display='none'">` +
     `<span class="cost${c.cost}">${gameName(c.name)}${c.forms ? " ◈" : ""}</span><span class="desc">${gameText(desc)}</span>`;
 };
@@ -696,6 +710,13 @@ const visionKey = () => localStorage.getItem("vision_key") || "";
 function setupRecognize() {
   const btn = $("btn-recognize"), file = $("rec-file");
   if (!btn) return;
+  if (!DATA?.vision?.supported) {
+    btn.disabled = true;
+    btn.textContent = T('图片识别不可用', 'Image recognition unavailable', 'Chưa hỗ trợ nhận diện ảnh');
+    btn.title = T('当前模型仅支持 S18，请手动输入当前赛季阵容。', 'The current model supports S18 only. Enter this season’s board manually.', 'Mô hình hiện chỉ hỗ trợ S18. Hãy nhập bàn đấu mùa hiện tại thủ công.');
+    $('rec-mode').disabled = true;
+    return;
+  }
   btn.onclick = () => file.click();
   file.onchange = (e) => { const f = e.target.files[0]; if (f) recognizeShot(f, $("rec-mode").value); e.target.value = ""; };
   $("btn-vcfg").onclick = () => {
@@ -719,6 +740,7 @@ function setupRecognize() {
 }
 
 async function recognizeShot(f, mode) {
+  if (!DATA?.vision?.supported) return;
   const btn = $("btn-recognize"), old = btn.textContent;
   btn.disabled = true; btn.textContent = T("识别中…", "Recognizing…", "Đang nhận diện…");
   try {
@@ -795,5 +817,4 @@ function applyRecognized(st, mode) {
   renderAll();
 }
 
-setupRecognize();
 init();

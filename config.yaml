@@ -1,6 +1,6 @@
 # TFT Copilot 全局配置
 region: global        # Meta from tactics.tools + MetaTFT; source filters recorded in version.json
-set: 18               # 当前赛季 (换赛季改这里)
+set: 19               # 当前赛季 (换赛季改这里)
 locale: zh_cn
 
 persist_sessions: false  # false 时会话只存内存, 不落盘 data/sessions/ (省服务端存储; 重启后会话丢失)

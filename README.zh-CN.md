@@ -1,5 +1,12 @@
 # TFT Copilot
 
+## S19 / 越南语更新
+
+当前默认 S19、patch 19.1：94 个棋子、49 个羁绊、357 个海克斯、140 件装备。赛季数据与中/越翻译来自 tactics.tools；统计来自 tactics.tools 和 MetaTFT 专家海克斯梯度。MetaTFT 装备源仍返回 S18/PBE，因此不混入 S19。
+
+更新运行 `python scripts/update_data.py --set 19 --dry-run`，通过后去掉 `--dry-run` 并重启。数据及策略位于 `data/packs/set19/`，S18 历史包保留。支持 7 费筛选、32 个解锁条件（源为英文）。K/DA 按总星级计数；缺星级时不报告完整验证。Collab 等动态羁绊需玩家补充当前分配。图像模型仅支持 S18，S19 已禁用图像识别，请手工输入；不自动截图。首次切换赛季会备份旧棋盘并创建新会话。下文 S18 数据及图像说明仅供历史参考。
+
+
 [English](README.md)
 
 对局中辅助 **定阵容 / 选海克斯 / D牌决策 / 站位** 的 Agent 助手。

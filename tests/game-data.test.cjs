@@ -43,7 +43,7 @@ test("Chinese and English continue using the canonical data", () => {
 
 test("Vietnamese search accepts accents and unaccented text without changing state identifiers", () => {
   const ctx = boot();
-  const app = fs.readFileSync(path.join(root, "frontend/app.js"), "utf8").replace(/setupRecognize\(\);\s*init\(\);\s*$/, "");
+  const app = fs.readFileSync(path.join(root, "frontend/app.js"), "utf8").replace(/init\(\);\s*$/, "");
   vm.runInContext(app, ctx);
   vm.runInContext("DATA = { search: {} };", ctx);
   for (const query of ["khu giao dich", "KHU GIAO DỊCH", "DD街区"]) {
