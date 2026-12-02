@@ -1,0 +1,3 @@
+# Optional desktop overlay; no browser engine or vision models required.
+pyyaml
+PySide6-Essentials>=6.8,<7

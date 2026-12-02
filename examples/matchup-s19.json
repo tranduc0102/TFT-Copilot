@@ -1,0 +1,67 @@
+{
+  "note": "Ví dụ để thử nhập, đổi đồ và vị trí; không phải dữ liệu một trận thực tế hoặc đội hình được khuyên dùng.",
+  "own": [
+    {
+      "unit": "伊莉丝",
+      "star": 2,
+      "pos": [
+        0,
+        3
+      ],
+      "items": [
+        "狂徒铠甲"
+      ]
+    },
+    {
+      "unit": "妮蔻",
+      "star": 2,
+      "pos": [
+        0,
+        4
+      ],
+      "items": []
+    },
+    {
+      "unit": "韦鲁斯",
+      "star": 2,
+      "pos": [
+        3,
+        0
+      ],
+      "items": [
+        "死亡之刃"
+      ]
+    }
+  ],
+  "enemy": [
+    {
+      "unit": "纳尔",
+      "star": 2,
+      "pos": [
+        0,
+        2
+      ],
+      "items": []
+    },
+    {
+      "unit": "莉莉娅",
+      "star": 3,
+      "pos": [
+        0,
+        3
+      ],
+      "items": []
+    },
+    {
+      "unit": "芸阿娜",
+      "star": 2,
+      "pos": [
+        3,
+        6
+      ],
+      "items": [
+        "鬼索的狂暴之刃"
+      ]
+    }
+  ]
+}
