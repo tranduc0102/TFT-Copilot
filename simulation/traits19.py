@@ -96,7 +96,7 @@ TRAIT_TIER_SUMMARIES = {
         10: 'Hiệu ứng các bài hát K/DA tăng +25%',
         13: 'Tăng +25% · Làm choáng toàn bộ địch 1s (đầu trận & 8s)',
         15: 'Tăng +25% · Đốt 12.5% Máu toàn địch trong 8s',
-        21: 'K/DA Kim Cương: +50% Máu, +50% SMCK & SMPT + toàn bộ bài hát',
+        21: 'K/DA Kim Cương: Toàn bộ thành viên K/DA thăng lên 4★ + toàn bộ bài hát (+25%)',
     },
     'DA_Pentakill19': {
         3: '+15% SMCK/SMPT · Hành quyết 2 địch <10% Máu + nổ 140 ST',
@@ -310,9 +310,18 @@ def _trigger_kda_songs(side_units, info, ctx, bp):
             u.temp_as.append((0.45 * amp, round(ctx.now + 8.0, 6)))
         if bp >= 21 and not u.state.get('kda_girls_applied'):
             u.state['kda_girls_applied'] = True
-            _add_trait_hp(u, u.base_max_hp * 0.50)
-            u.ad *= 1.5
-            u.ap *= 1.5
+            delta = max(0, 4 - u.star)
+            if delta > 0:
+                hp_mult = ctx.engine.a['hp_per_star'] ** delta
+                ad_mult = ctx.engine.a['ad_per_star'] ** delta
+                _add_trait_hp(u, u.max_hp * (hp_mult - 1.0))
+                u.ad *= ad_mult
+                u.star_base_ad *= ad_mult
+                u.star = 4
+            else:
+                _add_trait_hp(u, u.base_max_hp * 0.50)
+                u.ad *= 1.5
+            u.ap *= 1.35
     if bp >= 13:
         enemies = ctx.alive(1 - kda_units[0].side)
         for e in enemies:

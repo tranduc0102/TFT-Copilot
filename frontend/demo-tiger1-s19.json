@@ -24,6 +24,14 @@
     {"unit": "崔斯特", "star": 2, "pos": [3, 2], "items": ["纳什之牙"]},
     {"unit": "薇恩", "star": 2, "pos": [3, 1], "items": ["鬼索的狂暴之刃", "无尽之刃", "巨人杀手"]}
   ],
-  "own_augments": [],
-  "enemy_augments": []
+  "own_augments": [
+    "da_lategamescaling",
+    "da_celestialblessingi",
+    "da_investmentstrategy"
+  ],
+  "enemy_augments": [
+    "da_silverdestiny",
+    "da_gaingold",
+    "da_tonsofstatsi"
+  ]
 }

@@ -3,7 +3,7 @@ from simulation.season19 import EPS, distance
 
 
 def _idx(u):
-    return u.star - 1
+    return min(2, u.star - 1)
 
 
 # =========================== COST 5 (19) ===========================

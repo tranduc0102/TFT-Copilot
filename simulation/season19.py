@@ -320,7 +320,11 @@ class CombatContext:
         return self.engine.units.get(api, {}).get('traits', [])
 
     def raw(self, u, index):
-        return self.engine.rules['skills'][u.api]['values'][index][u.star - 1]
+        vals = self.engine.rules['skills'][u.api]['values'][index]
+        if u.star <= len(vals):
+            return vals[u.star - 1]
+        # 4-star ascension (e.g. K/DA 21★ Prismatic GIRLS): use 4th catalog value if present, else scale 3★
+        return vals[-1] * (1.35 if u.star >= 4 and len(vals) == 3 else 1.0)
 
     def ap(self, u, index):
         return self.raw(u, index) * u.ap / 100.0
