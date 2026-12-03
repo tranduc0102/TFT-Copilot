@@ -336,7 +336,7 @@ class CombatContext:
         if f.max_mana > 0 and (ignore_lock or self.now + EPS >= f.mana_locked_until):
             if self.mode == 'skills' and f.api in _SPECIAL_MANA_APIS and not ignore_lock:
                 return
-            mult = 1.0 + 0.15 * f.items['DA_AdaptiveHelm']
+            mult = 1.0 + 0.15 * f.items['DA_AdaptiveHelm'] + 0.30 * f.items['DA_AdaptiveHelm_Radiant']
             if self.now + EPS >= self.engine.a.get('overtime_start_seconds', 30.0):
                 mult *= 1.5
             f.mana = min(f.max_mana, f.mana + amount * mult)
@@ -344,10 +344,10 @@ class CombatContext:
     def heal(self, f, amount):
         if f.hp <= 0 or amount <= 0:
             return
-        hs_amp = 0.20 * f.items['DA_Crownguard'] + f.state.get('heal_shield_amp', 0.0)
+        hs_amp = 0.20 * f.items['DA_Crownguard'] + 0.50 * f.items['DA_CrownguardRadiant'] + f.state.get('heal_shield_amp', 0.0)
         if hs_amp > 0:
             amount *= (1.0 + hs_amp)
-        if self.now + EPS < f.wound_until:
+        if self.now + EPS < f.wound_until and not f.state.get('mittens'):
             amount *= 0.67
         if self.now + EPS >= self.engine.a.get('overtime_start_seconds', 30.0):
             amount *= 0.5
@@ -368,13 +368,15 @@ class CombatContext:
     def shield(self, f, amount, duration, owner):
         if amount <= 0:
             return
-        hs_amp = 0.20 * f.items['DA_Crownguard'] + f.state.get('heal_shield_amp', 0.0)
+        hs_amp = 0.20 * f.items['DA_Crownguard'] + 0.50 * f.items['DA_CrownguardRadiant'] + f.state.get('heal_shield_amp', 0.0)
         if hs_amp > 0:
             amount *= (1.0 + hs_amp)
         if self.now + EPS >= self.engine.a.get('overtime_start_seconds', 30.0):
             amount *= 0.5
         f.shields.append([amount, round(self.now + duration, 6)])
         owner.shielding += amount
+        from simulation import items19
+        items19.on_shield_gained(f, amount, self)
 
     def hit(self, source, target, amount, kind='magic', attack=False, **meta):
         self.events.append((source, target, amount, kind, attack, meta))
@@ -477,16 +479,12 @@ class Season19:
             skill_rule.get('role', 'marksman'),
             base_max_hp=base_hp, star_base_ad=star_ad,
         )
+        from simulation import items19
         sums = Counter()
         for item in entry['items']:
             sums.update(self.rules['items'][item]['stats'])
         after_flat = base_hp + sums['scaleHealth']
-        hp_pct = (
-            0.18 * f.items['DA_WarmogsArmor']
-            + 0.06 * f.items['DA_DragonsClaw']
-            + 0.06 * f.items['DA_BrambleVest']
-            + 0.08 * f.items['DA_SunfireCape']
-        )
+        hp_pct = sum(pct * f.items[api] for api, pct in items19.ITEM_HP_PCT.items())
         after_items = after_flat * (1 + hp_pct)
         f.item_bonus_hp = after_items - base_hp
         f.max_hp = after_items
@@ -518,9 +516,10 @@ class Season19:
             f.start_mana = 0.0
         else:
             f.mana_regen = sums['TFTManaRegen'] + (2 if f.role == 'caster' else 0)
-            bonus_start = 10 * f.items['DA_BlueBuff'] + 20 * f.items['DA_ProtectorsVow']
+            bonus_start = sum(val * f.items[api] for api, val in items19.ITEM_START_MANA.items())
             f.mana = min(f.max_mana, start + bonus_start) if f.max_mana > 0 else 0.0
             f.start_mana = f.mana
+        items19.init_fighter_items(f, sums)
         return f
 
     def simulate(self, own, enemy, *, trials=100, seed=1901, mode='skills', max_seconds=60,
@@ -604,17 +603,22 @@ class Season19:
         n_traits = len(self.rules.get('traits', {}))
         return [
             ('Chỉ đánh thường; toàn bộ kỹ năng, nội tại và tộc/hệ bị tắt.' if mode == 'basic' else
-             f'Đủ {n_skills}/94 tướng (33/33 nội tại), {n_traits}/49 tộc/hệ (gồm nâng cấp Heartsteel Bias, EDM, K/DA theo tổng sao, R&B, Rock, Pentakill, True Damage, Cổ Điển…) và {n_items}/140 trang bị (10 mảnh + 39 đồ ghép + 22 Ấn); timing và đường đạn được đơn giản hóa trên lưới hex.'),
-            'Chưa tính 357 lõi công nghệ, 69 trang bị đặc biệt (Tạo Tác/Ánh Sáng), mở khóa ngoài trận hoặc sức mạnh tích lũy từ vòng trước.',
+             f'Đủ {n_skills}/94 tướng (33/33 nội tại), {n_traits}/49 tộc/hệ và đủ {n_items}/140 trang bị (10 mảnh + 39 đồ ghép + 22 Ấn + 32 Tạo Tác + 37 Ánh Sáng); timing và đường đạn được đơn giản hóa trên lưới hex.'),
+            'Chưa tính 357 lõi công nghệ, mở khóa ngoài trận hoặc sức mạnh tích lũy từ vòng trước.',
             'Mana nhận khi bị đánh, nhịp di chuyển, khóa mana/tung chiêu, chí mạng, tăng chỉ số theo sao và bù giờ (từ giây 30) dùng tham số mô hình chưa hiệu chuẩn S19.',
             'Mô hình chọn địch gần nhất, va chạm ô và BFS; chưa áp dụng ưu tiên mục tiêu theo vai trò hay đạn bay liên tục.',
             'Hết thời gian tối đa được tính chưa phân định. % chỉ thuộc mô hình, chưa được đối chiếu trận thật.',
         ]
 
     def _effective_as(self, u, now, trait_info=None):
-        rage = 0.07 * int(now) * u.items['DA_GuinsoosRageblade']
+        if u.items['DA_Artifact_SilvermereDawn']:
+            return 0.5
+        rage = 0.07 * int(now) * u.items['DA_GuinsoosRageblade'] + 0.16 * int(now) * u.items['DA_GuinsoosRagebladeRadiant']
         temp_as = sum(val for val, exp in u.temp_as if exp > now + EPS)
         extra = u.bonus_as + temp_as
+        if u.items['DA_Artifact_HellfireHatchet']:
+            miss_pct = max(0.0, (u.max_hp - u.hp) / max(1.0, u.max_hp)) * 100.0
+            extra += 0.015 * miss_pct * u.items['DA_Artifact_HellfireHatchet']
         if trait_info is not None:
             from simulation import traits19
             extra += traits19.dynamic_as_bonus(u, trait_info)
@@ -629,7 +633,7 @@ class Season19:
         if u.state.get('tf_cards', 0) > 0:
             extra += 1.0
         speed = u.base_attack_speed * (1.0 + u.item_as_pct + rage + extra)
-        if now + EPS < u.chill_until:
+        if now + EPS < u.chill_until and not u.state.get('mittens'):
             speed *= 0.8
         return min(5.0, max(0.2, speed))
 
@@ -639,6 +643,9 @@ class Season19:
         if u.items['DA_SteadfastHeart']:
             sh_dr = 0.15 if u.hp > u.max_hp * 0.50 else 0.05
             mult *= (1.0 - sh_dr) ** u.items['DA_SteadfastHeart']
+        if u.items['DA_SteadfastHeartRadiant']:
+            sh_dr = 0.30 if u.hp > u.max_hp * 0.50 else 0.10
+            mult *= (1.0 - sh_dr) ** u.items['DA_SteadfastHeartRadiant']
         for val, exp in u.temp_dr:
             if exp > now + EPS:
                 mult *= (1.0 - val)
@@ -652,10 +659,10 @@ class Season19:
         effects = []
         ctx = CombatContext(self, units, rng, mode, record, events, pending, effects)
 
-        # Combat-start items & passives
+        from simulation import items19, traits19
         craftable_pool = [
-            api for api in self.rules['items']
-            if not api.startswith('DA_Component_') and api not in ('DA_ThiefsGloves', 'DA_TacticiansCrown', 'DA_TacticiansCape', 'DA_TacticiansShield')
+            api for api, meta in self.rules['items'].items()
+            if meta.get('category') == 'craftable' and api not in ('DA_ThiefsGloves', 'DA_TacticiansCrown', 'DA_TacticiansCape', 'DA_TacticiansShield')
         ]
         for u in units:
             if u.items['DA_ThiefsGloves']:
@@ -673,12 +680,13 @@ class Season19:
                     u.crit = min(1.0, u.crit + st.get('scaleCrit', 0.0) / 100.0)
             if u.items['DA_Crownguard']:
                 ctx.shield(u, u.max_hp * 0.20 * u.items['DA_Crownguard'], 8.0, u)
+                ctx.mark('item_shield', u)
             if u.items['DA_Quicksilver']:
                 u.state['qss_until'] = 18.0
             if u.items['DA_Evenshroud']:
                 u.state['evenshroud_until'] = 15.0
 
-        from simulation import traits19
+        items19.on_combat_start(units, ctx)
         side_traits = traits19.compute_traits(self, units) if mode == 'skills' else None
 
         if mode == 'skills':
@@ -759,12 +767,15 @@ class Season19:
                         if near2:
                             unburned = [e for e in near2 if now + EPS >= e.burn_until]
                             pick = rng.choice(unburned or near2)
-                            dur = round(now + 10.0, 6)
-                            pick.burn_until = max(pick.burn_until, dur)
-                            pick.wound_until = max(pick.wound_until, dur)
-                            pick.burn_source = u
-                    if now + EPS < u.burn_until:
-                        burn_dmg = u.max_hp * 0.01
+                            if not pick.state.get('mittens'):
+                                dur = round(now + 10.0, 6)
+                                pick.burn_until = max(pick.burn_until, dur)
+                                pick.wound_until = max(pick.wound_until, dur)
+                                pick.burn_source = u
+                                ctx.mark('item_burn', u, pick)
+                    items19.on_second(u, ctx)
+                    if now + EPS < u.burn_until and not u.state.get('mittens'):
+                        burn_dmg = u.max_hp * u.state.get('burn_pct', 0.01)
                         before = u.hp
                         left = burn_dmg
                         for s in u.shields:
@@ -834,6 +845,7 @@ class Season19:
                             ctx.hit(e, u, spent_mana * 1.5 * e.items['DA_IonicSpark'])
                     if 'on_cast' in h:
                         h['on_cast'](u, target, ctx)
+                    items19.on_cast(u, spent_mana, ctx)
                     if side_traits is not None:
                         traits19.on_cast(u, target, spent_mana, side_traits[u.side], ctx)
                     continue
@@ -844,6 +856,11 @@ class Season19:
                     eff_as = self._effective_as(u, now, side_traits[u.side] if side_traits else None)
                     u.attack_at = round(now + 1.0 / eff_as, 6)
                     _tick_titan(u)
+                    items19._tick_rad_titan(u, ctx)
+                    if u.items['DA_Artifact_Fishbones']:
+                        atk_target = rng.choice(targetable)
+                    else:
+                        atk_target = target
                     if u.items['DA_KrakensFury']:
                         ks = u.state.get('kraken_stacks', 0)
                         if ks < 15:
@@ -852,25 +869,26 @@ class Season19:
                             u.ad += u.star_base_ad * 0.035 * u.items['DA_KrakensFury']
                             if ks == 15:
                                 u.bonus_as += 0.15 * u.items['DA_KrakensFury']
-                    if 'on_attack' in h and h['on_attack'](u, target, ctx):
+                    if 'on_attack' in h and h['on_attack'](u, atk_target, ctx):
                         continue
                     crit = rng.random() < u.crit
                     if crit and u.items['DA_StrikersFlail']:
                         fl = [t for t in u.state.get('flail_stacks', []) if t > now + EPS]
                         fl.append(round(now + 5.0, 6))
                         u.state['flail_stacks'] = fl[-4:]
-                    ctx.hit(u, target, u.ad * (u.crit_multiplier if crit else 1.0), 'physical', attack=True, is_crit=crit)
+                    ctx.hit(u, atk_target, u.ad * (u.crit_multiplier if crit else 1.0), 'physical', attack=True, is_crit=crit)
                     mana = {'tank': 5, 'caster': 7, 'fighter': 10, 'marksman': 10}.get(u.role, 10)
                     mana += 5 * u.items['DA_SpearOfShojin'] + (4 if crit else 2) * u.items['DA_NashorsTooth']
                     ctx.gain_mana(u, mana)
                     # Ally-granted on-hit buff (Lulu Whimsy)
                     lulu_buff = u.state.get('lulu_onhit')
                     if lulu_buff and lulu_buff[2] > now + EPS:
-                        ctx.hit(lulu_buff[0], target, lulu_buff[1])
+                        ctx.hit(lulu_buff[0], atk_target, lulu_buff[1])
                     if 'after_attack' in h:
-                        h['after_attack'](u, target, crit, ctx)
+                        h['after_attack'](u, atk_target, crit, ctx)
+                    items19.on_attack(u, atk_target, crit, ctx)
                     if side_traits is not None:
-                        traits19.on_attack(u, target, crit, side_traits[u.side], ctx)
+                        traits19.on_attack(u, atk_target, crit, side_traits[u.side], ctx)
 
             # Resolve scheduled callbacks
             future = []
@@ -884,14 +902,17 @@ class Season19:
             # Resolve all damage intents simultaneously so dual-lethal ticks draw cleanly.
             rng.shuffle(events)
             for source, target, amount, kind, attack, meta in events:
-                if target.hp <= 0:
+                if target.hp <= 0 or now + EPS < target.state.get('invuln_until', 0.0):
                     continue
                 raw_amount = amount
                 if mode == 'skills':
                     th = self.handlers.get(target.api, {})
                     if 'on_damage_taken' in th:
                         amount = th['on_damage_taken'](target, source, amount, kind, ctx)
-                has_precision = (source.items['DA_JeweledGauntlet'] + source.items['DA_InfinityEdge']) > 0 or source.state.get('trait_precision')
+                has_precision = (
+                    source.items['DA_JeweledGauntlet'] + source.items['DA_InfinityEdge']
+                    + source.items['DA_JeweledGauntletRadiant'] + source.items['DA_InfinityEdgeRadiant']
+                ) > 0 or source.state.get('trait_precision')
                 if not attack and kind != 'true' and has_precision and rng.random() < source.crit:
                     amount *= source.crit_multiplier
                     meta = {**meta, 'is_crit': True}
@@ -899,9 +920,19 @@ class Season19:
                         fl = [t for t in source.state.get('flail_stacks', []) if t > now + EPS]
                         fl.append(round(now + 5.0, 6))
                         source.state['flail_stacks'] = fl[-4:]
-                flail_amp = 0.05 * len([t for t in source.state.get('flail_stacks', []) if t > now + EPS]) * source.items['DA_StrikersFlail']
-                gs_amp = 0.15 * source.items['DA_GiantSlayer'] if target.role == 'tank' else 0.0
-                hoj_dmg_bonus = 1.0 + (0.18 * source.items['DA_HandOfJustice'] if source.hp > source.max_hp * 0.50 else 0.0)
+                    if source.items['DA_StrikersFlailRadiant']:
+                        fl = [t for t in source.state.get('rad_flail_stacks', []) if t > now + EPS]
+                        fl.append(round(now + 5.0, 6))
+                        source.state['rad_flail_stacks'] = fl[-4:]
+                flail_amp = (
+                    0.05 * len([t for t in source.state.get('flail_stacks', []) if t > now + EPS]) * source.items['DA_StrikersFlail']
+                    + 0.10 * len([t for t in source.state.get('rad_flail_stacks', []) if t > now + EPS]) * source.items['DA_StrikersFlailRadiant']
+                )
+                gs_amp = (0.15 * source.items['DA_GiantSlayer'] + 0.30 * source.items['DA_GiantSlayer_Radiant']) if target.role == 'tank' else 0.0
+                hoj_dmg_bonus = 1.0 + (
+                    (0.18 * source.items['DA_HandOfJustice'] + 0.35 * source.items['DA_HandOfJusticeRadiant'])
+                    if source.hp > source.max_hp * 0.50 else 0.0
+                )
                 trait_dmg_mult = traits19.damage_multiplier(source, target, kind, attack, meta, side_traits[source.side], side_traits[target.side], ctx) if side_traits else 1.0
                 amp = (1.0 if source.weaken_until <= now + EPS else 0.9) * (1.0 + source.dmg_amp + flail_amp + gs_amp) * hoj_dmg_bonus * trait_dmg_mult
                 vuln = 1.10 if target.vulnerable_until > now + EPS else 1.0
@@ -909,35 +940,46 @@ class Season19:
                     target.armor_shred_until = max(target.armor_shred_until, round(now + 3.0, 6))
                 if source.items['DA_VoidStaff']:
                     target.mr_shred_until = max(target.mr_shred_until, round(now + 5.0, 6))
-                if source.items['DA_RedBuff']:
+                if source.items['DA_RedBuff'] and not target.state.get('mittens'):
                     dur = round(now + 5.0, 6)
                     target.burn_until = max(target.burn_until, dur)
                     target.wound_until = max(target.wound_until, dur)
                     target.burn_source = source
-                if source.items['DA_Morellonomicon']:
+                    ctx.mark('item_burn', source, target)
+                if source.items['DA_Morellonomicon'] and not target.state.get('mittens'):
                     dur = round(now + 10.0, 6)
                     target.burn_until = max(target.burn_until, dur)
                     target.wound_until = max(target.wound_until, dur)
                     target.burn_source = source
-                ev_res = 15.0 * target.items['DA_Evenshroud'] if now + EPS < target.state.get('evenshroud_until', 0.0) else 0.0
+                    ctx.mark('item_burn', source, target)
+                ev_res = (
+                    (15.0 * target.items['DA_Evenshroud'] if now + EPS < target.state.get('evenshroud_until', 0.0) else 0.0)
+                    + (50.0 * target.items['DA_EvenshroudRadiant'] if now + EPS < target.state.get('evenshroud_rad_until', 0.0) else 0.0)
+                )
                 tgt_living = [e for e in living if e.side == target.side and e.hp > 0]
                 bg_res = traits19.dynamic_resists(target, side_traits[target.side], tgt_living) if side_traits else 0.0
+                garg_res = (10.0 * target.items['DA_GargoyleStoneplate'] + 20.0 * target.items['DA_GargoyleStoneplate_Radiant']) * sum(e.target is target for e in living if e.side != target.side)
                 if kind == 'true':
                     res_mult = 1.0
                 elif kind == 'physical':
                     res = (target.armor + ev_res + bg_res - target.flat_armor_shred) * (0.7 if target.armor_shred_until > now + EPS else 1.0)
                     if res > 0 and meta.get('ignore_armor'):
                         res *= (1.0 - meta['ignore_armor'])
-                    res_mult = resistance_multiplier(res + 10.0 * sum(e.target is target for e in living if e.side != target.side) * target.items['DA_GargoyleStoneplate'])
+                    res_mult = resistance_multiplier(res + garg_res)
                 else:
                     res = (target.mr + ev_res + bg_res - target.flat_mr_shred) * (0.7 if target.mr_shred_until > now + EPS else 1.0)
                     if res > 0 and meta.get('ignore_mr'):
                         res *= (1.0 - meta['ignore_mr'])
-                    res_mult = resistance_multiplier(res + 10.0 * sum(e.target is target for e in living if e.side != target.side) * target.items['DA_GargoyleStoneplate'])
+                    res_mult = resistance_multiplier(res + garg_res)
                 extra_dr = traits19.dynamic_dr(target, side_traits[target.side], tgt_living, ctx) if side_traits else 0.0
                 dr = 0.0 if kind == 'true' else self._effective_dr(target, now, extra_dr)
-                bramble_mult = (0.95 ** target.items['DA_BrambleVest']) if attack else 1.0
+                bramble_mult = ((0.95 ** target.items['DA_BrambleVest']) * (0.90 ** target.items['DA_BrambleVestRadiant'])) if attack else 1.0
                 amount *= res_mult * amp * vuln * (1.0 - dr) * bramble_mult
+                # Death's Defiance: defer 50% of incoming damage over 4s
+                if target.items['DA_Artifact_DeathsDefiance'] and amount > 0:
+                    deferred = amount * 0.50
+                    amount *= 0.50
+                    target.state.setdefault('dd_dot', []).append((deferred / 4.0, round(now + 4.0, 6)))
 
                 # R&B (2) Mel -> Rell 70% damage redirect
                 if side_traits is not None and not meta.get('rnb_redirect'):
@@ -968,6 +1010,7 @@ class Season19:
                 _tick_titan(target)
                 if attack and target.items['DA_BrambleVest'] and now + EPS >= target.state.get('bramble_cd', 0.0):
                     target.state['bramble_cd'] = round(now + 2.0, 6)
+                    ctx.mark('item_thorns', target, radius=1)
                     for e in ctx.nearby(target.pos, 1 - target.side, 1):
                         ctx.hit(target, e, 100.0 * target.items['DA_BrambleVest'])
                 # Item HP-threshold triggers
@@ -976,21 +1019,25 @@ class Season19:
                     if target.items['DA_SteraksGage'] and ratio <= 0.60 and not target.state.get('sterak_used'):
                         target.state['sterak_used'] = True
                         ctx.shield(target, target.max_hp * 0.40 * target.items['DA_SteraksGage'], 4.0, target)
+                        ctx.mark('item_shield', target)
                     if target.items['DA_Bloodthirster'] and ratio <= 0.50 and not target.state.get('bt_used'):
                         target.state['bt_used'] = True
                         ctx.shield(target, target.max_hp * 0.25 * target.items['DA_Bloodthirster'], 5.0, target)
                         target.omnivamp += 0.15 * target.items['DA_Bloodthirster']
+                        ctx.mark('item_shield', target)
                     if target.items['DA_EdgeOfNight'] and ratio <= 0.40 and not target.state.get('eon_used'):
                         target.state['eon_used'] = True
                         target.untargetable_until = max(target.untargetable_until, round(now + 1.0, 6))
                         target.burn_until = target.wound_until = target.chill_until = target.weaken_until = target.stunned_until = 0.0
                         ctx.heal(target, (target.max_hp - target.hp) * 0.15)
+                        ctx.mark('item_stasis', target)
                     if target.items['DA_ProtectorsVow'] and ratio <= 0.40 and not target.state.get('vow_used'):
                         target.state['vow_used'] = True
                         ctx.gain_mana(target, 15.0 * target.items['DA_ProtectorsVow'], ignore_lock=True)
                         ctx.shield(target, target.max_hp * 0.20 * target.items['DA_ProtectorsVow'], 5.0, target)
+                        ctx.mark('item_shield', target)
 
-                hoj_vamp = 0.12 * source.items['DA_HandOfJustice'] if source.hp <= source.max_hp * 0.50 else 0.0
+                hoj_vamp = (0.12 * source.items['DA_HandOfJustice'] + 0.25 * source.items['DA_HandOfJusticeRadiant']) if source.hp <= source.max_hp * 0.50 else 0.0
                 trait_vamp = traits19.dynamic_omnivamp(source, side_traits[source.side]) if side_traits else 0.0
                 vamp_total = source.omnivamp + hoj_vamp + trait_vamp + meta.get('vamp', 0.0)
                 if vamp_total > 0 and dealt > 0:
@@ -999,6 +1046,7 @@ class Season19:
                     ally = ctx.lowest_hp_ratio(ctx.allies(source, include_self=True))
                     if ally:
                         ctx.heal(ally, dealt * 0.20 * source.items['DA_HextechGunblade'])
+                        ctx.mark('item_heal', source, ally)
                 is_unstoppable = target.unstoppable or (now + EPS < target.state.get('qss_until', 0.0))
                 if meta.get('stun') and not is_unstoppable:
                     target.stunned_until = max(target.stunned_until, round(now + meta['stun'], 6))
@@ -1010,7 +1058,7 @@ class Season19:
                     target.charmed_until = max(target.charmed_until, round(now + meta['charm'], 6))
                 if meta.get('mr_shred'):
                     target.mr_shred_until = max(target.mr_shred_until, round(now + meta['mr_shred'], 6))
-                if meta.get('burn_wound'):
+                if meta.get('burn_wound') and not target.state.get('mittens'):
                     dur = round(now + meta['burn_wound'], 6)
                     target.burn_until = max(target.burn_until, dur)
                     target.wound_until = max(target.wound_until, dur)
@@ -1019,10 +1067,13 @@ class Season19:
                 if target.role == 'tank':
                     ctx.gain_mana(target, amount * self.a['tank_mana_per_damage'])
 
+                items19.on_damage_resolved(source, target, dealt, kind, attack, meta, ctx)
                 if side_traits is not None:
                     traits19.on_damage_resolved(source, target, dealt, kind, attack, meta, side_traits[source.side], side_traits[target.side], ctx)
 
                 if before > 0 and target.hp <= 0:
+                    items19.on_kill(source, target, overkill, ctx)
+                    items19.on_death(target, ctx)
                     if mode == 'skills':
                         th = self.handlers.get(target.api, {})
                         if 'on_lethal' in th and th['on_lethal'](target, source, ctx):
@@ -1089,5 +1140,8 @@ class Season19:
                 'casts': u.casts,
                 'damage': round(u.damage, 1),
                 'stunned': u.stunned_until > now + EPS,
+                'burning': u.burn_until > now + EPS,
+                'untargetable': u.untargetable_until > now + EPS,
+                'invuln': u.state.get('invuln_until', 0.0) > now + EPS,
             } for u in units],
         }

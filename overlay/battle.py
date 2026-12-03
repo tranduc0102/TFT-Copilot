@@ -79,11 +79,28 @@ class ReplayBoard(QWidget):
         if not self.frame:
             return
         for effect in self.frame.get('effects', []):
+            kind = effect['kind']
             color = QColor('#9be8db' if effect['side'] == 0 else '#ffafc4')
-            if effect['kind'] in ['web', 'confetti']:
+            if kind in ['web', 'confetti', 'item_zap', 'item_execute']:
                 a, b = centers[tuple(effect['source'])], centers[tuple(effect['center'])]
-                painter.setPen(QPen(color, 2))
+                line_col = QColor('#66d9ff') if kind == 'item_zap' else QColor('#ff4d6d') if kind == 'item_execute' else color
+                painter.setPen(QPen(line_col, 2.5 if kind.startswith('item_') else 2))
                 painter.drawLine(QPointF(*a), QPointF(*b))
+            elif kind in ['item_shield', 'item_stasis', 'item_heal']:
+                cx, cy = centers[tuple(effect['center'])]
+                ring_col = QColor('#5ce88a') if kind == 'item_heal' else QColor('#ffe066') if kind == 'item_stasis' else QColor('#f3d27a')
+                painter.setBrush(Qt.BrushStyle.NoBrush)
+                painter.setPen(QPen(ring_col, 2.5))
+                painter.drawEllipse(QPointF(cx, cy - size * 0.04), size * 0.36, size * 0.36)
+            elif kind == 'item_burn':
+                cx, cy = centers[tuple(effect['center'])]
+                fill = QColor('#ff6b3d'); fill.setAlpha(75)
+                painter.setBrush(fill); painter.setPen(QPen(QColor('#ff7b47'), 1.5))
+                painter.drawPolygon(QPolygonF([
+                    QPointF(cx + radius * math.cos(math.radians(30 + 60 * i)),
+                            cy + radius * math.sin(math.radians(30 + 60 * i)))
+                    for i in range(6)
+                ]))
             elif effect.get('cells'):
                 color.setAlpha(65)
                 painter.setBrush(color)
@@ -98,11 +115,13 @@ class ReplayBoard(QWidget):
                             for i in range(6)
                         ]))
             else:
+                if kind == 'item_thorns':
+                    color = QColor('#f59f00')
                 color.setAlpha(65)
                 painter.setBrush(color)
                 painter.setPen(QPen(QColor('#edc66d'), 1))
                 for pos, (x, y) in centers.items():
-                    if distance(pos, tuple(effect['center'])) <= effect['radius']:
+                    if distance(pos, tuple(effect['center'])) <= effect.get('radius', 0):
                         painter.drawPolygon(QPolygonF([
                             QPointF(x + radius * math.cos(math.radians(30 + 60 * i)),
                                     y + radius * math.sin(math.radians(30 + 60 * i)))
@@ -194,7 +213,7 @@ class BattlePanel(QWidget):
         trait_count = len(Season19().rules.get('traits', {}))
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 8, 0, 0)
-        note = QLabel('S19 • mô hình thử nghiệm chạy CPU, 0 token (đủ 94 tướng, 33 nội tại, 49 tộc/hệ và 71 đồ/Ấn). Chưa tính lõi/Tạo Tác/Ánh Sáng. % thuộc mô hình, chưa xác nhận bằng trận thật.')
+        note = QLabel('S19 • mô hình thử nghiệm chạy CPU, 0 token (đủ 94 tướng, 33 nội tại, 49 tộc/hệ và 140 đồ/Ấn/Tạo Tác/Ánh Sáng). Chưa tính lõi. % thuộc mô hình, chưa xác nhận bằng trận thật.')
         note.setWordWrap(True)
         layout.addWidget(note)
         self.pages = QTabWidget()

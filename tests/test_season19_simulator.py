@@ -91,7 +91,7 @@ class Season19CombatTests(unittest.TestCase):
         self.assertIsNone(result['model_sampling_interval_95'])
 
     def test_partial_mechanics_and_invalid_board_fail_explicitly(self):
-        for own in [board('NotAChampion'), board(items=['DA_Artifact_VoidGauntlet']), board(star=4), board(pos=[4,0]), board()+board()]:
+        for own in [board('NotAChampion'), board(items=['NotAnItem']), board(star=4), board(pos=[4,0]), board()+board()]:
             with self.assertRaises(ValueError): self.engine.simulate(own, board(), trials=1)
         for options in [{'trials': True}, {'seed': -1}, {'mode': 'full'}, {'max_seconds': float('nan')}]:
             with self.assertRaises(ValueError): self.engine.simulate(board(), board(), **options)
@@ -196,11 +196,19 @@ class Season19CombatTests(unittest.TestCase):
         self.assertGreater(smeech['units'][0]['shielding'], 0)
         baron = self.engine.simulate(board('Baron Nashor', star=2), board('Taric', star=3, pos=[0, 3]) + board('Lillia', star=3, pos=[0, 4]), trials=1, seed=1901)
         self.assertEqual(baron['own_wins'], 1)
-        # All 71 supported items (10 components + 39 craftable + 22 emblems) run cleanly
-        self.assertEqual(len(self.engine.rules['items']), 71)
+        # All 140 catalog items (10 components + 39 craftable + 22 emblems + 32 artifacts + 37 radiant) run cleanly
+        self.assertEqual(len(self.engine.rules['items']), 140)
         for item_api in self.engine.rules['items']:
             res = self.engine.simulate(board('Taric', star=2, items=[item_api]), board('Lillia', star=2), trials=1, seed=1901)
             self.assertGreater(res['units'][0]['damage'] + res['units'][0]['shielding'], 0, item_api)
+        # Item VFX emitted for Sunfire Cape / Ionic Spark / Bramble Vest / Zhonya's Paradox
+        vfx_res = self.engine.simulate(
+            board('Taric', star=2, items=['DA_SunfireCape', 'DA_IonicSpark', 'DA_BrambleVest']),
+            board('Lillia', star=2, items=['DA_Artifact_ZhonyasParadox']),
+            trials=1, seed=1901,
+        )
+        vfx_kinds = {e['kind'] for f in vfx_res['replay'] for e in f['effects']}
+        self.assertTrue({'item_burn', 'item_thorns', 'item_stasis'} & vfx_kinds)
         # Bramble Vest + Sunfire Cape bonus HP and Protector's Vow starting mana
         tank = self.engine.fighter(self.engine.prepare(board('Taric', star=1, items=['DA_SunfireCape', 'DA_ProtectorsVow']), 0, 'skills')[0], 0)
         self.assertAlmostEqual(tank.max_hp, (700 + 150) * 1.08)
@@ -272,7 +280,7 @@ class SimulationApiTests(unittest.TestCase):
             self.assertEqual(client.get('/battle').status_code, 200)
             catalog = client.get('/api/simulation/catalog').json()
             self.assertEqual(len(catalog['champions']), 94)
-            self.assertEqual(len(catalog['items']), 71)
+            self.assertEqual(len(catalog['items']), 140)
             self.assertEqual(len(catalog['traits']), 49)
             self.assertEqual(catalog['counts']['skills'], 94)
             self.assertEqual(catalog['counts']['traits'], 49)

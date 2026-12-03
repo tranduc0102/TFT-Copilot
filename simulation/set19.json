@@ -1,5 +1,5 @@
 {
-  "model_version": "s19-experimental-5",
+  "model_version": "s19-experimental-6",
   "set": 19,
   "patch": "19.1",
   "live_calibrated": false,
@@ -2043,7 +2043,8 @@
         "scaleAD": 60.0
       },
       "source_stat_line": "60% %i:scaleAD%",
-      "source_description": "Gain 15% additional Attack Damage from all sources."
+      "source_description": "Gain 15% additional Attack Damage from all sources.",
+      "category": "craftable"
     },
     "DA_SpearOfShojin": {
       "stats": {
@@ -2052,7 +2053,8 @@
         "TFTManaRegen": 1.0
       },
       "source_stat_line": "18% %i:scaleAD% 18% %i:scaleAP% 1 %i:TFTManaRegen%",
-      "source_description": "Attacks grant 5 bonus Mana."
+      "source_description": "Attacks grant 5 bonus Mana.",
+      "category": "craftable"
     },
     "DA_InfinityEdge": {
       "stats": {
@@ -2060,7 +2062,8 @@
         "scaleCrit": 35.0
       },
       "source_stat_line": "35% %i:scaleAD% 35% %i:scaleCrit%",
-      "source_description": "Gain <keyword>Precision</keyword>. <br><br><rules>Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage.</rules>"
+      "source_description": "Gain <keyword>Precision</keyword>. <br><br><rules>Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage.</rules>",
+      "category": "craftable"
     },
     "DA_GuinsoosRageblade": {
       "stats": {
@@ -2068,7 +2071,8 @@
         "scaleAS": 10.0
       },
       "source_stat_line": "10% %i:scaleAP% 10% %i:scaleAS%",
-      "source_description": "Gain 7% stacking Attack Speed every second."
+      "source_description": "Gain 7% stacking Attack Speed every second.",
+      "category": "craftable"
     },
     "DA_VoidStaff": {
       "stats": {
@@ -2077,7 +2081,8 @@
         "TFTManaRegen": 1.0
       },
       "source_stat_line": "35% %i:scaleAP% 15% %i:scaleAS% 1 %i:TFTManaRegen%",
-      "source_description": "Attacks and Ability damage 30% <keyword>Shred</keyword> the target for 5 seconds. This effect does not stack.<br><br><rules>Shred: Reduce Magic Resist</rules>"
+      "source_description": "Attacks and Ability damage 30% <keyword>Shred</keyword> the target for 5 seconds. This effect does not stack.<br><br><rules>Shred: Reduce Magic Resist</rules>",
+      "category": "craftable"
     },
     "DA_NashorsTooth": {
       "stats": {
@@ -2087,7 +2092,8 @@
         "scaleCrit": 20.0
       },
       "source_stat_line": "150 %i:scaleHealth% 15% %i:scaleAP% 10% %i:scaleAS% 20% %i:scaleCrit% ",
-      "source_description": "Attacks grant 2 bonus Mana, increased to 4 if they critically strike."
+      "source_description": "Attacks grant 2 bonus Mana, increased to 4 if they critically strike.",
+      "category": "craftable"
     },
     "DA_LastWhisper": {
       "stats": {
@@ -2096,14 +2102,16 @@
         "scaleCrit": 20.0
       },
       "source_stat_line": "15% %i:scaleAD% 20% %i:scaleAS% 20% %i:scaleCrit%",
-      "source_description": "Attacks and Ability damage 30% <keyword>Sunders</keyword> the target for 3 seconds. This effect does not stack.<br><br><rules>Sunder: Reduce Armor</rules>"
+      "source_description": "Attacks and Ability damage 30% <keyword>Sunders</keyword> the target for 3 seconds. This effect does not stack.<br><br><rules>Sunder: Reduce Armor</rules>",
+      "category": "craftable"
     },
     "DA_RabadonsDeathcap": {
       "stats": {
         "scaleAP": 60.0
       },
       "source_stat_line": "60% %i:scaleAP%",
-      "source_description": "Gain 15% additional Ability Power from all sources."
+      "source_description": "Gain 15% additional Ability Power from all sources.",
+      "category": "craftable"
     },
     "DA_ArchangelsStaff": {
       "stats": {
@@ -2111,7 +2119,8 @@
         "TFTManaRegen": 1.0
       },
       "source_stat_line": "30% %i:scaleAP% 1 %i:TFTManaRegen%",
-      "source_description": "Gain 20% Ability Power every 5 seconds in combat."
+      "source_description": "Gain 20% Ability Power every 5 seconds in combat.",
+      "category": "craftable"
     },
     "DA_JeweledGauntlet": {
       "stats": {
@@ -2119,7 +2128,8 @@
         "scaleCrit": 35.0
       },
       "source_stat_line": "35% %i:scaleAP% 35% %i:scaleCrit%",
-      "source_description": "Gain <keyword>Precision</keyword>. <br><br><rules>Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage.</rules>"
+      "source_description": "Gain <keyword>Precision</keyword>. <br><br><rules>Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage.</rules>",
+      "category": "craftable"
     },
     "DA_BlueBuff": {
       "stats": {
@@ -2128,7 +2138,8 @@
         "TFTManaRegen": 6.0
       },
       "source_stat_line": "15% %i:scaleAD% 15% %i:scaleAP% 6 %i:TFTManaRegen%",
-      "source_description": "Combat Start: Gain 10 Mana."
+      "source_description": "Combat Start: Gain 10 Mana.",
+      "category": "craftable"
     },
     "DA_SpiritVisage": {
       "stats": {
@@ -2137,7 +2148,8 @@
         "TFTManaRegen": 2.0
       },
       "source_stat_line": "300 %i:scaleHealth% 10% %i:scaleDR% 2 %i:TFTManaRegen%",
-      "source_description": "Regenerate 2% of missing Health each second."
+      "source_description": "Regenerate 2% of missing Health each second.",
+      "category": "craftable"
     },
     "DA_GargoyleStoneplate": {
       "stats": {
@@ -2146,87 +2158,100 @@
         "scaleMR": 25.0
       },
       "source_stat_line": "100 %i:scaleHealth% 25 %i:scaleArmor% 25 %i:scaleMR%",
-      "source_description": "Gain 10 Armor and 10 Magic Resist for each enemy targeting the holder."
+      "source_description": "Gain 10 Armor and 10 Magic Resist for each enemy targeting the holder.",
+      "category": "craftable"
     },
     "DA_DragonsClaw": {
       "stats": {
         "scaleMR": 60.0
       },
       "source_stat_line": "60 %i:scaleMR%",
-      "source_description": "Gain 6% max Health. Every 2 seconds, heal 2.5% max Health."
+      "source_description": "Gain 6% max Health. Every 2 seconds, heal 2.5% max Health.",
+      "category": "craftable"
     },
     "DA_WarmogsArmor": {
       "stats": {
         "scaleHealth": 550.0
       },
       "source_stat_line": "550 %i:scaleHealth%",
-      "source_description": "Gain 18% max Health."
+      "source_description": "Gain 18% max Health.",
+      "category": "craftable"
     },
     "DA_Component_BFSword": {
       "stats": {
         "scaleAD": 10.0
       },
       "source_stat_line": "10% %i:scaleAD%",
-      "source_description": "%i:scaleAD% +10% Attack Damage"
+      "source_description": "%i:scaleAD% +10% Attack Damage",
+      "category": "component"
     },
     "DA_Component_ChainVest": {
       "stats": {
         "scaleArmor": 20.0
       },
       "source_stat_line": "20 %i:scaleArmor%",
-      "source_description": "%i:scaleArmor% +20 Armor"
+      "source_description": "%i:scaleArmor% +20 Armor",
+      "category": "component"
     },
     "DA_Component_FryingPan": {
       "stats": {},
       "source_stat_line": "",
-      "source_description": "<rules>...why else would it be here?</rules>"
+      "source_description": "<rules>...why else would it be here?</rules>",
+      "category": "component"
     },
     "DA_Component_GiantsBelt": {
       "stats": {
         "scaleHealth": 150.0
       },
       "source_stat_line": "150 %i:scaleHealth%",
-      "source_description": "%i:scaleHealth% +150 Health"
+      "source_description": "%i:scaleHealth% +150 Health",
+      "category": "component"
     },
     "DA_Component_NeedlesslyLargeRod": {
       "stats": {
         "scaleAP": 10.0
       },
       "source_stat_line": "10% %i:scaleAP%",
-      "source_description": "%i:scaleAP% +10% Ability Power"
+      "source_description": "%i:scaleAP% +10% Ability Power",
+      "category": "component"
     },
     "DA_Component_NegatronCloak": {
       "stats": {
         "scaleMR": 20.0
       },
       "source_stat_line": "20 %i:scaleMR%",
-      "source_description": "%i:scaleMR% +20 Magic Resist"
+      "source_description": "%i:scaleMR% +20 Magic Resist",
+      "category": "component"
     },
     "DA_Component_RecurveBow": {
       "stats": {
         "scaleAS": 10.0
       },
       "source_stat_line": "10% %i:scaleAS%",
-      "source_description": "%i:scaleAS% +10% Attack Speed"
+      "source_description": "%i:scaleAS% +10% Attack Speed",
+      "category": "component"
     },
     "DA_Component_SparringGloves": {
       "stats": {
         "scaleCrit": 20.0
       },
       "source_stat_line": "20% %i:scaleCrit%",
-      "source_description": "%i:scaleCrit% +20% Critical Strike Chance"
+      "source_description": "%i:scaleCrit% +20% Critical Strike Chance",
+      "category": "component"
     },
     "DA_Component_Spatula": {
       "stats": {},
       "source_stat_line": "",
-      "source_description": "<rules>It must do something...</rules>"
+      "source_description": "<rules>It must do something...</rules>",
+      "category": "component"
     },
     "DA_Component_TearOfTheGoddess": {
       "stats": {
         "TFTManaRegen": 1.0
       },
       "source_stat_line": "1 %i:TFTManaRegen%",
-      "source_description": "%i:TFTManaRegen% +1 Mana Regeneration"
+      "source_description": "%i:TFTManaRegen% +1 Mana Regeneration",
+      "category": "component"
     },
     "DA_GiantSlayer": {
       "stats": {
@@ -2235,7 +2260,8 @@
         "scaleAS": 15.0
       },
       "source_stat_line": "20% AD, 20% AP, 15% AS",
-      "source_description": "对抗坦克时获得15%额外伤害增幅。"
+      "source_description": "对抗坦克时获得15%额外伤害增幅。",
+      "category": "craftable"
     },
     "DA_HextechGunblade": {
       "stats": {
@@ -2245,7 +2271,8 @@
         "omnivamp": 15.0
       },
       "source_stat_line": "20% AD, 20% AP, 15% Omnivamp, 1 ManaRegen",
-      "source_description": "为生命值百分比最低的友军提供相当于造成伤害值20%的治疗。"
+      "source_description": "为生命值百分比最低的友军提供相当于造成伤害值20%的治疗。",
+      "category": "craftable"
     },
     "DA_EdgeOfNight": {
       "stats": {
@@ -2255,7 +2282,8 @@
         "scaleAS": 15.0
       },
       "source_stat_line": "10% AD, 10% AP, 20 Armor, 15% AS",
-      "source_description": "在40%生命值时，短暂变为不可被选取状态、摆脱负面效果并回复15%已损失生命值。"
+      "source_description": "在40%生命值时，短暂变为不可被选取状态、摆脱负面效果并回复15%已损失生命值。",
+      "category": "craftable"
     },
     "DA_Bloodthirster": {
       "stats": {
@@ -2265,7 +2293,8 @@
         "omnivamp": 20.0
       },
       "source_stat_line": "15% AD, 15% AP, 20 MR, 20% Omnivamp",
-      "source_description": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能吸血，持续至战斗结束。"
+      "source_description": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能吸血，持续至战斗结束。",
+      "category": "craftable"
     },
     "DA_SteraksGage": {
       "stats": {
@@ -2273,7 +2302,8 @@
         "scaleAD": 40.0
       },
       "source_stat_line": "300 HP, 40% AD",
-      "source_description": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。"
+      "source_description": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+      "category": "craftable"
     },
     "DA_RedBuff": {
       "stats": {
@@ -2281,7 +2311,8 @@
         "dmgAmp": 3.0
       },
       "source_stat_line": "45% AS, 3% DmgAmp",
-      "source_description": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果"
+      "source_description": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果",
+      "category": "craftable"
     },
     "DA_TitansResolve": {
       "stats": {
@@ -2289,7 +2320,8 @@
         "scaleAS": 10.0
       },
       "source_stat_line": "20 Armor, 10% AS",
-      "source_description": "在攻击或受到伤害时获得2%物理加成和法术加成，至多可叠加25次。在叠满层数后，获得15%最大生命值，并获得不可阻挡效果。"
+      "source_description": "在攻击或受到伤害时获得2%物理加成和法术加成，至多可叠加25次。在叠满层数后，获得15%最大生命值，并获得不可阻挡效果。",
+      "category": "craftable"
     },
     "DA_KrakensFury": {
       "stats": {
@@ -2298,7 +2330,8 @@
         "scaleMR": 20.0
       },
       "source_stat_line": "10% AD, 10% AS, 20 MR",
-      "source_description": "每次攻击提供3.5%可叠加物理加成，最多叠加15次。攻击15次后，获得15%攻击速度。"
+      "source_description": "每次攻击提供3.5%可叠加物理加成，最多叠加15次。攻击15次后，获得15%攻击速度。",
+      "category": "craftable"
     },
     "DA_Crownguard": {
       "stats": {
@@ -2307,7 +2340,8 @@
         "scaleAP": 10.0
       },
       "source_stat_line": "150 HP, 20 Armor, 10% AP",
-      "source_description": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。携带者获得的所有治疗量和护盾值提升20%。"
+      "source_description": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。携带者获得的所有治疗量和护盾值提升20%。",
+      "category": "craftable"
     },
     "DA_IonicSpark": {
       "stats": {
@@ -2316,7 +2350,8 @@
         "scaleAP": 15.0
       },
       "source_stat_line": "200 HP, 20 MR, 15% AP",
-      "source_description": "对2格内的敌人们施加30%魔抗击碎。在敌人施放一次技能时，对该敌人造成相当于其150%法力值消耗的魔法伤害。魔抗击碎：降低魔法抗性"
+      "source_description": "对2格内的敌人们施加30%魔抗击碎。在敌人施放一次技能时，对该敌人造成相当于其150%法力值消耗的魔法伤害。魔抗击碎：降低魔法抗性",
+      "category": "craftable"
     },
     "DA_Morellonomicon": {
       "stats": {
@@ -2325,7 +2360,8 @@
         "scaleAS": 10.0
       },
       "source_stat_line": "150 HP, 25% AP, 10% AS",
-      "source_description": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果"
+      "source_description": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果",
+      "category": "craftable"
     },
     "DA_ProtectorsVow": {
       "stats": {
@@ -2334,7 +2370,8 @@
         "TFTManaRegen": 1.0
       },
       "source_stat_line": "25 Armor, 25 MR, 1 ManaRegen",
-      "source_description": "战斗开始时：获得20法力值。生命值达到40%时，获得15法力值和相当于20%最大生命值的护盾值。"
+      "source_description": "战斗开始时：获得20法力值。生命值达到40%时，获得15法力值和相当于20%最大生命值的护盾值。",
+      "category": "craftable"
     },
     "DA_AdaptiveHelm": {
       "stats": {
@@ -2342,7 +2379,8 @@
         "TFTManaRegen": 3.0
       },
       "source_stat_line": "20 MR, 3 ManaRegen",
-      "source_description": "从所有来源中获得额外的15%法力值。携带者获得基于其角色定位的一个额外加成：坦克和战士：获得30护甲和魔法抗性。其它角色定位：获得10%物理加成和法术加成。"
+      "source_description": "从所有来源中获得额外的15%法力值。携带者获得基于其角色定位的一个额外加成：坦克和战士：获得30护甲和魔法抗性。其它角色定位：获得10%物理加成和法术加成。",
+      "category": "craftable"
     },
     "DA_HandOfJustice": {
       "stats": {
@@ -2350,14 +2388,16 @@
         "TFTManaRegen": 1.0
       },
       "source_stat_line": "20% Crit, 1 ManaRegen",
-      "source_description": "获得2个效果：• 18%物理加成和18%法术加成。• 12%全能吸血。生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能吸血翻倍。"
+      "source_description": "获得2个效果：• 18%物理加成和18%法术加成。• 12%全能吸血。生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能吸血翻倍。",
+      "category": "craftable"
     },
     "DA_BrambleVest": {
       "stats": {
         "scaleArmor": 50.0
       },
       "source_stat_line": "50 Armor",
-      "source_description": "获得6%最大生命值。减免来自攻击的5%伤害。在被任一攻击命中时，对邻格所有敌人造成100魔法伤害。冷却时间：2秒"
+      "source_description": "获得6%最大生命值。减免来自攻击的5%伤害。在被任一攻击命中时，对邻格所有敌人造成100魔法伤害。冷却时间：2秒",
+      "category": "craftable"
     },
     "DA_SunfireCape": {
       "stats": {
@@ -2365,7 +2405,8 @@
         "scaleArmor": 20.0
       },
       "source_stat_line": "150 HP, 20 Armor",
-      "source_description": "获得8%最大生命值。每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果。"
+      "source_description": "获得8%最大生命值。每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果。",
+      "category": "craftable"
     },
     "DA_SteadfastHeart": {
       "stats": {
@@ -2374,7 +2415,8 @@
         "scaleCrit": 20.0
       },
       "source_stat_line": "250 HP, 20 Armor, 20% Crit",
-      "source_description": "获得5%伤害减免。在高于50%生命值时，转而获得15%伤害减免。"
+      "source_description": "获得5%伤害减免。在高于50%生命值时，转而获得15%伤害减免。",
+      "category": "craftable"
     },
     "DA_Evenshroud": {
       "stats": {
@@ -2382,7 +2424,8 @@
         "scaleMR": 20.0
       },
       "source_stat_line": "250 HP, 20 MR",
-      "source_description": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。护甲击碎：降低护甲值"
+      "source_description": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。护甲击碎：降低护甲值",
+      "category": "craftable"
     },
     "DA_Quicksilver": {
       "stats": {
@@ -2391,7 +2434,8 @@
         "scaleAS": 30.0
       },
       "source_stat_line": "20 MR, 20% Crit, 30% AS",
-      "source_description": "在战斗的最初18秒内获得不可阻挡效果。每秒获得3%可叠加的攻击速度。"
+      "source_description": "在战斗的最初18秒内获得不可阻挡效果。每秒获得3%可叠加的攻击速度。",
+      "category": "craftable"
     },
     "DA_StrikersFlail": {
       "stats": {
@@ -2400,7 +2444,8 @@
         "scaleCrit": 20.0
       },
       "source_stat_line": "150 HP, 10% AS, 20% Crit",
-      "source_description": "暴击提供持续5秒的5%伤害增幅，可叠加至多4次。"
+      "source_description": "暴击提供持续5秒的5%伤害增幅，可叠加至多4次。",
+      "category": "craftable"
     },
     "DA_ThiefsGloves": {
       "stats": {
@@ -2408,22 +2453,26 @@
         "scaleCrit": 20.0
       },
       "source_stat_line": "150 HP, 20% Crit (+2 random craftable items)",
-      "source_description": "每回合：装备2件随机装备[需要用掉3个装备格。]"
+      "source_description": "每回合：装备2件随机装备[需要用掉3个装备格。]",
+      "category": "craftable"
     },
     "DA_TacticiansCrown": {
       "stats": {},
       "source_stat_line": "Out-of-combat team size +1",
-      "source_description": "你的队伍获得+1最大队伍规模。在你赢下战斗时，有10%几率掉落1金币。“……英雄的心……”"
+      "source_description": "你的队伍获得+1最大队伍规模。在你赢下战斗时，有10%几率掉落1金币。“……英雄的心……”",
+      "category": "craftable"
     },
     "DA_TacticiansCape": {
       "stats": {},
       "source_stat_line": "Out-of-combat team size +1",
-      "source_description": "你的队伍获得最大队伍规模+1。在战斗10秒后，有10%几率掉落1金币。……外加几分运气。"
+      "source_description": "你的队伍获得最大队伍规模+1。在战斗10秒后，有10%几率掉落1金币。……外加几分运气。",
+      "category": "craftable"
     },
     "DA_TacticiansShield": {
       "stats": {},
       "source_stat_line": "Out-of-combat team size +1",
-      "source_description": "你的队伍获得+1最大队伍规模。在携带者阵亡时，有10%几率掉落1金币。充满了某位哲学家的智慧……"
+      "source_description": "你的队伍获得+1最大队伍规模。在携带者阵亡时，有10%几率掉落1金币。充满了某位哲学家的智慧……",
+      "category": "craftable"
     },
     "DA_Pentakill19_Emblem": {
       "stats": {
@@ -2431,7 +2480,8 @@
       },
       "emblem_trait": "DA_Pentakill19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【五杀乐队】羁绊。"
+      "source_description": "携带者获得【五杀乐队】羁绊。",
+      "category": "emblem"
     },
     "DA_Virtuosos19_Emblem": {
       "stats": {
@@ -2439,7 +2489,8 @@
       },
       "emblem_trait": "DA_Virtuosos19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【古典乐】羁绊。被其技能命中的敌人会陷入沉醉3秒。陷入【沉醉】的敌人会为【古典乐】弈子提供加成。"
+      "source_description": "携带者获得【古典乐】羁绊。被其技能命中的敌人会陷入沉醉3秒。陷入【沉醉】的敌人会为【古典乐】弈子提供加成。",
+      "category": "emblem"
     },
     "DA_KDA19_Emblem": {
       "stats": {
@@ -2447,7 +2498,8 @@
       },
       "emblem_trait": "DA_KDA19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【K/DA】羁绊。"
+      "source_description": "携带者获得【K/DA】羁绊。",
+      "category": "emblem"
     },
     "DA_Oceansong19_Emblem": {
       "stats": {
@@ -2455,7 +2507,8 @@
       },
       "emblem_trait": "DA_OceanSong19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【海之歌】羁绊。"
+      "source_description": "携带者获得【海之歌】羁绊。",
+      "category": "emblem"
     },
     "DA_Heartsteel19_Emblem": {
       "stats": {
@@ -2463,7 +2516,8 @@
       },
       "emblem_trait": "DA_Heartsteel19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【心之钢】羁绊。【本命】效果：获得每种【心之钢】加成的125%。"
+      "source_description": "携带者获得【心之钢】羁绊。【本命】效果：获得每种【心之钢】加成的125%。",
+      "category": "emblem"
     },
     "DA_IonicSpark19_Emblem": {
       "stats": {
@@ -2471,7 +2525,8 @@
       },
       "emblem_trait": "DA_IonicSpark19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【离子火花】羁绊。"
+      "source_description": "携带者获得【离子火花】羁绊。",
+      "category": "emblem"
     },
     "DA_IllBeats19_Emblem": {
       "stats": {
@@ -2479,7 +2534,8 @@
       },
       "emblem_trait": "DA_Illbeats19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【酷炫节拍】羁绊。"
+      "source_description": "携带者获得【酷炫节拍】羁绊。",
+      "category": "emblem"
     },
     "DA_DemonVision19_Emblem": {
       "stats": {
@@ -2487,7 +2543,8 @@
       },
       "emblem_trait": "DA_DemonVision19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【摇滚恶魔】羁绊。"
+      "source_description": "携带者获得【摇滚恶魔】羁绊。",
+      "category": "emblem"
     },
     "DA_Hitmaker19_Emblem": {
       "stats": {
@@ -2495,7 +2552,8 @@
       },
       "emblem_trait": "DA_Hitmaker19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【音乐制作人】羁绊。变为1个额外的【金曲制作人】。"
+      "source_description": "携带者获得【音乐制作人】羁绊。变为1个额外的【金曲制作人】。",
+      "category": "emblem"
     },
     "DA_Swiftstriker19_Emblem": {
       "stats": {
@@ -2503,7 +2561,8 @@
       },
       "emblem_trait": "DA_Swiftstriker19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【迅击鼓手】羁绊。攻击造成12/12/22/33/42/50额外真实伤害。伤害基于阶段数提升。"
+      "source_description": "携带者获得【迅击鼓手】羁绊。攻击造成12/12/22/33/42/50额外真实伤害。伤害基于阶段数提升。",
+      "category": "emblem"
     },
     "DA_Arcanist19_Emblem": {
       "stats": {
@@ -2511,7 +2570,8 @@
       },
       "emblem_trait": "DA_Arcanist19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【法师】羁绊。在击杀时获得10法力值。"
+      "source_description": "携带者获得【法师】羁绊。在击杀时获得10法力值。",
+      "category": "emblem"
     },
     "TFT_Emblem_CHANGEME": {
       "stats": {
@@ -2519,7 +2579,8 @@
       },
       "emblem_trait": "DA_Prodigy19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【天才】羁绊。施放技能时，每消耗10法力值，就会获得1%最大生命值。"
+      "source_description": "携带者获得【天才】羁绊。施放技能时，每消耗10法力值，就会获得1%最大生命值。",
+      "category": "emblem"
     },
     "DA_Bodyguard19_Emblem": {
       "stats": {
@@ -2527,7 +2588,8 @@
       },
       "emblem_trait": "DA_Bodyguard19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【护卫】羁绊。获得相当于20%总护甲的物理加成和相当于20%总魔法抗性的法术加成。"
+      "source_description": "携带者获得【护卫】羁绊。获得相当于20%总护甲的物理加成和相当于20%总魔法抗性的法术加成。",
+      "category": "emblem"
     },
     "DA_Mosher19_Emblem": {
       "stats": {
@@ -2535,7 +2597,8 @@
       },
       "emblem_trait": "DA_Mosher19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【舞者】羁绊。基于敌人的已损失生命值，对其造成至多40%额外伤害。"
+      "source_description": "携带者获得【舞者】羁绊。基于敌人的已损失生命值，对其造成至多40%额外伤害。",
+      "category": "emblem"
     },
     "DA_Frontman19_Emblem": {
       "stats": {
@@ -2543,7 +2606,8 @@
       },
       "emblem_trait": "DA_Frontman19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【主唱】羁绊。攻击造成携带者12%最大生命值的魔法伤害。"
+      "source_description": "携带者获得【主唱】羁绊。攻击造成携带者12%最大生命值的魔法伤害。",
+      "category": "emblem"
     },
     "DA_Renegade19_Emblem": {
       "stats": {
@@ -2551,7 +2615,8 @@
       },
       "emblem_trait": "DA_Renegade19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【非主流】羁绊。暴击有50%几率造成40%额外暴击伤害。"
+      "source_description": "携带者获得【非主流】羁绊。暴击有50%几率造成40%额外暴击伤害。",
+      "category": "emblem"
     },
     "DA_Choreographer19_Emblem": {
       "stats": {
@@ -2559,7 +2624,8 @@
       },
       "emblem_trait": "DA_Choreographer19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【编舞师】羁绊，并根据其位于前2排还是后2排获得额外加成。前排：提升25%治疗量和护盾值。后排：20%攻击速度和额外移动速度。难以捉摸 - 无法被打造。"
+      "source_description": "携带者获得【编舞师】羁绊，并根据其位于前2排还是后2排获得额外加成。前排：提升25%治疗量和护盾值。后排：20%攻击速度和额外移动速度。难以捉摸 - 无法被打造。",
+      "category": "emblem"
     },
     "DA_GlitterBomb19_Emblem": {
       "stats": {
@@ -2567,7 +2633,8 @@
       },
       "emblem_trait": "DA_GlitterBomb19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【高能流行】羁绊。难以捉摸 - 无法被打造。"
+      "source_description": "携带者获得【高能流行】羁绊。难以捉摸 - 无法被打造。",
+      "category": "emblem"
     },
     "DA_Jazz19_Emblem": {
       "stats": {
@@ -2575,7 +2642,8 @@
       },
       "emblem_trait": "DA_Jazz19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【爵士乐】羁绊。难以捉摸 - 无法被打造。"
+      "source_description": "携带者获得【爵士乐】羁绊。难以捉摸 - 无法被打造。",
+      "category": "emblem"
     },
     "DA_Juggernaut19_Emblem": {
       "stats": {
@@ -2583,7 +2651,8 @@
       },
       "emblem_trait": "DA_Juggernaut19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【主宰】羁绊，以及不可阻挡效果。携带者每拥有1000最大生命值，就会获得5%伤害增幅。难以捉摸 - 无法被打造。"
+      "source_description": "携带者获得【主宰】羁绊，以及不可阻挡效果。携带者每拥有1000最大生命值，就会获得5%伤害增幅。难以捉摸 - 无法被打造。",
+      "category": "emblem"
     },
     "DA_Manager19_Emblem": {
       "stats": {
@@ -2591,7 +2660,8 @@
       },
       "emblem_trait": "DA_Manager19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【经纪人】羁绊。在施放技能时，将携带者消耗法力值的20%提供给位于【聚光灯格】内的友军。难以捉摸 - 无法被打造。"
+      "source_description": "携带者获得【经纪人】羁绊。在施放技能时，将携带者消耗法力值的20%提供给位于【聚光灯格】内的友军。难以捉摸 - 无法被打造。",
+      "category": "emblem"
     },
     "DA_TrueDamage19_Emblem": {
       "stats": {
@@ -2599,7 +2669,670 @@
       },
       "emblem_trait": "DA_TrueDamage19",
       "source_stat_line": "Emblem",
-      "source_description": "携带者获得【真实伤害】羁绊。难以捉摸 - 无法被打造。"
+      "source_description": "携带者获得【真实伤害】羁绊。难以捉摸 - 无法被打造。",
+      "category": "emblem"
+    },
+    "DA_Artifact_VoidGauntlet": {
+      "stats": {
+        "scaleHealth": 450.0,
+        "scaleAP": 30.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "储存30%最大生命值且每秒再额外储存2.5%。阵亡时，释放相当于已储存生命值的魔法伤害，由4格内的敌人均摊。唯一 - 每个弈子仅可装备1件"
+    },
+    "DA_Artifact_DeathsDefiance": {
+      "stats": {
+        "scaleAD": 25.0,
+        "scaleAS": 25.0,
+        "scaleArmor": 30.0,
+        "omnivamp": 25.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "携带者受到伤害的50%会转而在4秒内作为非致命伤害逐渐承受。唯一 - 每个弈子仅可装备1件"
+    },
+    "DA_Artifact_EternalPact": {
+      "stats": {
+        "scaleAP": 45.0,
+        "TFTManaRegen": 3.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "每场战斗仅触发1次：绑定最大生命值最高的那个己方弈子。如果该友军阵亡，则获得10法力回复和40%法术加成。当该友军使用其技能时，则获得10法力值。每6秒，为该友军提供相当于携带者200%法术加成的护盾值。"
+    },
+    "DA_Artifact_InfinityForce": {
+      "stats": {
+        "scaleHealth": 250.0,
+        "scaleAD": 25.0,
+        "scaleAP": 25.0,
+        "scaleAS": 25.0,
+        "scaleArmor": 25.0,
+        "scaleMR": 25.0,
+        "scaleCrit": 25.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "成吨的一切！"
+    },
+    "DA_Artifact_Manazane": {
+      "stats": {
+        "scaleAD": 15.0,
+        "scaleAP": 15.0,
+        "scaleAS": 15.0,
+        "TFTManaRegen": 3.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "在战斗中首次施放技能后，在5秒内持续回复共110法力值。"
+    },
+    "DA_Artifact_GoldCollector": {
+      "stats": {
+        "scaleAD": 30.0,
+        "scaleCrit": 30.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "攻击和技能会处决生命值低于最大生命值12%的目标。处决有33%几率掉落1金币。唯一 - 每个弈子仅可装备1件"
+    },
+    "DA_Artifact_ZhonyasParadox": {
+      "stats": {
+        "scaleAP": 45.0,
+        "scaleArmor": 30.0,
+        "scaleMR": 30.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "每场战斗仅触发1次：在40%生命值时，携带者获得持续3秒的免疫伤害、不可阻挡和不可被选取效果。唯一 - 每个弈子仅可装备1件"
+    },
+    "DA_Artifact_Hullcrusher": {
+      "stats": {
+        "scaleHealth": 250.0,
+        "scaleArmor": 35.0,
+        "scaleMR": 35.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "战斗开始时：如果邻格内没有友军，获得500生命值、15%物理加成和15%法术加成。"
+    },
+    "DA_Artifact_HorizonFocus": {
+      "stats": {
+        "scaleHealth": 250.0,
+        "scaleArmor": 20.0,
+        "scaleMR": 20.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "将一名敌人眩晕时会引发闪电对其进行打击，造成相当于其30%最大生命值的魔法伤害。"
+    },
+    "DA_Artifact_HellfireHatchet": {
+      "stats": {
+        "scaleHealth": 300.0,
+        "scaleAD": 25.0,
+        "scaleAS": 15.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "攻击造成相当于携带者最大生命值3%的额外物理伤害。每损失1%生命值，获得1.5%攻击速度。"
+    },
+    "DA_Artifact_MogulsMail": {
+      "stats": {
+        "scaleHealth": 200.0,
+        "scaleArmor": 20.0,
+        "scaleMR": 20.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "在承受伤害时提供1护甲、1魔抗和3生命值，这个效果至多叠加至35次。在满层时，提供1金币并且每11秒继续提供1金币。唯一 - 每位弈子仅可装备1件"
+    },
+    "DA_Artifact_CappaJuice": {
+      "stats": {
+        "scaleAD": 25.0,
+        "scaleAP": 25.0,
+        "scaleAS": 20.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "携带者在每次参与击杀后戴上1顶帽子。携带者从每顶帽子中获得1%物理加成和法术加成。阵亡时，失去20%总帽子数。"
+    },
+    "DA_Artifact_GamblersBlade": {
+      "stats": {
+        "scaleAP": 15.0,
+        "scaleAS": 40.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "获得1%x你金币存款的额外攻击速度（在30金币时达到最大值）。每次攻击有6%几率掉落1金币。唯一 - 每位英雄仅可装备1件"
+    },
+    "DA_Artifact_BlightingJewel": {
+      "stats": {
+        "scaleAP": 40.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "造成魔法伤害时会将目标的魔法抗性削减3。如果目标的魔法抗性是0，则转而为携带者提供2法力值。持续伤害每0.5秒仅能在每个敌人身上触发1次该效果。"
+    },
+    "DA_Artifact_AegisOfDawn": {
+      "stats": {
+        "scaleHealth": 300.0,
+        "scaleArmor": 50.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "每2.5秒，从1格内的敌人处偷取3护甲，并治疗相当于携带者20%护甲值的生命值。如果还携带了【黄昏圣盾】，则转而每1.25秒触发这件装备的效果。治疗效果基于阶段提升。"
+    },
+    "DA_Artifact_AegisOfDusk": {
+      "stats": {
+        "scaleHealth": 300.0,
+        "scaleMR": 50.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "每2.5秒，从1格内的敌人处偷取3魔抗，并造成相当于携带者18%魔抗值的魔法伤害。如果还携带了【黎明圣盾】，则转而每1.25秒触发这件装备的效果。造成的伤害基于阶段提升。"
+    },
+    "DA_Artifact_Fishbones": {
+      "stats": {
+        "scaleAD": 35.0,
+        "scaleAS": 35.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "携带者的攻击会瞄准随机的敌人。获得+2攻击距离。"
+    },
+    "DA_Artifact_ForbiddenIdol": {
+      "stats": {
+        "scaleHealth": 250.0,
+        "scaleArmor": 25.0,
+        "scaleMR": 25.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "护盾效果会将其40%的护盾值转化为最大生命值作为替代。"
+    },
+    "DA_Artifact_LichBane": {
+      "stats": {
+        "scaleAP": 35.0,
+        "scaleAS": 30.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "携带者在每次技能施放后的第一次攻击造成200/300/400/500/600/600额外魔法伤害。这个伤害基于阶段数提升。"
+    },
+    "DA_Artifact_LightshieldCrest": {
+      "stats": {
+        "scaleArmor": 55.0,
+        "scaleMR": 55.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "每3秒，为生命值百分比最低的友军提供持续5秒的护盾，护盾值相当于携带者70%的护甲与魔法抗性总和。阵亡时，为所有友军提供该护盾。"
+    },
+    "DA_Artifact_LudensTempest": {
+      "stats": {
+        "scaleAD": 40.0,
+        "scaleAP": 40.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "在击杀目标时，会对与目标相距最近的两个敌人造成魔法伤害，伤害值为过量伤害的100%外加130。"
+    },
+    "DA_Artifact_Mittens": {
+      "stats": {
+        "scaleAS": 65.0,
+        "scaleCrit": 20.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "将携带者缩小，为其提供移动速度提升并免疫缓速、灼烧、以及重伤。缓速：降低攻击速度。灼烧：每秒造成目标一部分最大生命值的真实伤害。重伤：降低受到的治疗效果。"
+    },
+    "DA_Artifact_RapidFireCannon": {
+      "stats": {
+        "scaleAS": 65.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "获得+1攻击距离，并且这个距离会在携带者每击败一个敌人时提升1。"
+    },
+    "DA_Artifact_SeekersArmguard": {
+      "stats": {
+        "scaleAP": 35.0,
+        "scaleArmor": 30.0,
+        "scaleMR": 30.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "参与击杀后会使携带者的护甲、魔抗和法术加成提升20。"
+    },
+    "DA_Artifact_SilvermereDawn": {
+      "stats": {
+        "scaleAD": 120.0,
+        "scaleArmor": 50.0,
+        "scaleMR": 50.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "为携带者提供免疫晕眩，并且携带者的攻击可以使目标晕眩0.8秒。携带者的攻击速度被锁定在0.5。"
+    },
+    "DA_Item_Artifact_TalismanOfAscension": {
+      "stats": {
+        "scaleHealth": 400.0,
+        "scaleAD": 20.0,
+        "scaleAP": 20.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "在22秒后，获得100%最大生命值、12法力回复和120%伤害增幅，持续到战斗环节结束。"
+    },
+    "DA_Artifact_WitsEnd": {
+      "stats": {
+        "scaleAS": 30.0,
+        "scaleMR": 30.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "攻击造成25/45/65/85/100额外魔法伤害。治疗携带者，数额为造成所有魔法伤害的25%。此伤害基于阶段提升。"
+    },
+    "DA_Artifact_TheIndomitable": {
+      "stats": {
+        "scaleHealth": 450.0,
+        "scaleArmor": 30.0,
+        "scaleMR": 30.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "携带者的移动速度大幅降低。获得15%最大生命值、不可阻挡效果，并将当前目标拉到近战距离。"
+    },
+    "DA_Artifact_NavoriFlickerblade": {
+      "stats": {
+        "scaleAS": 25.0,
+        "scaleAD": 15.0,
+        "scaleAP": 15.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "攻击提供4%可叠加的攻击速度。每3次攻击还会提供2%物理加成和2%法术加成。"
+    },
+    "DA_Artifact_StatikkShiv": {
+      "stats": {
+        "scaleAP": 30.0,
+        "scaleAS": 35.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "每第3次攻击对6名敌人造成15+携带者35%法术加成的额外魔法伤害。"
+    },
+    "DA_Artifact_TitanicHydra": {
+      "stats": {
+        "scaleHealth": 350.0,
+        "scaleAD": 20.0,
+        "scaleAS": 15.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "攻击对目标和邻格敌人造成相当于携带者最大生命值2%外加4%物理加成的额外物理伤害。"
+    },
+    "DA_Artifact_Dawncore": {
+      "stats": {
+        "scaleAD": 20.0,
+        "scaleAP": 20.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "artifact",
+      "source_stat_line": "Artifact",
+      "source_description": "携带者施放技能所消耗的法力值降低10。后续每次施放技能时，会使所消耗的法力值降低5%，直至最小值15。"
+    },
+    "DA_DeathbladeRadiant": {
+      "stats": {
+        "scaleAD": 105.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "从所有来源中获得30%额外物理加成。"
+    },
+    "DA_GiantSlayer_Radiant": {
+      "stats": {
+        "scaleAD": 45.0,
+        "scaleAP": 45.0,
+        "scaleAS": 25.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "对抗坦克时获得30%额外伤害增幅。"
+    },
+    "DA_HextechGunbladeRadiant": {
+      "stats": {
+        "scaleAD": 40.0,
+        "scaleAP": 40.0,
+        "TFTManaRegen": 2.0,
+        "omnivamp": 30.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "为生命值百分比最低的友军提供相当于造成伤害40%的治疗。"
+    },
+    "DA_SpearOfShojinRadiant": {
+      "stats": {
+        "scaleAD": 35.0,
+        "scaleAP": 35.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "每次攻击提供10 额外法力值。"
+    },
+    "DA_EdgeOfNightRadiant": {
+      "stats": {
+        "scaleAD": 25.0,
+        "scaleAP": 25.0,
+        "scaleArmor": 40.0,
+        "scaleAS": 30.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "在40%生命值时，短暂变为不可被选取状态、摆脱负面效果并治疗所有已损失生命值。"
+    },
+    "DA_BloodthirsterRadiant": {
+      "stats": {
+        "scaleAD": 35.0,
+        "scaleAP": 35.0,
+        "scaleMR": 40.0,
+        "omnivamp": 35.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "每场战斗仅触发1次：在50%生命值时，获得相当于50%最大生命值的护盾值。在该效果触发后，获得30%全能吸血，持续至战斗结束。"
+    },
+    "DA_SteraksGageRadiant": {
+      "stats": {
+        "scaleHealth": 600.0,
+        "scaleAD": 70.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "在60%生命值时，获得相当于携带者80%最大生命值的护盾值，在6秒内快速衰减。"
+    },
+    "DA_InfinityEdgeRadiant": {
+      "stats": {
+        "scaleAD": 70.0,
+        "scaleCrit": 70.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "获得技能暴击。【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。"
+    },
+    "DA_RedBuffRadiant": {
+      "stats": {
+        "scaleAS": 75.0,
+        "dmgAmp": 10.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "攻击和技能的伤害对敌人们造成持续5秒的2%灼烧效果和33%重伤效果。灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果"
+    },
+    "DA_GuinsoosRagebladeRadiant": {
+      "stats": {
+        "scaleAP": 25.0,
+        "scaleAS": 25.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "每秒获得16%可叠加的攻击速度。"
+    },
+    "DA_VoidStaffRadiant": {
+      "stats": {
+        "scaleAP": 65.0,
+        "scaleAS": 30.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "攻击和技能伤害都会对目标施加持续至战斗环节结束的30%魔抗击碎。这个效果不会叠加。魔抗击碎：降低魔法抗性"
+    },
+    "DA_TitansResolve_Radiant": {
+      "stats": {
+        "scaleArmor": 40.0,
+        "scaleAS": 25.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "在攻击或受到伤害时获得4%物理加成和法术加成，至多可叠加25次。在叠满层数后，获得30%最大生命值，并获得不可阻挡效果。"
+    },
+    "DA_KrakensFury_Radiant": {
+      "stats": {
+        "scaleAD": 25.0,
+        "scaleAS": 25.0,
+        "scaleMR": 40.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "每次普攻提供7%可叠加物理加成，最多叠加15次。攻击15次后，获得30%攻击速度。"
+    },
+    "DA_NashorsToothRadiant": {
+      "stats": {
+        "scaleHealth": 300.0,
+        "scaleAP": 35.0,
+        "scaleAS": 25.0,
+        "scaleCrit": 35.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "每次普攻提供4额外法力值，如果暴击则提升至6额外法力值。"
+    },
+    "DA_LastWhisperRadiant": {
+      "stats": {
+        "scaleAD": 35.0,
+        "scaleAS": 35.0,
+        "scaleCrit": 35.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "攻击和技能伤害都会对目标施加持续至战斗环节结束的30%护甲击碎。这个效果不会叠加。护甲击碎：降低护甲值"
+    },
+    "DA_RabadonsDeathcap_Radiant": {
+      "stats": {
+        "scaleAP": 110.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "从所有来源中获得30%额外法术加成。"
+    },
+    "DA_ArchangelsStaffRadiant": {
+      "stats": {
+        "scaleAP": 60.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "在战斗期间，每5秒获得40%法术加成。"
+    },
+    "DA_CrownguardRadiant": {
+      "stats": {
+        "scaleHealth": 300.0,
+        "scaleArmor": 40.0,
+        "scaleAP": 25.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "战斗开始时：获得持续8秒的相当于30%最大生命值的护盾值。携带者获得的所有治疗量和护盾值提升50%。"
+    },
+    "DA_IonicSparkRadiant": {
+      "stats": {
+        "scaleHealth": 400.0,
+        "scaleMR": 40.0,
+        "scaleAP": 30.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "对2格内的敌人们施加30%魔抗击碎。在敌人施放一次技能时，对该敌人造成相当于其300%法力值消耗的魔法伤害。魔抗击碎：降低魔法抗性"
+    },
+    "DA_MorellonomiconRadiant": {
+      "stats": {
+        "scaleHealth": 300.0,
+        "scaleAP": 50.0,
+        "scaleAS": 25.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "攻击和技能的伤害对敌人们造成持续10秒的2%灼烧效果和33%重伤效果。灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果"
+    },
+    "DA_JeweledGauntletRadiant": {
+      "stats": {
+        "scaleAP": 70.0,
+        "scaleCrit": 70.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "获得技能暴击。【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。"
+    },
+    "DA_BlueBuffRadiant": {
+      "stats": {
+        "scaleAD": 35.0,
+        "scaleAP": 35.0,
+        "TFTManaRegen": 10.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "战斗开始时：获得20法力值。"
+    },
+    "DA_ProtectorsVowRadiant": {
+      "stats": {
+        "scaleArmor": 50.0,
+        "scaleMR": 50.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "战斗开始时：获得40法力值。生命值达到40%时，获得30法力值和相当于最大生命值50%的护盾值。"
+    },
+    "DA_AdaptiveHelm_Radiant": {
+      "stats": {
+        "scaleMR": 40.0,
+        "TFTManaRegen": 6.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "从所有来源中获得额外的30%法力值。携带者获得基于其角色定位的一个额外加成：坦克和战士：获得80护甲和魔法抗性。其它角色定位：获得35%物理加成和法术加成。"
+    },
+    "DA_SpiritVisage_Radiant": {
+      "stats": {
+        "scaleHealth": 600.0,
+        "scaleDR": 20.0,
+        "TFTManaRegen": 4.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "每秒回复4%已损失生命值。"
+    },
+    "DA_HandOfJusticeRadiant": {
+      "stats": {
+        "scaleCrit": 40.0,
+        "TFTManaRegen": 2.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "获得2个效果：• 35%物理加成和35%法术加成。• 25%全能吸血。生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能吸血翻倍。"
+    },
+    "DA_BrambleVestRadiant": {
+      "stats": {
+        "scaleArmor": 100.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "获得12%最大生命值。使来自攻击的伤害降低10%。在被任一攻击命中时，对邻格所有敌人造成200魔法伤害。冷却时间：2秒"
+    },
+    "DA_GargoyleStoneplate_Radiant": {
+      "stats": {
+        "scaleHealth": 250.0,
+        "scaleArmor": 50.0,
+        "scaleMR": 50.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "每有一个敌人以携带者为目标，携带者就会获得20护甲和20魔抗。"
+    },
+    "DA_SunfireCape_Radiant": {
+      "stats": {
+        "scaleHealth": 350.0,
+        "scaleArmor": 40.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "获得16%最大生命值。每过2秒，对2格内的一名敌人施加持续10秒的2%灼烧效果和33%重伤效果。灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果。"
+    },
+    "DA_SteadfastHeartRadiant": {
+      "stats": {
+        "scaleHealth": 500.0,
+        "scaleArmor": 40.0,
+        "scaleCrit": 40.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "获得10%伤害减免。在高于50%生命值时，转而获得30%伤害减免。"
+    },
+    "DA_DragonsClawRadiant": {
+      "stats": {
+        "scaleMR": 115.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "获得28%最大生命值。每2秒，回复5%最大生命值。"
+    },
+    "DA_EvenshroudRadiant": {
+      "stats": {
+        "scaleHealth": 500.0,
+        "scaleMR": 40.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "3格内的敌人们会被施加30%护甲击碎。在战斗的最初20秒获得50护甲和魔抗。护甲击碎：降低护甲值"
+    },
+    "DA_QuicksilverRadiant": {
+      "stats": {
+        "scaleMR": 40.0,
+        "scaleCrit": 40.0,
+        "scaleAS": 55.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "在战斗的最初45秒内获得不可阻挡效果。每秒获得6%可叠加的攻击速度。"
+    },
+    "DA_WarmogsArmorRadiant": {
+      "stats": {
+        "scaleHealth": 1000.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "获得36%最大生命值。"
+    },
+    "DA_StrikersFlailRadiant": {
+      "stats": {
+        "scaleHealth": 300.0,
+        "scaleAS": 25.0,
+        "scaleCrit": 40.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "暴击提供持续5秒的10%伤害增幅，可叠加至多4次。"
+    },
+    "DA_ThiefsGlovesRadiant": {
+      "stats": {
+        "scaleHealth": 300.0,
+        "scaleCrit": 40.0
+      },
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "每回合：装备2件随机光明版装备[需要用掉3个装备格。]"
+    },
+    "DA_RadiantLuckyItemChest": {
+      "stats": {},
+      "category": "radiant",
+      "source_stat_line": "Radiant",
+      "source_description": "用在一个弈子身上即可开启一个武器库，包含为其特别定制的装备。这些装备都是基于该弈子的推荐装备。"
     }
   },
   "assumptions": {

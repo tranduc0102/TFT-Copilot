@@ -255,28 +255,21 @@ def simulation_catalog():
                     'max_mana': max_mana,
                 },
             })
+        from simulation import items19
         items = []
         for api, rule in engine.rules['items'].items():
             u = engine.items[api]
-            hp_pct = {
-                'DA_WarmogsArmor': 0.18,
-                'DA_DragonsClaw': 0.06,
-                'DA_BrambleVest': 0.06,
-                'DA_SunfireCape': 0.08,
-            }.get(api, 0.0)
-            start_mana_bonus = {
-                'DA_BlueBuff': 10.0,
-                'DA_ProtectorsVow': 20.0,
-            }.get(api, 0.0)
             items.append({
                 'name': u['name'],
                 'display': engine.names.get(u['name'], u['name']),
                 'apiName': api,
+                'category': rule.get('category', 'craftable'),
                 'icon': portrait_url(api, 'items'),
                 'stats': rule['stats'],
-                'hp_pct': hp_pct,
-                'start_mana': start_mana_bonus,
+                'hp_pct': items19.ITEM_HP_PCT.get(api, 0.0),
+                'start_mana': items19.ITEM_START_MANA.get(api, 0.0),
                 'emblem_trait': rule.get('emblem_trait'),
+                'desc': engine.descriptions.get(api, u.get('desc', '')),
             })
         traits = [{
             'apiName': tapi,

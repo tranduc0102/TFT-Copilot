@@ -9,20 +9,119 @@
 </head>
 <body>
 <main>
-  <header><div><a href="/">← TFT Copilot</a><h1>Giả lập trận chiến</h1><p id="version">Đang nạp dữ liệu mùa 19…</p></div><span class="badge">CPU cục bộ · 0 token</span></header>
-  <aside>Mô hình thử nghiệm S19 (đủ 94 tướng, 33 nội tại, 49 tộc/hệ và 71 trang bị/Ấn). Chưa tính 357 lõi, Tạo Tác/Ánh Sáng hoặc đối chiếu trận thật. Kết quả % thuộc mô hình.</aside>
-  <fieldset id="controls" disabled>
-    <div class="toolbar"><button id="sample" type="button">Bàn mẫu S19</button><button id="import" type="button">Lấy bàn từ trang chính</button><button id="support" type="button">Phạm vi hỗ trợ</button></div>
-    <div class="boards">
-      <section><h2>Bàn của tôi</h2><div id="own-traits" class="trait-bar"></div><div id="own"></div><button id="add-own" type="button">＋ Thêm tướng</button></section>
-      <section><h2>Bàn đối thủ</h2><div id="enemy-traits" class="trait-bar"></div><div id="enemy"></div><button id="add-enemy" type="button">＋ Thêm tướng</button></section>
+  <header>
+    <div>
+      <a href="/">← TFT Copilot</a>
+      <h1>Giả lập trận chiến S19</h1>
+      <p id="version">Đang nạp dữ liệu mùa 19…</p>
     </div>
-    <p class="dim">Hàng 0: tiền tuyến, hàng 3: hậu tuyến. Cột 0–6 nhìn từ phía từng bên. Tộc/hệ kích hoạt tự động tính theo đội hình và Ấn trang bị (K/DA tính tổng sao).</p>
-    <div class="toolbar"><label>Chế độ<select id="mode"><option value="skills">Kỹ năng, nội tại &amp; tộc/hệ S19</option><option value="basic">Chỉ đánh thường • 94 tướng</option></select></label><label>Số lượt<input id="trials" type="number" min="1" max="200" value="100"></label><label>Seed<input id="seed" type="number" min="0" max="4294967295" value="1901"></label><button id="run" type="button" class="primary">Giả lập trận chiến</button></div>
+    <span class="badge">CPU cục bộ · 0 token</span>
+  </header>
+
+  <aside>Mô hình thử nghiệm S19: đủ 94 tướng (33 nội tại), 49 tộc/hệ và 140 trang bị (gồm Ấn, Tạo Tác, Ánh Sáng). Kéo/thả tướng &amp; đồ trực tiếp lên bàn rồi bấm Giả lập để chạy ngay tại chỗ. Chưa tính 357 lõi và chưa đối chiếu trận thật.</aside>
+
+  <fieldset id="controls" disabled>
+    <div class="toolbar top-bar">
+      <button id="sample" type="button">Bàn mẫu S19</button>
+      <button id="import" type="button">Lấy bàn trang chính</button>
+      <button id="clear-board" type="button">Xóa bàn</button>
+      <button id="support" type="button">Phạm vi hỗ trợ</button>
+      <label class="inline-label">Chế độ
+        <select id="mode">
+          <option value="skills">Kỹ năng, nội tại &amp; 49 tộc/hệ</option>
+          <option value="basic">Chỉ đánh thường • 94 tướng</option>
+        </select>
+      </label>
+      <label class="inline-label">Lượt<input id="trials" type="number" min="1" max="200" value="100"></label>
+      <label class="inline-label">Seed<input id="seed" type="number" min="0" max="4294967295" value="1901"></label>
+      <button id="run" type="button" class="primary">▶ Giả lập ngay trên bàn</button>
+      <button id="edit-mode" type="button" hidden>✎ Quay lại chỉnh bàn</button>
+    </div>
   </fieldset>
+
   <p id="status" role="status" aria-live="polite"></p>
+
+  <section class="arena-grid">
+    <div class="traits-panel">
+      <div class="trait-block enemy-block">
+        <h3>Tộc/hệ đối thủ</h3>
+        <div id="enemy-traits" class="trait-bar"></div>
+      </div>
+      <div class="trait-block own-block">
+        <h3>Tộc/hệ của tôi</h3>
+        <div id="own-traits" class="trait-bar"></div>
+      </div>
+    </div>
+
+    <div class="board-stage">
+      <div class="stage-head">
+        <span id="stage-mode-badge" class="mode-pill edit">Chế độ xếp bàn • Kéo thả tướng/đồ trực tiếp</span>
+        <span class="dim stage-hint">Nửa trên (tím): Đối thủ · Nửa dưới (xanh): Tôi · Nhấp đúp để đổi sao · Chuột phải để bỏ</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="board" width="840" height="620" aria-label="Bàn đấu giả lập tương tác: nửa trên đối thủ, nửa dưới đội của tôi"></canvas>
+      </div>
+      <div id="playback-bar" class="toolbar playback-bar" hidden>
+        <button id="play" type="button">▶ Phát</button>
+        <button id="speed" type="button" title="Tốc độ phát">1×</button>
+        <input id="timeline" type="range" min="0" max="0" value="0" aria-label="Thời gian giao tranh">
+        <output id="clock">0.0s</output>
+      </div>
+      <div id="vfx-legend" class="dim vfx-legend">
+        Máu (xanh lá) · Lá chắn (vàng) · Mana (xanh dương) · Thiêu Đốt (cam) · Nỏ Sét/Statikk (tia sét) · Gai/Rìu (vòng cam-tím) · Zhonya/Ẩn mình (mờ)
+      </div>
+    </div>
+
+    <div class="inspector-panel">
+      <div id="unit-inspector" class="inspector-card">
+        <p class="dim">Chọn tướng ở danh sách bên dưới rồi nhấp/kéo vào ô lục giác để đặt, hoặc bấm vào tướng đang đứng trên bàn để đổi sao &amp; gắn trang bị.</p>
+      </div>
+
+      <div class="picker-card">
+        <div class="picker-tabs">
+          <button id="tab-champs" type="button" class="tab-btn active">Tướng (94)</button>
+          <button id="tab-items" type="button" class="tab-btn">Trang bị (140)</button>
+        </div>
+
+        <div id="pane-champs" class="picker-pane">
+          <input id="champ-search" type="search" placeholder="Tìm tên tướng (vd: Sett, Ahri, Sona…)">
+          <div id="cost-filters" class="filter-pills">
+            <button type="button" class="fpill active" data-cost="all">Tất cả</button>
+            <button type="button" class="fpill" data-cost="1">1v</button>
+            <button type="button" class="fpill" data-cost="2">2v</button>
+            <button type="button" class="fpill" data-cost="3">3v</button>
+            <button type="button" class="fpill" data-cost="4">4v</button>
+            <button type="button" class="fpill" data-cost="5">5v</button>
+            <button type="button" class="fpill" data-cost="7">7v</button>
+          </div>
+          <div id="champ-grid" class="icon-grid champ-grid"></div>
+        </div>
+
+        <div id="pane-items" class="picker-pane" hidden>
+          <input id="item-search" type="search" placeholder="Tìm trang bị, Ấn, Tạo Tác, Ánh Sáng…">
+          <div id="cat-filters" class="filter-pills">
+            <button type="button" class="fpill active" data-cat="craftable">Đồ ghép</button>
+            <button type="button" class="fpill" data-cat="emblem">Ấn</button>
+            <button type="button" class="fpill" data-cat="artifact">Tạo Tác</button>
+            <button type="button" class="fpill" data-cat="radiant">Ánh Sáng</button>
+            <button type="button" class="fpill" data-cat="component">Mảnh</button>
+          </div>
+          <div id="item-grid" class="icon-grid item-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="live-cards-section" hidden>
+    <h2>Trạng thái chi tiết từng tướng theo thời gian thực</h2>
+    <div id="frame-units" class="frame-units" aria-live="off"></div>
+  </section>
+
   <section id="report" hidden>
-    <div class="toolbar"><h2 id="rate"></h2><button id="export" type="button">Lưu JSON</button></div>
+    <div class="toolbar">
+      <h2 id="rate"></h2>
+      <button id="export" type="button">Lưu JSON</button>
+    </div>
     <p id="outcomes"></p>
     <p id="timing" class="dim"></p>
     <p id="interval" class="dim"></p>
@@ -45,14 +144,11 @@
       </table>
     </div>
   </section>
-  <section id="replay" hidden>
-    <h2>Diễn biến lượt đầu</h2>
-    <p class="dim">Thanh xanh lá: Máu · vàng: Lá chắn · xanh dương: Mana đầy đủ (hiện tại/tối đa). Ô sáng: vùng kỹ năng; đường sáng: đòn có mục tiêu.</p>
-    <canvas id="board" width="840" height="620" aria-label="Bàn đấu giả lập: xanh là tôi, đỏ là đối thủ"></canvas>
-    <div class="toolbar"><button id="play" type="button">▶ Phát</button><input id="timeline" type="range" min="0" max="0" value="0" aria-label="Thời gian giao tranh"><output id="clock">0.0s</output></div>
-    <div id="frame-units" class="frame-units" aria-live="off"></div>
-  </section>
-  <details id="limits"><summary>Giới hạn và giả định của mô hình</summary><div id="limitations"></div></details>
+
+  <details id="limits">
+    <summary>Giới hạn và giả định của mô hình</summary>
+    <div id="limitations"></div>
+  </details>
 </main>
 </body>
 </html>

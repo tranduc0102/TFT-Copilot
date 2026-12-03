@@ -1,55 +1,114 @@
-/* Standalone local simulation UI. No chat, vision, or model-provider calls. */
+/* Interactive all-in-one S19 Battle Simulator UI: pick/place/drag/equip & play right on the hex board. */
 'use strict';
 const $ = id => document.getElementById(id);
-let catalog, result = null, playing = null;
+const W = 840, H = 620, HEX_R = 42;
+let catalog, result = null, playing = null, playSpeed = 1;
+let viewMode = 'edit'; // 'edit' | 'replay'
+let selectedUnit = null; // {side, index}
+let armedChampion = null; // champion.name to place on next empty hex click
+let hoverHex = null; // [col, row] on canvas (row 0..7)
+let dragBoardUnit = null; // {side, index, startX, startY, moved}
+let dragPayload = null; // {kind:'champ'|'item', name}
+let activeCost = 'all', activeCat = 'craftable';
+
 const portraits = new Map();
 const itemPictures = new Map();
 let championData = new Map(), itemData = new Map(), traitData = new Map();
+const boards = {own: [], enemy: []};
+
+const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const status = text => { $('status').textContent = text; };
+const hexCenter = (c, r) => [76 + (c + (r % 2) * 0.5) * 98, 48 + r * 74];
+const hexDistance = (a, b) => {
+  const q = p => p[0] - (p[1] - (p[1] & 1)) / 2;
+  const dq = q(a) - q(b), dr = a[1] - b[1];
+  return Math.max(Math.abs(dq), Math.abs(dr), Math.abs(dq + dr));
+};
+
+// Board coordinates [row 0..3, col 0..6] <-> Canvas coordinates [col 0..6, row 0..7]
+function toCanvasPos(side, pos) {
+  const [row, col] = pos;
+  return side === 'enemy' ? [6 - col, 3 - row] : [col, 4 + row];
+}
+function fromCanvasPos(col, row) {
+  if (row < 4) return {side: 'enemy', pos: [3 - row, 6 - col]};
+  return {side: 'own', pos: [row - 4, col]};
+}
+function pickHex(clientX, clientY) {
+  const canvas = $('board');
+  const rect = canvas.getBoundingClientRect();
+  const x = (clientX - rect.left) * (W / rect.width);
+  const y = (clientY - rect.top) * (H / rect.height);
+  let best = null, bestD = HEX_R * 1.05;
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 7; c++) {
+      const [cx, cy] = hexCenter(c, r);
+      const d = Math.hypot(x - cx, y - cy);
+      if (d < bestD) { bestD = d; best = [c, r]; }
+    }
+  }
+  return best;
+}
+function findUnitAtCanvas(col, row) {
+  const {side, pos} = fromCanvasPos(col, row);
+  const idx = boards[side].findIndex(u => u.pos[0] === pos[0] && u.pos[1] === pos[1]);
+  return idx >= 0 ? {side, index: idx, unit: boards[side][idx]} : null;
+}
+
 function picture(cache, api, url) {
   if (!cache.has(api) && url) {
-    const image = new Image();
-    image.decoding = 'async';
-    image.onload = () => { if (result) draw(); };
-    cache.set(api, image);
-    image.src = url;
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => draw();
+    cache.set(api, img);
+    img.src = url;
   }
   return cache.get(api);
 }
-const boards = {own: [], enemy: []};
-const supported = () => catalog.champions.filter(c => c.skill);
-const status = text => { $('status').textContent = text; };
-function clearResult() {
-  result = null; stop(); $('report').hidden = true; $('replay').hidden = true;
-  status('Bàn đấu hoặc cấu hình đã đổi. Chạy lại để có kết quả mới.');
-}
+
 function stop() {
   if (playing !== null) clearInterval(playing);
   playing = null;
   $('play').textContent = '▶ Phát';
 }
-function option(value, text) {
-  const o = document.createElement('option');
-  o.value = value; o.textContent = text;
-  return o;
+function setEditMode(clearRes = false) {
+  stop();
+  viewMode = 'edit';
+  $('stage-mode-badge').textContent = 'Chế độ xếp bàn • Kéo thả tướng/đồ trực tiếp';
+  $('stage-mode-badge').className = 'mode-pill edit';
+  $('playback-bar').hidden = true;
+  $('live-cards-section').hidden = true;
+  $('edit-mode').hidden = true;
+  if (clearRes) {
+    result = null;
+    $('report').hidden = true;
+  }
+  draw();
 }
-function selector(values, current, change) {
-  const select = document.createElement('select');
-  for (const [value, text] of values) select.append(option(value, text));
-  select.value = String(current);
-  select.onchange = () => { change(select.value); clearResult(); };
-  return select;
+function setReplayMode() {
+  viewMode = 'replay';
+  $('stage-mode-badge').textContent = 'Đang phát trận đấu ngay trên bàn';
+  $('stage-mode-badge').className = 'mode-pill replay';
+  $('playback-bar').hidden = false;
+  $('live-cards-section').hidden = false;
+  $('edit-mode').hidden = false;
+  draw();
 }
-function labeled(text, input) {
-  const label = document.createElement('label');
-  input.setAttribute('aria-label', text);
-  label.append(document.createTextNode(text), input);
-  return label;
+function onBoardChanged(msg) {
+  setEditMode(true);
+  renderTraits('own');
+  renderTraits('enemy');
+  renderInspector();
+  draw();
+  if (msg) status(msg);
 }
-function pill(text, cls) {
-  const span = document.createElement('span');
-  span.className = 'pill ' + cls;
-  span.textContent = text;
-  return span;
+
+function formatMana(cur, max, api) {
+  if (!max) return 'Nội tại (0/0)';
+  if (api === 'DA_Gnar19' && max === 3) return `${Math.round(cur)}/${Math.round(max)} đòn`;
+  if (api === 'DA_Jhin19' && max === 4) return `${Math.round(cur)}/${Math.round(max)} phát`;
+  if (api === 'DA_Smeech19' && max === 4) return `${Math.round(cur)}/${Math.round(max)}s`;
+  return `${Math.round(cur)}/${Math.round(max)}`;
 }
 function previewStats(unit) {
   const champ = catalog.champions.find(c => c.name === unit.unit);
@@ -71,53 +130,16 @@ function previewStats(unit) {
   const totalHp = afterItems + passiveBonusHp;
   const maxMana = champ.stats.max_mana || 0;
   let startMana = champ.stats.start_mana || 0;
-  if (skillsMode && ['DA_Gnar19', 'DA_Jhin19', 'DA_Smeech19'].includes(champ.apiName)) {
-    startMana = 0;
-  } else if (maxMana > 0) {
-    startMana = Math.min(maxMana, startMana + bonusStartMana);
-  } else {
-    startMana = 0;
-  }
-  return {
-    champ, baseHp, itemBonusHp, passiveBonusHp,
-    bonusHp: itemBonusHp + passiveBonusHp, totalHp,
-    startMana, maxMana, skillsMode,
-  };
+  if (skillsMode && ['DA_Gnar19', 'DA_Jhin19', 'DA_Smeech19'].includes(champ.apiName)) startMana = 0;
+  else if (maxMana > 0) startMana = Math.min(maxMana, startMana + bonusStartMana);
+  else startMana = 0;
+  return {champ, baseHp, itemBonusHp, passiveBonusHp, bonusHp: itemBonusHp + passiveBonusHp, totalHp, startMana, maxMana};
 }
-function formatMana(cur, max, api) {
-  if (!max) return 'Nội tại (0/0)';
-  if (api === 'DA_Gnar19' && max === 3) return `${Math.round(cur)}/${Math.round(max)} đòn`;
-  if (api === 'DA_Jhin19' && max === 4) return `${Math.round(cur)}/${Math.round(max)} phát`;
-  if (api === 'DA_Smeech19' && max === 4) return `${Math.round(cur)}/${Math.round(max)}s`;
-  return `${Math.round(cur)}/${Math.round(max)}`;
-}
-function buildStatBar(unit) {
-  const bar = document.createElement('div');
-  bar.className = 'unit-stats';
-  const st = previewStats(unit);
-  if (!st) return bar;
-  bar.append(pill(`Máu: ${Math.round(st.totalHp)} (gốc ${Math.round(st.baseHp)})`, 'hp'));
-  if (st.bonusHp > 0.5) {
-    const parts = [];
-    if (st.itemBonusHp > 0.5) parts.push(`đồ +${Math.round(st.itemBonusHp)}`);
-    if (st.passiveBonusHp > 0.5) parts.push(`nội tại +${Math.round(st.passiveBonusHp)}`);
-    bar.append(pill(`+${Math.round(st.bonusHp)} máu cộng (${parts.join(' · ')})`, 'bonus'));
-  }
-  bar.append(pill(`Mana: ${formatMana(st.startMana, st.maxMana, st.champ.apiName)}`, 'mana'));
-  if (st.champ.skill) {
-    const tag = st.champ.has_passive ? '✦ Kỹ năng + Nội tại' : '✦ Kỹ năng thử nghiệm';
-    const el = pill(tag, 'skill');
-    if (st.champ.skill_note) el.title = st.champ.skill_note;
-    bar.append(el);
-  } else {
-    const miss = st.champ.has_passive ? 'Chưa có kỹ năng/nội tại' : 'Chưa có kỹ năng';
-    bar.append(pill(miss, 'warn'));
-  }
-  return bar;
-}
+
+// ==================== TRAITS ====================
 function computeBoardTraits(side) {
   const counts = new Map();
-  const unitTraits = boards[side].map(unit => {
+  const unitRows = boards[side].map(unit => {
     const champ = catalog.champions.find(c => c.name === unit.unit);
     const set = new Set(champ?.traits || []);
     for (const itemName of unit.items || []) {
@@ -126,10 +148,24 @@ function computeBoardTraits(side) {
     }
     return {unit, champ, set};
   });
-  for (const row of unitTraits) {
-    for (const api of row.set) {
-      const inc = api === 'DA_KDA19' ? (row.unit.star || 1) : 1;
-      counts.set(api, (counts.get(api) || 0) + inc);
+  // Sona Producer adopts highest-count band trait
+  const BANDS = new Set(['DA_Heartsteel19','DA_KDA19','DA_Pentakill19','DA_TrueDamage19','DA_OceanSong19','DA_IonicSpark19','DA_Virtuosos19','DA_GlitterBomb19','DA_DemonVision19','DA_Heavenscale19','DA_Illbeats19','DA_Jazz19','DA_EDM19','DA_RnB19']);
+  for (const r of unitRows) {
+    if (r.champ?.apiName === 'DA_Sona19') {
+      const bc = new Map();
+      for (const o of unitRows) {
+        if (o === r) continue;
+        for (const t of o.set) if (BANDS.has(t)) bc.set(t, (bc.get(t) || 0) + (t === 'DA_KDA19' ? (o.unit.star || 1) : 1));
+      }
+      if (bc.size) {
+        const best = [...bc.entries()].sort((a, b) => b[1] - a[1])[0][0];
+        r.set.add(best);
+      }
+    }
+  }
+  for (const r of unitRows) {
+    for (const api of r.set) {
+      counts.set(api, (counts.get(api) || 0) + (api === 'DA_KDA19' ? (r.unit.star || 1) : 1));
     }
   }
   const rows = [];
@@ -148,84 +184,374 @@ function renderTraits(side) {
   if (!box) return;
   box.replaceChildren();
   const rows = computeBoardTraits(side);
-  if (!rows.length) return;
+  if (!rows.length) {
+    const empty = document.createElement('span');
+    empty.className = 'dim'; empty.textContent = 'Chưa có tướng';
+    box.append(empty);
+    return;
+  }
   const activeMode = $('mode').value === 'skills';
   for (const r of rows) {
     const nextBp = r.thresholds.find(t => t > r.count) || r.thresholds[r.thresholds.length - 1];
-    const unitSuffix = r.count_mode === 'stars' ? '★' : '';
+    const suf = r.count_mode === 'stars' ? '★' : '';
     const el = document.createElement('span');
     el.className = 'trait-pill' + (activeMode && r.active > 0 ? (r.unique ? ' active unique' : ' active') : '');
-    el.textContent = r.active > 0 ? `${r.display} · ${r.count}${unitSuffix}/${r.active}` : `${r.display} · ${r.count}${unitSuffix}/${nextBp}`;
+    el.textContent = r.active > 0 ? `${r.display} · ${r.count}${suf}/${r.active}` : `${r.display} · ${r.count}${suf}/${nextBp}`;
     el.title = r.desc || r.display;
     box.append(el);
   }
 }
-function render(side) {
-  const box = $(side); box.replaceChildren();
-  renderTraits(side);
-  boards[side].forEach((unit, index) => {
-    const row = document.createElement('div'); row.className = 'unit';
-    const champion = catalog.champions.find(c => c.name === unit.unit);
-    const portrait = document.createElement('img');
-    portrait.className = 'portrait'; portrait.loading = 'lazy'; portrait.decoding = 'async';
-    portrait.alt = champion?.display || unit.unit; portrait.src = champion?.icon || '';
-    const unitLabel = labeled('Tướng', selector(
-      catalog.champions.map(c => [c.name, `${c.display} (${c.cost}v${c.skill ? ' ✦' : ''})`]),
-      unit.unit,
-      value => { unit.unit = value; render(side); }
-    ));
-    unitLabel.className = 'champion-choice'; unitLabel.prepend(portrait); row.append(unitLabel);
-    row.append(labeled('Sao', selector([1,2,3].map(v => [v, v + '★']), unit.star, value => { unit.star = Number(value); render(side); })));
-    row.append(labeled('Hàng', selector([0,1,2,3].map(v => [v, String(v)]), unit.pos[0], value => { unit.pos[0] = Number(value); })));
-    row.append(labeled('Cột', selector([0,1,2,3,4,5,6].map(v => [v, String(v)]), unit.pos[1], value => { unit.pos[1] = Number(value); })));
-    const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.title = 'Bỏ tướng';
-    remove.onclick = () => { boards[side].splice(index, 1); render(side); clearResult(); };
-    row.append(remove);
-    const gear = document.createElement('div'); gear.className = 'gear';
-    const slots = [...unit.items]; while (slots.length < 3) slots.push('');
-    slots.forEach((item, i) => {
-      const pic = document.createElement('img'); pic.className = 'item-picture';
-      const updatePicture = value => {
-        const selected = catalog.items.find(g => g.name === value);
-        pic.hidden = !selected; pic.src = selected?.icon || ''; pic.alt = selected?.display || '';
-      };
-      updatePicture(item);
-      const known = catalog.items.some(g => g.name === item);
-      const input = selector(
-        [['', '— Không đồ —'], ...catalog.items.map(it => [it.name, it.display]), ...(!known && item ? [[item, item + ' • chưa hỗ trợ']] : [])],
-        item,
-        value => { slots[i] = value; unit.items = slots.filter(Boolean); render(side); }
-      );
-      input.setAttribute('aria-label', 'Trang bị ' + (i + 1));
-      const slot = document.createElement('div'); slot.className = 'gear-slot';
-      slot.append(pic, input); gear.append(slot);
-    });
-    row.append(gear);
-    row.append(buildStatBar(unit));
-    box.append(row);
+
+// ==================== INSPECTOR & PICKERS ====================
+function renderInspector() {
+  const box = $('unit-inspector');
+  box.replaceChildren();
+  if (!selectedUnit || !boards[selectedUnit.side]?.[selectedUnit.index]) {
+    const p = document.createElement('p');
+    p.className = 'dim';
+    p.textContent = armedChampion
+      ? `Đang chọn đặt: ${catalog.champions.find(c => c.name === armedChampion)?.display}. Nhấp vào bất kỳ ô trống nào trên bàn để đặt (nửa trên: đối thủ, nửa dưới: đội tôi).`
+      : 'Chọn tướng bên dưới rồi nhấp/kéo vào ô lục giác để đặt, hoặc bấm vào tướng đang trên bàn để đổi sao & gắn trang bị.';
+    box.append(p);
+    return;
+  }
+  const {side, index} = selectedUnit;
+  const unit = boards[side][index];
+  const st = previewStats(unit);
+  if (!st) return;
+
+  const head = document.createElement('div'); head.className = 'insp-head';
+  const img = document.createElement('img'); img.className = 'insp-portrait';
+  img.src = st.champ.icon; img.alt = st.champ.display;
+  const title = document.createElement('div'); title.className = 'insp-title';
+  const nameEl = document.createElement('strong'); nameEl.textContent = `${st.champ.display} (${st.champ.cost}v)`;
+  const sideEl = document.createElement('span');
+  sideEl.className = 'insp-side' + (side === 'enemy' ? ' enemy' : '');
+  sideEl.textContent = `${side === 'enemy' ? 'Đội đối thủ' : 'Đội của tôi'} · Hàng ${unit.pos[0]}, Cột ${unit.pos[1]}`;
+  title.append(nameEl, sideEl);
+  const del = document.createElement('button'); del.type = 'button'; del.className = 'danger-btn'; del.textContent = '× Bỏ';
+  del.onclick = () => { boards[side].splice(index, 1); selectedUnit = null; onBoardChanged(`Đã bỏ ${st.champ.display} khỏi bàn.`); };
+  head.append(img, title, del);
+  box.append(head);
+
+  // Star selector
+  const starRow = document.createElement('div'); starRow.className = 'star-row';
+  for (const s of [1, 2, 3]) {
+    const btn = document.createElement('button'); btn.type = 'button';
+    btn.className = 'star-btn' + (unit.star === s ? ' active' : '');
+    btn.textContent = '★'.repeat(s);
+    btn.onclick = () => { unit.star = s; onBoardChanged(`${st.champ.display} → ${s}★`); };
+    starRow.append(btn);
+  }
+  box.append(starRow);
+
+  // 3 visual item slots
+  const slots = document.createElement('div'); slots.className = 'insp-slots';
+  for (let i = 0; i < 3; i++) {
+    const itemName = unit.items[i];
+    const itemObj = itemName ? catalog.items.find(it => it.name === itemName) : null;
+    const slot = document.createElement('div');
+    slot.className = 'insp-slot' + (itemObj ? ' filled' : '');
+    if (itemObj) {
+      const iImg = document.createElement('img'); iImg.src = itemObj.icon; iImg.alt = itemObj.display;
+      const iTxt = document.createElement('span'); iTxt.textContent = itemObj.display;
+      slot.title = `${itemObj.display} (nhấp để tháo)\n${itemObj.desc || ''}`;
+      slot.onclick = () => { unit.items.splice(i, 1); onBoardChanged(`Đã tháo ${itemObj.display}.`); };
+      slot.append(iImg, iTxt);
+    } else {
+      const empty = document.createElement('span'); empty.className = 'dim'; empty.textContent = `+ Đồ ${i + 1}`;
+      slot.title = 'Chọn tab Trang bị bên dưới rồi bấm hoặc kéo đồ vào đây';
+      slot.onclick = () => switchPickerTab('items');
+      slot.append(empty);
+    }
+    slots.append(slot);
+  }
+  box.append(slots);
+
+  // Live stats pills
+  const statRow = document.createElement('div'); statRow.className = 'insp-stats';
+  const mk = (txt, cls) => { const s = document.createElement('span'); s.className = 'pill ' + cls; s.textContent = txt; return s; };
+  statRow.append(mk(`Máu: ${Math.round(st.totalHp)} (gốc ${Math.round(st.baseHp)})`, 'hp'));
+  if (st.bonusHp > 0.5) statRow.append(mk(`+${Math.round(st.bonusHp)} máu cộng`, 'bonus'));
+  statRow.append(mk(`Mana: ${formatMana(st.startMana, st.maxMana, st.champ.apiName)}`, 'mana'));
+  box.append(statRow);
+
+  // Skill/passive description
+  if (st.champ.ability_desc) {
+    const desc = document.createElement('div'); desc.className = 'insp-desc';
+    desc.textContent = st.champ.ability_desc;
+    box.append(desc);
+  }
+}
+
+function switchPickerTab(tab) {
+  $('tab-champs').classList.toggle('active', tab === 'champs');
+  $('tab-items').classList.toggle('active', tab === 'items');
+  $('pane-champs').hidden = tab !== 'champs';
+  $('pane-items').hidden = tab !== 'items';
+}
+
+function renderChampPicker() {
+  const grid = $('champ-grid'); grid.replaceChildren();
+  const q = norm($('champ-search').value.trim());
+  const list = catalog.champions
+    .filter(c => (activeCost === 'all' || String(c.cost) === activeCost) && (!q || norm(c.display).includes(q) || norm(c.name).includes(q)))
+    .sort((a, b) => a.cost - b.cost || a.display.localeCompare(b.display));
+  for (const c of list) {
+    const tile = document.createElement('div');
+    tile.className = `pick-tile cost-${c.cost}` + (armedChampion === c.name ? ' armed' : '');
+    tile.draggable = true;
+    tile.title = `${c.display} (${c.cost} vàng) · Mana ${c.stats.start_mana}/${c.stats.max_mana}\n${c.ability_desc || ''}`;
+    const img = document.createElement('img'); img.loading = 'lazy'; img.src = c.icon; img.alt = c.display;
+    const lbl = document.createElement('span'); lbl.textContent = c.display;
+    tile.append(img, lbl);
+    tile.onclick = () => {
+      armedChampion = (armedChampion === c.name) ? null : c.name;
+      if (armedChampion) selectedUnit = null;
+      renderChampPicker(); renderInspector();
+      if (armedChampion) status(`Đã chọn ${c.display}. Nhấp vào ô lục giác bất kỳ trên bàn để đặt (hoặc kéo thả).`);
+    };
+    tile.ondragstart = e => {
+      dragPayload = {kind: 'champ', name: c.name};
+      e.dataTransfer.setData('text/plain', 'champ:' + c.name);
+      e.dataTransfer.effectAllowed = 'copy';
+    };
+    tile.ondragend = () => { dragPayload = null; hoverHex = null; draw(); };
+    grid.append(tile);
+  }
+}
+
+function renderItemPicker() {
+  const grid = $('item-grid'); grid.replaceChildren();
+  const q = norm($('item-search').value.trim());
+  const list = catalog.items
+    .filter(it => (q ? (norm(it.display).includes(q) || norm(it.desc).includes(q)) : it.category === activeCat))
+    .sort((a, b) => a.display.localeCompare(b.display));
+  for (const it of list) {
+    const tile = document.createElement('div');
+    tile.className = 'pick-tile';
+    tile.draggable = true;
+    tile.title = `${it.display}\n${it.desc || ''}`;
+    const img = document.createElement('img'); img.loading = 'lazy'; img.src = it.icon; img.alt = it.display;
+    const lbl = document.createElement('span'); lbl.textContent = it.display;
+    tile.append(img, lbl);
+    tile.onclick = () => {
+      if (!selectedUnit || !boards[selectedUnit.side]?.[selectedUnit.index]) {
+        status('Hãy bấm chọn 1 tướng đang đứng trên bàn trước, hoặc kéo thẳng trang bị thả lên tướng trên bàn.');
+        return;
+      }
+      equipItemOn(selectedUnit.side, selectedUnit.index, it.name);
+    };
+    tile.ondragstart = e => {
+      dragPayload = {kind: 'item', name: it.name};
+      e.dataTransfer.setData('text/plain', 'item:' + it.name);
+      e.dataTransfer.effectAllowed = 'copy';
+    };
+    tile.ondragend = () => { dragPayload = null; hoverHex = null; draw(); };
+    grid.append(tile);
+  }
+}
+
+function placeChampionAt(champName, col, row) {
+  const {side, pos} = fromCanvasPos(col, row);
+  const champ = catalog.champions.find(c => c.name === champName);
+  if (!champ) return;
+  // Prevent duplicate champion on same side -> move existing if already on that side
+  const existingIdx = boards[side].findIndex(u => u.unit === champName);
+  const occupantIdx = boards[side].findIndex(u => u.pos[0] === pos[0] && u.pos[1] === pos[1]);
+  if (existingIdx >= 0) {
+    if (occupantIdx >= 0 && occupantIdx !== existingIdx) {
+      const oldPos = boards[side][existingIdx].pos;
+      boards[side][existingIdx].pos = pos;
+      boards[side][occupantIdx].pos = oldPos;
+    } else {
+      boards[side][existingIdx].pos = pos;
+    }
+    selectedUnit = {side, index: existingIdx};
+    onBoardChanged(`Đã di chuyển ${champ.display} sang [${pos[0]}, ${pos[1]}].`);
+    return;
+  }
+  if (occupantIdx >= 0) {
+    boards[side][occupantIdx] = {unit: champName, star: 2, pos, items: []};
+    selectedUnit = {side, index: occupantIdx};
+  } else {
+    boards[side].push({unit: champName, star: 2, pos, items: []});
+    selectedUnit = {side, index: boards[side].length - 1};
+  }
+  onBoardChanged(`Đã đặt ${champ.display} 2★ vào bàn ${side === 'enemy' ? 'đối thủ' : 'của tôi'}.`);
+}
+
+function equipItemOn(side, index, itemName) {
+  const unit = boards[side][index];
+  const item = catalog.items.find(i => i.name === itemName);
+  const champ = catalog.champions.find(c => c.name === unit.unit);
+  if (!unit || !item) return;
+  if (unit.items.length >= 3) {
+    status(`${champ?.display || unit.unit} đã đủ 3 trang bị. Nhấp vào 1 ô đồ bên phải để tháo bớt.`);
+    return;
+  }
+  unit.items.push(itemName);
+  selectedUnit = {side, index};
+  onBoardChanged(`Đã gắn ${item.display} cho ${champ?.display || unit.unit}.`);
+}
+
+// ==================== CANVAS INTERACTION ====================
+function setupCanvasEvents() {
+  const canvas = $('board');
+
+  canvas.addEventListener('pointerdown', e => {
+    if (viewMode !== 'edit' || e.button !== 0) return;
+    const hex = pickHex(e.clientX, e.clientY);
+    if (!hex) return;
+    const found = findUnitAtCanvas(hex[0], hex[1]);
+    if (found) {
+      dragBoardUnit = {side: found.side, index: found.index, startX: e.clientX, startY: e.clientY, moved: false};
+      canvas.setPointerCapture(e.pointerId);
+    } else if (armedChampion) {
+      placeChampionAt(armedChampion, hex[0], hex[1]);
+    } else {
+      selectedUnit = null;
+      renderInspector();
+      draw();
+    }
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (viewMode !== 'edit') return;
+    const hex = pickHex(e.clientX, e.clientY);
+    const changed = (hex?.[0] !== hoverHex?.[0]) || (hex?.[1] !== hoverHex?.[1]);
+    hoverHex = hex;
+    if (dragBoardUnit && Math.hypot(e.clientX - dragBoardUnit.startX, e.clientY - dragBoardUnit.startY) > 6) {
+      dragBoardUnit.moved = true;
+    }
+    if (changed) draw();
+  });
+
+  canvas.addEventListener('pointerup', e => {
+    if (!dragBoardUnit) return;
+    const drag = dragBoardUnit;
+    dragBoardUnit = null;
+    try { canvas.releasePointerCapture(e.pointerId); } catch {}
+    const hex = pickHex(e.clientX, e.clientY);
+    if (drag.moved && hex) {
+      const dest = fromCanvasPos(hex[0], hex[1]);
+      if (dest.side === drag.side) {
+        const unit = boards[drag.side][drag.index];
+        const occIdx = boards[dest.side].findIndex(u => u.pos[0] === dest.pos[0] && u.pos[1] === dest.pos[1]);
+        if (occIdx >= 0 && occIdx !== drag.index) {
+          boards[dest.side][occIdx].pos = unit.pos;
+        }
+        unit.pos = dest.pos;
+        selectedUnit = {side: drag.side, index: drag.index};
+        onBoardChanged(`Đã chuyển vị trí sang hàng ${dest.pos[0]}, cột ${dest.pos[1]}.`);
+      } else {
+        // Move unit to opposite team if no duplicate there
+        const unit = boards[drag.side][drag.index];
+        if (boards[dest.side].some(u => u.unit === unit.unit)) {
+          status('Tướng này đã có trên bàn bên kia.');
+          draw();
+          return;
+        }
+        boards[drag.side].splice(drag.index, 1);
+        const occIdx = boards[dest.side].findIndex(u => u.pos[0] === dest.pos[0] && u.pos[1] === dest.pos[1]);
+        const movedUnit = {...unit, pos: dest.pos};
+        if (occIdx >= 0) {
+          boards[dest.side][occIdx] = movedUnit;
+          selectedUnit = {side: dest.side, index: occIdx};
+        } else {
+          boards[dest.side].push(movedUnit);
+          selectedUnit = {side: dest.side, index: boards[dest.side].length - 1};
+        }
+        onBoardChanged('Đã chuyển tướng sang bàn đối diện.');
+      }
+    } else {
+      selectedUnit = {side: drag.side, index: drag.index};
+      armedChampion = null;
+      renderChampPicker();
+      renderInspector();
+      draw();
+    }
+  });
+
+  canvas.addEventListener('dblclick', e => {
+    if (viewMode !== 'edit') return;
+    const hex = pickHex(e.clientX, e.clientY);
+    if (!hex) return;
+    const found = findUnitAtCanvas(hex[0], hex[1]);
+    if (found) {
+      found.unit.star = (found.unit.star % 3) + 1;
+      selectedUnit = {side: found.side, index: found.index};
+      onBoardChanged(`Đã đổi sao → ${found.unit.star}★`);
+    }
+  });
+
+  canvas.addEventListener('contextmenu', e => {
+    if (viewMode !== 'edit') return;
+    const hex = pickHex(e.clientX, e.clientY);
+    if (!hex) return;
+    const found = findUnitAtCanvas(hex[0], hex[1]);
+    if (found) {
+      e.preventDefault();
+      boards[found.side].splice(found.index, 1);
+      selectedUnit = null;
+      onBoardChanged('Đã bỏ tướng khỏi bàn.');
+    }
+  });
+
+  // HTML5 Drag & Drop from Champion Picker or Item Picker straight onto hexes
+  canvas.addEventListener('dragover', e => {
+    if (viewMode !== 'edit') return;
+    e.preventDefault();
+    const hex = pickHex(e.clientX, e.clientY);
+    if ((hex?.[0] !== hoverHex?.[0]) || (hex?.[1] !== hoverHex?.[1])) {
+      hoverHex = hex;
+      draw();
+    }
+  });
+  canvas.addEventListener('dragleave', () => { hoverHex = null; draw(); });
+  canvas.addEventListener('drop', e => {
+    if (viewMode !== 'edit') return;
+    e.preventDefault();
+    const hex = pickHex(e.clientX, e.clientY);
+    hoverHex = null;
+    if (!hex) return;
+    let payload = dragPayload;
+    if (!payload) {
+      const raw = e.dataTransfer.getData('text/plain') || '';
+      const sep = raw.indexOf(':');
+      if (sep > 0) payload = {kind: raw.slice(0, sep), name: raw.slice(sep + 1)};
+    }
+    if (!payload) return;
+    if (payload.kind === 'champ') {
+      placeChampionAt(payload.name, hex[0], hex[1]);
+    } else if (payload.kind === 'item') {
+      const found = findUnitAtCanvas(hex[0], hex[1]);
+      if (found) equipItemOn(found.side, found.index, payload.name);
+      else status('Hãy thả trang bị trực tiếp lên 1 tướng đang đứng trên bàn.');
+    }
   });
 }
-function add(side) {
-  const choices = $('mode').value === 'skills' ? supported() : catalog.champions;
-  const champion = choices.find(c => !boards[side].some(u => u.unit === c.name));
-  const occupied = new Set(boards[side].map(u => u.pos.join(',')));
-  let pos;
-  for (let r = 0; r < 4 && !pos; r++) for (let c = 0; c < 7; c++) if (!occupied.has([r, c].join(','))) { pos = [r, c]; break; }
-  if (!champion || !pos) { status('Không còn tướng/ô trống phù hợp.'); return; }
-  boards[side].push({unit: champion.name, star: 2, pos, items: []}); render(side); clearResult();
-}
+
+// ==================== SIMULATION & REPORT ====================
 function loadSample() {
   const name = api => catalog.champions.find(c => c.apiName === api).name;
-  const item = api => catalog.items.find(c => c.apiName === api).name;
+  const item = api => catalog.items.find(i => i.apiName === api).name;
   boards.own = [
-    {unit: name('DA_Taric19'), star: 2, pos: [0, 3], items: [item('DA_WarmogsArmor')]},
-    {unit: name('DA_Ziggs19'), star: 2, pos: [3, 3], items: [item('DA_SpearOfShojin')]},
+    {unit: name('DA_Taric19'), star: 2, pos: [0, 3], items: [item('DA_WarmogsArmor'), item('DA_SunfireCape')]},
+    {unit: name('DA_Ziggs19'), star: 2, pos: [3, 3], items: [item('DA_SpearOfShojin'), item('DA_JeweledGauntlet')]},
   ];
   boards.enemy = [
-    {unit: name('DA_Lillia19'), star: 2, pos: [0, 3], items: [item('DA_WarmogsArmor')]},
-    {unit: name('DA_Neeko19'), star: 2, pos: [3, 3], items: [item('DA_SpearOfShojin')]},
+    {unit: name('DA_Lillia19'), star: 2, pos: [0, 3], items: [item('DA_WarmogsArmor'), item('DA_IonicSpark')]},
+    {unit: name('DA_Neeko19'), star: 2, pos: [3, 3], items: [item('DA_SpearOfShojin'), item('DA_RabadonsDeathcap')]},
   ];
-  render('own'); render('enemy'); clearResult();
+  selectedUnit = {side: 'own', index: 0};
+  armedChampion = null;
+  renderChampPicker();
+  onBoardChanged('Đã nạp bàn mẫu S19. Kéo thả tướng/đồ tùy ý rồi bấm ▶ Giả lập ngay trên bàn.');
+}
+function clearBoard() {
+  boards.own = []; boards.enemy = []; selectedUnit = null;
+  onBoardChanged('Đã xóa trống hai bàn. Chọn tướng bên phải rồi đặt vào ô lục giác.');
 }
 function importMain() {
   try {
@@ -237,13 +563,17 @@ function importMain() {
     if ([...own, ...enemy].some(u => !Array.isArray(u.pos) || u.pos.length !== 2 || !catalog.champions.some(c => c.name === u.unit))) {
       throw Error('Hãy chọn đủ vị trí và tướng hợp lệ cho hai bàn ở trang chính trước khi lấy vào.');
     }
-    boards.own = own; boards.enemy = enemy;
-    render('own'); render('enemy'); clearResult();
-    status('Đã lấy bàn. Kiểm tra vị trí, số sao và bỏ trang bị chưa được hỗ trợ trước khi chạy.');
+    boards.own = own; boards.enemy = enemy; selectedUnit = null;
+    onBoardChanged('Đã nạp bàn từ trang chính.');
   } catch (error) { status(error.message); }
 }
+
 async function run() {
-  clearResult(); $('controls').disabled = true; status('Đang giả lập trên CPU…');
+  if (!boards.own.length || !boards.enemy.length) {
+    status('Cần đặt ít nhất 1 tướng cho cả bàn Tôi (nửa dưới) và bàn Đối thủ (nửa trên).');
+    return;
+  }
+  stop(); $('controls').disabled = true; status('Đang giả lập trên CPU…');
   try {
     const response = await fetch('/api/simulation', {
       method: 'POST',
@@ -252,34 +582,37 @@ async function run() {
     });
     const data = await response.json();
     if (!response.ok) throw Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail));
-    result = data; showReport(); status('Đã chạy xong. Có thể đổi đồ/vị trí rồi chạy lại cùng seed để so sánh.');
+    result = data;
+    showReport();
+    setReplayMode();
+    play(); // Auto-play right on the interactive board!
+    status('Đang phát diễn biến lượt đầu ngay trên bàn. Bấm ✎ Quay lại chỉnh bàn bất cứ lúc nào để thử đội hình khác.');
   } catch (error) { status(error.message); } finally { $('controls').disabled = false; }
 }
+
 function showReport() {
-  $('report').hidden = false; $('replay').hidden = false;
+  $('report').hidden = false;
   $('rate').textContent = 'Tôi thắng trong mô hình: ' + (result.model_win_pct === null ? 'Chưa phân định' : result.model_win_pct.toFixed(1) + '%');
   $('outcomes').textContent = `${result.own_wins} thắng · ${result.enemy_wins} thua · ${result.draws} hòa · ${result.unresolved} chưa phân định / ${result.trials} lượt. Chưa phải xác suất thắng trận thật.`;
   $('timing').textContent = `Giao tranh TB: ${result.mean_combat_seconds.toFixed(1)}s · CPU: ${result.compute_seconds.toFixed(2)}s · Seed: ${result.seed} · 0 lượt gọi LLM`;
   $('interval').textContent = result.model_sampling_interval_95 ? `Khoảng lấy mẫu 95%: ${result.model_sampling_interval_95.map(v => v.toFixed(1)).join('–')}%. Chỉ đo nhiễu của mô hình, không đo độ chính xác với game.` : '';
   const rt = $('report-traits');
-  if (rt) {
-    rt.replaceChildren();
-    for (const [key, label] of [['own', 'Tộc/hệ tôi:'], ['enemy', 'Tộc/hệ địch:']]) {
-      const activeList = (result.traits?.[key] || []).filter(t => t.active > 0);
-      const wrap = document.createElement('div');
-      const strong = document.createElement('strong'); strong.textContent = label; wrap.append(strong);
-      if (!activeList.length) {
-        const none = document.createElement('span'); none.className = 'dim'; none.textContent = 'Không kích hoạt'; wrap.append(none);
-      } else {
-        for (const t of activeList) {
-          const el = document.createElement('span');
-          el.className = 'trait-pill active' + (t.unique ? ' unique' : '');
-          el.textContent = `${t.display} (${t.count}${t.count_mode === 'stars' ? '★' : ''}/${t.active})`;
-          wrap.append(el);
-        }
+  rt.replaceChildren();
+  for (const [key, label] of [['own', 'Tộc/hệ tôi:'], ['enemy', 'Tộc/hệ địch:']]) {
+    const activeList = (result.traits?.[key] || []).filter(t => t.active > 0);
+    const wrap = document.createElement('div');
+    const strong = document.createElement('strong'); strong.textContent = label; wrap.append(strong);
+    if (!activeList.length) {
+      const none = document.createElement('span'); none.className = 'dim'; none.textContent = 'Không kích hoạt'; wrap.append(none);
+    } else {
+      for (const t of activeList) {
+        const el = document.createElement('span');
+        el.className = 'trait-pill active' + (t.unique ? ' unique' : '');
+        el.textContent = `${t.display} (${t.count}${t.count_mode === 'stars' ? '★' : ''}/${t.active})`;
+        wrap.append(el);
       }
-      rt.append(wrap);
     }
+    rt.append(wrap);
   }
   $('metrics').replaceChildren();
   for (const unit of result.units) {
@@ -289,8 +622,7 @@ function showReport() {
     const bonusHp = Math.round(unit.bonus_hp || 0);
     hpCell.textContent = `${maxHp}`;
     if (bonusHp > 0) {
-      const b = document.createElement('span');
-      b.className = 'bonus-val';
+      const b = document.createElement('span'); b.className = 'bonus-val';
       const detail = [];
       if (Math.round(unit.item_bonus_hp || 0) > 0) detail.push(`đồ +${Math.round(unit.item_bonus_hp)}`);
       if (Math.round(unit.trait_bonus_hp || 0) > 0) detail.push(`tộc/hệ +${Math.round(unit.trait_bonus_hp)}`);
@@ -298,8 +630,7 @@ function showReport() {
       b.textContent = ` (+${bonusHp}${detail.length ? ': ' + detail.join(', ') : ''})`;
       hpCell.append(b);
     }
-    const manaCell = document.createElement('td');
-    manaCell.className = 'mana-val';
+    const manaCell = document.createElement('td'); manaCell.className = 'mana-val';
     manaCell.textContent = formatMana(unit.start_mana || 0, unit.max_mana || 0, unit.apiName);
     const nameCell = document.createElement('td');
     nameCell.textContent = `${unit.side ? 'Địch' : 'Tôi'} / ${unit.unit} ${'★'.repeat(unit.star || 1)}`;
@@ -312,11 +643,12 @@ function showReport() {
   showLimits(result.limitations);
   $('timeline').max = result.replay.length - 1;
   $('timeline').value = 0;
-  draw();
 }
 function showLimits(lines) {
   $('limitations').replaceChildren(...lines.map(line => { const p = document.createElement('p'); p.textContent = line; return p; }));
 }
+
+// ==================== LIVE UNIT CARDS ====================
 function renderFrameUnits(frame) {
   const container = $('frame-units');
   container.replaceChildren();
@@ -335,19 +667,20 @@ function renderFrameUnits(frame) {
       const name = document.createElement('strong'); name.textContent = unit.name;
       const star = document.createElement('span'); star.className = 'frame-star'; star.textContent = '★'.repeat(unit.star);
       head.append(img, name, star);
-      if (unit.hp <= 0) {
-        const tag = document.createElement('span'); tag.className = 'frame-tag'; tag.textContent = 'Đã hạ gục'; head.append(tag);
-      } else if (unit.stunned) {
-        const tag = document.createElement('span'); tag.className = 'frame-tag'; tag.textContent = 'Choáng'; head.append(tag);
+      const addTag = (txt, cls = '') => { const t = document.createElement('span'); t.className = 'frame-tag ' + cls; t.textContent = txt; head.append(t); };
+      if (unit.hp <= 0) addTag('Đã hạ gục');
+      else {
+        if (unit.invuln) addTag('Bất tử (Zhonya)', 'stasis');
+        else if (unit.untargetable) addTag('Ẩn mình', 'stasis');
+        if (unit.stunned) addTag('Choáng');
+        if (unit.burning) addTag('Thiêu đốt', 'burn');
       }
       card.append(head);
 
       const bars = document.createElement('div'); bars.className = 'frame-bars';
-      // HP bar
       const hpGroup = document.createElement('div'); hpGroup.className = 'bar-group';
       const hpLabel = document.createElement('div'); hpLabel.className = 'bar-label';
-      const hpLeft = document.createElement('span');
-      hpLeft.textContent = `Máu: ${Math.round(unit.hp)} / ${Math.round(unit.max_hp)}`;
+      const hpLeft = document.createElement('span'); hpLeft.textContent = `Máu: ${Math.round(unit.hp)} / ${Math.round(unit.max_hp)}`;
       const hpRight = document.createElement('span'); hpRight.className = 'bonus-val';
       const bonus = Math.round(unit.bonus_hp || 0);
       hpRight.textContent = bonus > 0 ? `+${bonus} máu cộng` : '';
@@ -363,18 +696,15 @@ function renderFrameUnits(frame) {
       }
       hpGroup.append(hpLabel, hpTrack);
 
-      // Mana bar
       const manaGroup = document.createElement('div'); manaGroup.className = 'bar-group';
       const manaLabel = document.createElement('div'); manaLabel.className = 'bar-label';
       const manaLeft = document.createElement('span'); manaLeft.className = 'mana-val';
       manaLeft.textContent = `Mana: ${formatMana(unit.mana, unit.max_mana, unit.apiName)}`;
-      const manaRight = document.createElement('span');
-      manaRight.textContent = `Chiêu: ${unit.casts}`;
+      const manaRight = document.createElement('span'); manaRight.textContent = `Chiêu: ${unit.casts}`;
       manaLabel.append(manaLeft, manaRight);
       const manaTrack = document.createElement('div'); manaTrack.className = 'bar-track';
       const manaFill = document.createElement('div'); manaFill.className = 'bar-fill mana';
-      const manaPct = unit.max_mana > 0 ? Math.max(0, Math.min(100, (unit.mana / unit.max_mana) * 100)) : 0;
-      manaFill.style.width = `${manaPct}%`;
+      manaFill.style.width = `${unit.max_mana > 0 ? Math.max(0, Math.min(100, (unit.mana / unit.max_mana) * 100)) : 0}%`;
       manaTrack.append(manaFill);
       manaGroup.append(manaLabel, manaTrack);
 
@@ -383,11 +713,11 @@ function renderFrameUnits(frame) {
 
       const meta = document.createElement('div'); meta.className = 'frame-meta';
       const details = [`Gốc: ${Math.round(unit.base_max_hp || unit.max_hp)}`];
-      if (Math.round(unit.item_bonus_hp || 0) > 0) details.push(`Đồ: +${Math.round(unit.item_bonus_hp)} máu`);
-      if (Math.round(unit.trait_bonus_hp || 0) > 0) details.push(`Tộc/hệ: +${Math.round(unit.trait_bonus_hp)} máu`);
-      if (Math.round(unit.skill_bonus_hp || 0) > 0) details.push(`Kỹ năng/NT: +${Math.round(unit.skill_bonus_hp)} máu`);
+      if (Math.round(unit.item_bonus_hp || 0) > 0) details.push(`Đồ: +${Math.round(unit.item_bonus_hp)}`);
+      if (Math.round(unit.trait_bonus_hp || 0) > 0) details.push(`Tộc/hệ: +${Math.round(unit.trait_bonus_hp)}`);
+      if (Math.round(unit.skill_bonus_hp || 0) > 0) details.push(`Chiêu/NT: +${Math.round(unit.skill_bonus_hp)}`);
       if (Math.round(unit.shield || 0) > 0) details.push(`Lá chắn: +${Math.round(unit.shield)}`);
-      if (Math.round(unit.healing || 0) > 0) details.push(`Đã hồi: +${Math.round(unit.healing)}`);
+      if (Math.round(unit.healing || 0) > 0) details.push(`Hồi: +${Math.round(unit.healing)}`);
       details.push(`ST: ${Math.round(unit.damage || 0)}`);
       meta.textContent = details.join(' · ');
       card.append(meta);
@@ -396,127 +726,217 @@ function renderFrameUnits(frame) {
     container.append(col);
   }
 }
-function draw() {
-  if (!result) return;
-  const frame = result.replay[Number($('timeline').value)], ctx = $('board').getContext('2d');
-  const W = 840, H = 620;
-  ctx.clearRect(0, 0, W, H);
-  $('clock').textContent = frame.time.toFixed(1) + 's';
-  const center = (c, r) => [76 + (c + (r % 2) * 0.5) * 98, 48 + r * 74];
-  const drawHex = (x, y, rad) => {
-    ctx.beginPath();
-    for (let n = 0; n < 6; n++) {
-      const a = (30 + n * 60) * Math.PI / 180;
-      ctx.lineTo(x + rad * Math.cos(a), y + rad * Math.sin(a));
-    }
-    ctx.closePath();
-  };
-  for (let row = 0; row < 8; row++) for (let col = 0; col < 7; col++) {
-    const [x, y] = center(col, row);
-    drawHex(x, y, 43);
-    ctx.fillStyle = row < 4 ? '#302336' : '#172c3c'; ctx.fill();
-    ctx.strokeStyle = '#3b4a61'; ctx.stroke();
+
+// ==================== CANVAS RENDERER (EDIT + REPLAY + ITEM VFX) ====================
+function drawHex(ctx, x, y, rad) {
+  ctx.beginPath();
+  for (let n = 0; n < 6; n++) {
+    const a = (30 + n * 60) * Math.PI / 180;
+    ctx.lineTo(x + rad * Math.cos(a), y + rad * Math.sin(a));
   }
-  const hexDistance = (a, b) => {
-    const q = p => p[0] - (p[1] - (p[1] & 1)) / 2;
-    const dq = q(a) - q(b), dr = a[1] - b[1];
-    return Math.max(Math.abs(dq), Math.abs(dr), Math.abs(dq + dr));
-  };
-  for (const effect of frame.effects || []) {
-    ctx.strokeStyle = effect.side ? '#ffafc4' : '#9be8db';
-    ctx.lineWidth = 2;
-    if (['web', 'confetti'].includes(effect.kind)) {
-      const [x, y] = center(...effect.source), [tx, ty] = center(...effect.center);
+  ctx.closePath();
+}
+
+function drawUnitToken(ctx, unit, isSelected = false) {
+  const [x, y] = hexCenter(...unit.pos);
+  ctx.save();
+  if (unit.untargetable || unit.invuln) ctx.globalAlpha = 0.58;
+
+  // Selected / Stasis / Burn glow rings
+  if (isSelected) {
+    ctx.strokeStyle = '#63e6be'; ctx.lineWidth = 3;
+    drawHex(ctx, x, y, HEX_R - 2); ctx.stroke();
+  }
+  if (unit.invuln) {
+    ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y - 6, 30, 0, Math.PI * 2); ctx.stroke();
+  } else if (unit.burning) {
+    ctx.strokeStyle = '#ff6b3d'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(x, y - 6, 29, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // Team ring + portrait
+  ctx.fillStyle = unit.side ? '#a04d65' : '#247f83';
+  ctx.beginPath(); ctx.arc(x, y - 6, 26, 0, Math.PI * 2); ctx.fill();
+  const portrait = picture(portraits, unit.apiName, championData.get(unit.apiName)?.icon);
+  if (portrait?.complete && portrait.naturalWidth) {
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y - 8, 22, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(portrait, x - 22, y - 30, 44, 44); ctx.restore();
+  }
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 11px Segoe UI';
+  ctx.fillStyle = '#edc66d';
+  ctx.fillText('★'.repeat(unit.star), x, y - 33);
+
+  // Item icons
+  unit.items.forEach((api, idx) => {
+    const img = picture(itemPictures, api, itemData.get(api)?.icon);
+    if (img?.complete && img.naturalWidth) ctx.drawImage(img, x - unit.items.length * 7.5 + idx * 15, y - 3, 14, 14);
+  });
+
+  // HP Bar + Shield overlay
+  const bx = x - 31, bw = 62;
+  ctx.fillStyle = '#0c1320'; ctx.fillRect(bx, y + 13, bw, 6);
+  const hpRatio = Math.max(0, Math.min(1, unit.hp / Math.max(1, unit.max_hp)));
+  ctx.fillStyle = '#73de95'; ctx.fillRect(bx, y + 13, bw * hpRatio, 6);
+  if (unit.shield > 0) {
+    const shRatio = Math.max(0.05, Math.min(1, unit.shield / Math.max(1, unit.max_hp)));
+    ctx.fillStyle = '#f3d27a'; ctx.fillRect(bx + bw * (1 - shRatio), y + 13, bw * shRatio, 6);
+  }
+  // Mana Bar
+  ctx.fillStyle = '#0c1320'; ctx.fillRect(bx, y + 20, bw, 4);
+  if (unit.max_mana > 0) {
+    ctx.fillStyle = '#47b8ff'; ctx.fillRect(bx, y + 20, bw * Math.max(0, Math.min(1, unit.mana / unit.max_mana)), 4);
+  } else {
+    ctx.fillStyle = '#2d3f59'; ctx.fillRect(bx, y + 20, bw, 4);
+  }
+
+  // Name & HP/Mana numbers
+  ctx.font = '10px Segoe UI'; ctx.fillStyle = '#ffffff';
+  ctx.fillText(unit.name.slice(0, 10), x, y + 34);
+  ctx.font = 'bold 9.5px Segoe UI'; ctx.fillStyle = '#8ad4ff';
+  const manaTxt = unit.max_mana > 0 ? `${Math.round(unit.mana)}/${Math.round(unit.max_mana)}` : 'NT';
+  ctx.fillText(`${Math.round(unit.hp)}/${Math.round(unit.max_hp)} · ${manaTxt}`, x, y + 44);
+
+  // Bonus HP (top-left) & Shield (top-right)
+  ctx.font = 'bold 10px Segoe UI';
+  if (unit.bonus_hp > 0) { ctx.fillStyle = '#7ef2a1'; ctx.fillText('+' + Math.round(unit.bonus_hp), x - 29, y - 22); }
+  if (unit.shield > 0) { ctx.fillStyle = '#f3d27a'; ctx.fillText('+' + Math.round(unit.shield), x + 29, y - 22); }
+  if (unit.stunned) { ctx.fillStyle = '#ffd43b'; ctx.fillText('✦', x + 24, y - 32); }
+  ctx.restore();
+}
+
+function drawEffects(ctx, effects) {
+  for (const eff of effects || []) {
+    ctx.save();
+    if (eff.kind === 'item_zap') {
+      const [x, y] = hexCenter(...eff.source), [tx, ty] = hexCenter(...eff.center);
+      const mx = (x + tx) / 2 + (ty - y) * 0.12, my = (y + ty) / 2 - (tx - x) * 0.12;
+      ctx.strokeStyle = '#66d9ff'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(mx, my); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.stroke();
+    } else if (eff.kind === 'item_execute') {
+      const [x, y] = hexCenter(...eff.source), [tx, ty] = hexCenter(...eff.center);
+      ctx.strokeStyle = '#ff4d6d'; ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
-    } else if (Array.isArray(effect.cells) && effect.cells.length) {
-      for (const [c, r] of effect.cells) {
-        const [x, y] = center(c, r);
-        drawHex(x, y, 43);
-        ctx.fillStyle = effect.side ? '#ffafc444' : '#9be8db44';
-        ctx.fill(); ctx.stroke();
+    } else if (eff.kind === 'item_burn') {
+      const [tx, ty] = hexCenter(...eff.center);
+      ctx.fillStyle = '#ff6b3d44'; ctx.strokeStyle = '#ff7b47'; ctx.lineWidth = 2;
+      drawHex(ctx, tx, ty, HEX_R - 4); ctx.fill(); ctx.stroke();
+    } else if (eff.kind === 'item_thorns') {
+      ctx.fillStyle = '#f59f0033'; ctx.strokeStyle = '#fcc419'; ctx.lineWidth = 2;
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 7; c++) {
+        if (hexDistance([c, r], eff.center) <= (eff.radius || 1)) {
+          const [x, y] = hexCenter(c, r); drawHex(ctx, x, y, HEX_R); ctx.fill(); ctx.stroke();
+        }
+      }
+    } else if (eff.kind === 'item_shield' || eff.kind === 'item_stasis') {
+      const [tx, ty] = hexCenter(...eff.center);
+      ctx.strokeStyle = eff.kind === 'item_stasis' ? '#ffe066' : '#f3d27a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(tx, ty - 6, 33, 0, Math.PI * 2); ctx.stroke();
+    } else if (eff.kind === 'item_heal') {
+      const [tx, ty] = hexCenter(...eff.center);
+      ctx.strokeStyle = '#5ce88a'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(tx, ty - 6, 32, 0, Math.PI * 2); ctx.stroke();
+    } else if (['web', 'confetti'].includes(eff.kind)) {
+      ctx.strokeStyle = eff.side ? '#ffafc4' : '#9be8db'; ctx.lineWidth = 2;
+      const [x, y] = hexCenter(...eff.source), [tx, ty] = hexCenter(...eff.center);
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
+    } else if (Array.isArray(eff.cells) && eff.cells.length) {
+      ctx.fillStyle = eff.side ? '#ffafc444' : '#9be8db44';
+      ctx.strokeStyle = eff.side ? '#ffafc4' : '#9be8db'; ctx.lineWidth = 2;
+      for (const [c, r] of eff.cells) {
+        const [x, y] = hexCenter(c, r); drawHex(ctx, x, y, HEX_R); ctx.fill(); ctx.stroke();
       }
     } else {
+      ctx.fillStyle = eff.side ? '#ffafc444' : '#9be8db44';
+      ctx.strokeStyle = eff.side ? '#ffafc4' : '#9be8db'; ctx.lineWidth = 2;
       for (let r = 0; r < 8; r++) for (let c = 0; c < 7; c++) {
-        if (hexDistance([c, r], effect.center) <= effect.radius) {
-          const [x, y] = center(c, r);
-          drawHex(x, y, 43);
-          ctx.fillStyle = effect.side ? '#ffafc444' : '#9be8db44';
-          ctx.fill(); ctx.stroke();
+        if (hexDistance([c, r], eff.center) <= eff.radius) {
+          const [x, y] = hexCenter(c, r); drawHex(ctx, x, y, HEX_R); ctx.fill(); ctx.stroke();
         }
       }
     }
+    ctx.restore();
   }
-  ctx.lineWidth = 1;
-  for (const unit of frame.units) {
-    if (unit.hp <= 0) continue;
-    const [x, y] = center(...unit.pos);
-    // Team ring + portrait
-    ctx.fillStyle = unit.side ? '#a04d65' : '#247f83';
-    ctx.beginPath(); ctx.arc(x, y - 5, 27, 0, Math.PI * 2); ctx.fill();
-    const portrait = picture(portraits, unit.apiName, championData.get(unit.apiName)?.icon);
-    if (portrait?.complete && portrait.naturalWidth) {
-      ctx.save(); ctx.beginPath(); ctx.arc(x, y - 7, 23, 0, Math.PI * 2); ctx.clip();
-      ctx.drawImage(portrait, x - 23, y - 30, 46, 46); ctx.restore();
-    }
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 11px Segoe UI';
-    ctx.fillStyle = '#edc66d';
-    ctx.fillText('★'.repeat(unit.star), x, y - 33);
-    // Item icons
-    unit.items.forEach((api, idx) => {
-      const img = picture(itemPictures, api, itemData.get(api)?.icon);
-      if (img?.complete && img.naturalWidth) ctx.drawImage(img, x - unit.items.length * 7.5 + idx * 15, y - 2, 14, 14);
-    });
-    // HP Bar + Shield overlay
-    const bx = x - 31, bw = 62;
-    ctx.fillStyle = '#0c1320'; ctx.fillRect(bx, y + 14, bw, 6);
-    const hpRatio = Math.max(0, Math.min(1, unit.hp / Math.max(1, unit.max_hp)));
-    ctx.fillStyle = '#73de95'; ctx.fillRect(bx, y + 14, bw * hpRatio, 6);
-    if (unit.shield > 0) {
-      const shRatio = Math.max(0.05, Math.min(1, unit.shield / Math.max(1, unit.max_hp)));
-      ctx.fillStyle = '#f3d27a'; ctx.fillRect(bx + bw * (1 - shRatio), y + 14, bw * shRatio, 6);
-    }
-    // Mana Bar
-    ctx.fillStyle = '#0c1320'; ctx.fillRect(bx, y + 21, bw, 5);
-    if (unit.max_mana > 0) {
-      const manaRatio = Math.max(0, Math.min(1, unit.mana / unit.max_mana));
-      ctx.fillStyle = '#47b8ff'; ctx.fillRect(bx, y + 21, bw * manaRatio, 5);
-    } else {
-      ctx.fillStyle = '#2d3f59'; ctx.fillRect(bx, y + 21, bw, 5);
-    }
-    // Text: name + exact HP/Mana
-    ctx.font = '10.5px Segoe UI';
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(`${unit.name.slice(0, 9)}`, x, y + 36);
-    ctx.font = 'bold 10px Segoe UI';
-    ctx.fillStyle = '#8ad4ff';
-    const manaTxt = unit.max_mana > 0 ? `${Math.round(unit.mana)}/${Math.round(unit.max_mana)}` : 'NT';
-    ctx.fillText(`${Math.round(unit.hp)}/${Math.round(unit.max_hp)} · ${manaTxt}`, x, y + 46);
-    // Bonus HP badge (top-left) & Shield badge (top-right)
-    ctx.font = 'bold 10px Segoe UI';
-    if (unit.bonus_hp > 0) {
-      ctx.fillStyle = '#7ef2a1';
-      ctx.fillText('+' + Math.round(unit.bonus_hp), x - 29, y - 22);
-    }
-    if (unit.shield > 0) {
-      ctx.fillStyle = '#f3d27a';
-      ctx.fillText('+' + Math.round(unit.shield), x + 29, y - 22);
-    }
-  }
-  renderFrameUnits(frame);
 }
+
+function draw() {
+  if (!catalog) return;
+  const ctx = $('board').getContext('2d');
+  ctx.clearRect(0, 0, W, H);
+  // Draw 8x7 hex grid
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 7; col++) {
+      const [x, y] = hexCenter(col, row);
+      drawHex(ctx, x, y, HEX_R);
+      const isHover = viewMode === 'edit' && hoverHex && hoverHex[0] === col && hoverHex[1] === row;
+      ctx.fillStyle = isHover ? (row < 4 ? '#4d3255' : '#21455c') : (row < 4 ? '#2b2033' : '#15293a');
+      ctx.fill();
+      ctx.strokeStyle = isHover ? '#edc66d' : '#36465e';
+      ctx.lineWidth = isHover ? 2 : 1;
+      ctx.stroke();
+    }
+  }
+  // Divider line between enemy half and own half
+  ctx.save();
+  ctx.strokeStyle = '#edc66d44'; ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(24, 307); ctx.lineTo(W - 24, 307); ctx.stroke();
+  ctx.restore();
+
+  if (viewMode === 'replay' && result) {
+    const frame = result.replay[Number($('timeline').value)];
+    $('clock').textContent = frame.time.toFixed(1) + 's';
+    drawEffects(ctx, frame.effects);
+    for (const unit of frame.units) {
+      if (unit.hp > 0) drawUnitToken(ctx, unit, false);
+    }
+    renderFrameUnits(frame);
+  } else {
+    // Edit mode: render both boards directly on the hex grid with live preview HP & Mana
+    for (const side of ['enemy', 'own']) {
+      boards[side].forEach((u, index) => {
+        const st = previewStats(u);
+        if (!st) return;
+        const itemApis = (u.items || []).map(n => catalog.items.find(i => i.name === n)?.apiName).filter(Boolean);
+        const token = {
+          side: side === 'enemy' ? 1 : 0,
+          name: st.champ.display,
+          apiName: st.champ.apiName,
+          star: u.star || 1,
+          items: itemApis,
+          pos: toCanvasPos(side, u.pos),
+          hp: st.totalHp,
+          max_hp: st.totalHp,
+          bonus_hp: st.bonusHp,
+          shield: 0,
+          mana: st.startMana,
+          max_mana: st.maxMana,
+          stunned: false, burning: false, untargetable: false, invuln: false,
+        };
+        const isSel = selectedUnit && selectedUnit.side === side && selectedUnit.index === index;
+        drawUnitToken(ctx, token, isSel);
+      });
+    }
+  }
+}
+
 function play() {
   if (playing !== null) { stop(); return; }
   if (!result) return;
-  if (Number($('timeline').value) === Number($('timeline').max)) $('timeline').value = 0;
+  if (viewMode !== 'replay') setReplayMode();
+  if (Number($('timeline').value) >= Number($('timeline').max)) $('timeline').value = 0;
   $('play').textContent = 'Ⅱ Dừng';
+  const intervalMs = Math.round(160 / playSpeed);
   playing = setInterval(() => {
     const next = Number($('timeline').value) + 1;
     if (next > Number($('timeline').max)) { stop(); return; }
     $('timeline').value = next;
     draw();
-  }, 160);
+  }, intervalMs);
 }
+
+// ==================== INIT ====================
 async function init() {
   try {
     const response = await fetch('/api/simulation/catalog'); catalog = await response.json();
@@ -524,21 +944,53 @@ async function init() {
     championData = new Map(catalog.champions.map(c => [c.apiName, c]));
     itemData = new Map(catalog.items.map(i => [i.apiName, i]));
     traitData = new Map((catalog.traits || []).map(t => [t.apiName, t]));
-    const counts = catalog.counts || {champions: catalog.champions.length, skills: supported().length, passives_total: 0, passives_implemented: 0, traits: traitData.size, items: catalog.items.length};
+    const counts = catalog.counts;
     $('version').textContent = `S19 · snapshot ${catalog.patch} · ${catalog.model_version} · ${counts.skills}/${counts.champions} kỹ năng (${counts.passives_implemented}/${counts.passives_total} nội tại) · ${counts.traits}/49 tộc/hệ · ${counts.items}/140 đồ`;
     const skillOpt = $('mode').querySelector('option[value="skills"]');
     if (skillOpt) skillOpt.textContent = `Kỹ năng, nội tại & ${counts.traits} tộc/hệ • ${counts.skills} tướng`;
+    $('tab-champs').textContent = `Tướng (${counts.champions})`;
+    $('tab-items').textContent = `Trang bị (${counts.items})`;
     $('controls').disabled = false;
-    $('sample').onclick = loadSample; $('import').onclick = importMain;
-    $('add-own').onclick = () => add('own'); $('add-enemy').onclick = () => add('enemy');
-    $('run').onclick = run; $('play').onclick = play; $('timeline').oninput = draw;
-    $('mode').onchange = () => { render('own'); render('enemy'); clearResult(); };
-    for (const id of ['seed', 'trials']) $(id).onchange = clearResult;
+
+    $('sample').onclick = loadSample;
+    $('import').onclick = importMain;
+    $('clear-board').onclick = clearBoard;
+    $('run').onclick = run;
+    $('edit-mode').onclick = () => { setEditMode(false); status('Đã quay lại chế độ xếp bàn. Kéo thả tướng/đồ tùy ý.'); };
+    $('play').onclick = play;
+    $('speed').onclick = () => {
+      playSpeed = playSpeed === 1 ? 2 : 1;
+      $('speed').textContent = playSpeed + '×';
+      if (playing !== null) { stop(); play(); }
+    };
+    $('timeline').oninput = () => { if (viewMode !== 'replay') setReplayMode(); draw(); };
+    $('mode').onchange = () => onBoardChanged('Đã đổi chế độ mô phỏng.');
+    for (const id of ['seed', 'trials']) $(id).onchange = () => { if (result) setEditMode(true); };
+
+    $('tab-champs').onclick = () => switchPickerTab('champs');
+    $('tab-items').onclick = () => switchPickerTab('items');
+    $('champ-search').oninput = renderChampPicker;
+    $('item-search').oninput = renderItemPicker;
+    $('cost-filters').querySelectorAll('.fpill').forEach(btn => {
+      btn.onclick = () => {
+        activeCost = btn.dataset.cost;
+        $('cost-filters').querySelectorAll('.fpill').forEach(b => b.classList.toggle('active', b === btn));
+        renderChampPicker();
+      };
+    });
+    $('cat-filters').querySelectorAll('.fpill').forEach(btn => {
+      btn.onclick = () => {
+        activeCat = btn.dataset.cat;
+        $('cat-filters').querySelectorAll('.fpill').forEach(b => b.classList.toggle('active', b === btn));
+        renderItemPicker();
+      };
+    });
+
     $('support').onclick = () => {
       showLimits([
-        `Tướng có kỹ năng/nội tại thử nghiệm (${counts.skills}/${counts.champions}): ` + supported().map(c => c.display + (c.has_passive ? ' [NT]' : '')).join(', '),
-        `Nội tại tướng đã mô phỏng: ${counts.passives_implemented}/${counts.passives_total} tướng có nội tại trong S19.`,
-        `Trang bị hỗ trợ (${counts.items}/140): ` + catalog.items.map(c => c.display).join(', '),
+        `Tướng (${counts.skills}/${counts.champions}) & Nội tại (${counts.passives_implemented}/${counts.passives_total}): đủ 100% tướng S19.`,
+        `Tộc/hệ (${counts.traits}/49): đủ 100% tộc/hệ S19 trong giao tranh.`,
+        `Trang bị (${counts.items}/140): đủ 10 mảnh, 39 đồ ghép, 22 Ấn, 32 Tạo Tác và 37 Ánh Sáng.`,
         ...catalog.limitations,
       ]);
       $('limits').open = true;
@@ -550,8 +1002,11 @@ async function init() {
       const a = document.createElement('a'); a.href = url; a.download = 's19-battle.json'; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
+
+    setupCanvasEvents();
+    renderChampPicker();
+    renderItemPicker();
     loadSample();
-    status('Đã nạp bàn mẫu. Chọn Giả lập trận chiến để chạy.');
   } catch (error) { status(error.message); }
 }
 init();
