@@ -15,17 +15,25 @@ def _elise_cast(u, target, ctx):
         ctx.heal(u, ctx.ap(u, 2))
     enemies = ctx.enemies(u)
     aim = ctx.highest_damage(enemies) or target
-    hit_target = ctx.intercept(u.pos, aim, enemies)
-    ctx.mark('web', u, hit_target)
-    ctx.hit(u, hit_target, ctx.ap(u, 1), stun=1.5)
+    dmg = ctx.ap(u, 1)
+
+    def _web_hit(c, hit_t):
+        c.mark('web', u, hit_t)
+        c.hit(u, hit_t, dmg, stun=1.5)
+
+    ctx.fire_projectile(u, aim, _web_hit, speed=8.0, intercept=True, vfx_kind='web')
 
 
 def _zoe_cast(u, target, ctx):
     enemies = ctx.enemies(u)
     aim = ctx.farthest(u, enemies) or target
-    hit_target = ctx.intercept(u.pos, aim, enemies)
-    ctx.mark('web', u, hit_target)
-    ctx.hit(u, hit_target, ctx.ap(u, 0), bounce=True)
+    dmg = ctx.ap(u, 0)
+
+    def _star_hit(c, hit_t):
+        c.mark('web', u, hit_t)
+        c.hit(u, hit_t, dmg, bounce=True)
+
+    ctx.fire_projectile(u, aim, _star_hit, speed=8.0, intercept=True, vfx_kind='projectile')
 
 
 def _zoe_kill(source, victim, attack, meta, ctx):
@@ -94,11 +102,17 @@ def _ziggs_after_attack(u, target, crit, ctx):
 
 
 def _ziggs_cast(u, target, ctx):
-    ctx.mark('bomb', u, target, radius=1)
-    ctx.hit(u, target, ctx.ap(u, 1))
-    for e in ctx.nearby(target.pos, 1 - u.side, 1):
-        if e is not target:
-            ctx.hit(u, e, ctx.ap(u, 2))
+    main = ctx.ap(u, 1)
+    splash = ctx.ap(u, 2)
+
+    def _boom(c, hit_t):
+        c.mark('bomb', u, hit_t, radius=1)
+        c.hit(u, hit_t, main)
+        for e in c.nearby(hit_t.pos, 1 - u.side, 1):
+            if e is not hit_t:
+                c.hit(u, e, splash)
+
+    ctx.fire_projectile(u, target, _boom, speed=7.0, vfx_kind='projectile', radius=1)
 
 
 def _taric_cast(u, target, ctx):
@@ -188,23 +202,33 @@ def _lillia_cast(u, target, ctx):
 
 
 def _varus_cast(u, target, ctx):
-    ctx.mark('bomb', u, target, radius=1)
-    ctx.hit(u, target, ctx.ad(u, 0) + ctx.ap(u, 1), 'physical', chill=4.0)
+    main = ctx.ad(u, 0) + ctx.ap(u, 1)
     splash = ctx.ad(u, 2) + ctx.ap(u, 3)
-    for e in ctx.nearby(target.pos, 1 - u.side, 1):
-        if e is not target:
-            ctx.hit(u, e, splash, 'physical', chill=4.0)
+
+    def _arrow_hit(c, hit_t):
+        c.mark('bomb', u, hit_t, radius=1)
+        c.hit(u, hit_t, main, 'physical', chill=4.0)
+        for e in c.nearby(hit_t.pos, 1 - u.side, 1):
+            if e is not hit_t:
+                c.hit(u, e, splash, 'physical', chill=4.0)
+
+    ctx.fire_projectile(u, target, _arrow_hit, speed=8.5, vfx_kind='projectile', radius=1)
 
 
 # =========================== COST 2 (18) ===========================
 
 def _ezreal_cast(u, target, ctx):
-    ctx.mark('bomb', u, target, radius=1)
-    ctx.hit(u, target, ctx.ad(u, 0) + ctx.ap(u, 1), 'physical')
+    main = ctx.ad(u, 0) + ctx.ap(u, 1)
     splash = ctx.ad(u, 2) + ctx.ap(u, 3)
-    for e in ctx.nearby(target.pos, 1 - u.side, 1):
-        if e is not target:
-            ctx.hit(u, e, splash, 'physical')
+
+    def _bolt_hit(c, hit_t):
+        c.mark('bomb', u, hit_t, radius=1)
+        c.hit(u, hit_t, main, 'physical')
+        for e in c.nearby(hit_t.pos, 1 - u.side, 1):
+            if e is not hit_t:
+                c.hit(u, e, splash, 'physical')
+
+    ctx.fire_projectile(u, target, _bolt_hit, speed=8.5, vfx_kind='projectile', radius=1)
 
 
 def _illaoi_cast(u, target, ctx):

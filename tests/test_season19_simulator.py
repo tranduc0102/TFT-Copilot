@@ -324,6 +324,47 @@ class Season19CombatTests(unittest.TestCase):
             )
             self.assertEqual(res['augments']['own'][0]['apiName'], api)
 
+    def test_projectiles_debuff_charm_vladimir_and_real_trait_summons(self):
+        # 1. Vladimir passive charms debuffed enemies (Void Staff MR shred) & drops Chandelier on 5th cast
+        vlad_res = self.engine.simulate(
+            board('Vladimir', star=2, pos=[2, 3], items=['DA_VoidStaff', 'DA_BlueBuff', 'DA_JeweledGauntlet'])
+            + board('Thresh', star=2, pos=[0, 3], items=['DA_WarmogsArmor', 'DA_GargoyleStoneplate']),
+            board('Braum', star=2, pos=[0, 3], items=['DA_WarmogsArmor', 'DA_SpiritVisage'])
+            + board('Taric', star=2, pos=[0, 4], items=['DA_WarmogsArmor']),
+            trials=1, seed=1901,
+        )
+        v_effs = {e['kind'] for f in vlad_res['replay'] for e in f['effects']}
+        vlad_u = next(u for u in vlad_res['units'] if u['apiName'] == 'DA_Vladimir19')
+        self.assertGreaterEqual(vlad_u['casts'], 5)
+        self.assertIn('chandelier', v_effs)
+        # 2. Rock (3+) spawns a real combatable Thần Tượng Hỏa Ngục summon unit
+        rock_res = self.engine.simulate(
+            board('Varus', star=2, pos=[3, 3]) + board('Swain', star=2, pos=[0, 3]) + board('Camille', star=2, pos=[0, 4]),
+            board('Taric', star=2, pos=[0, 3], items=['DA_WarmogsArmor']),
+            trials=1, seed=1901,
+        )
+        idol = next((u for u in rock_res['units'] if u['apiName'] == 'DA_Summon_HellfireIdol'), None)
+        self.assertIsNotNone(idol)
+        self.assertGreater(idol['max_hp'], 2000)
+        self.assertGreater(idol['damage'], 0)
+        # 3. Pentakill (3+) executes low-HP enemy and spawns a real Ma Sương (Ghoul) summon unit
+        pk_res = self.engine.simulate(
+            board('Mordekaiser', star=2, pos=[0, 3]) + board('Karthus', star=2, pos=[3, 3]) + board('Olaf', star=2, pos=[0, 4]),
+            board('Neeko', star=1, pos=[0, 3]) + board('Ziggs', star=1, pos=[3, 3]),
+            trials=1, seed=1901,
+        )
+        ghoul = next((u for u in pk_res['units'] if u['apiName'] == 'DA_Summon_Ghoul'), None)
+        self.assertIsNotNone(ghoul)
+        # 4. Nunu moving Disco Ball emits disco_ball VFX & Zeri/Aphelios emit traveling projectiles
+        vfx_res = self.engine.simulate(
+            board('Nunu & Willump', star=2, pos=[0, 3]) + board('Zeri', star=2, pos=[3, 3], items=['DA_SpearOfShojin']),
+            board('Taric', star=2, pos=[0, 3], items=['DA_WarmogsArmor']) + board('Aphelios', star=2, pos=[3, 3], items=['DA_SpearOfShojin']),
+            trials=1, seed=1901,
+        )
+        kinds = {e['kind'] for f in vfx_res['replay'] for e in f['effects']}
+        self.assertIn('disco_ball', kinds)
+        self.assertIn('projectile', kinds)
+
 
 class SimulationApiTests(unittest.TestCase):
     def test_page_catalog_simulation_and_errors_never_call_llm(self):

@@ -30,6 +30,7 @@ def _evelynn_cast(u, target, ctx):
 
 
 def _viego_cast(u, target, ctx):
+    ctx.channel(u, 0.5)
     swords = 10 + u.state.get('viego_bonus_swords', 0)
     per = ctx.ad(u, 0) + ctx.ap(u, 1)
 
@@ -189,6 +190,7 @@ def _swain_second(u, ctx):
 
 def _malzahar_cast(u, target, ctx):
     # 2s beam (260/390/625 split across 4 pulses) + 4 radius-1 explosions (36/54/86 + 30% Shred 4s)
+    ctx.channel(u, 1.6)
     beam_tick = ctx.ap(u, 0) / 4.0
     boom = ctx.ap(u, 1)
     for step in range(4):

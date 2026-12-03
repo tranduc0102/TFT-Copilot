@@ -171,34 +171,10 @@ def _is_back_two_rows(u):
 
 
 def _spawn_frontline_unit(side, name, api, hp, ad, armor, mr, dr, ctx, no_attack=True, extra_state=None):
-    occupied = {f.pos for f in ctx.units if f.hp > 0}
-    row_pref = [4, 5, 6, 7] if side == 0 else [3, 2, 1, 0]
-    col_pref = [3, 2, 4, 1, 5, 0, 6]
-    spawn_pos = None
-    for r in row_pref:
-        for c in col_pref:
-            if (c, r) not in occupied:
-                spawn_pos = (c, r)
-                break
-        if spawn_pos is not None:
-            break
-    if spawn_pos is None:
-        return None
-    next_id = max((u.id for u in ctx.units), default=-1) + 1
-    dummy = Fighter(
-        id=next_id, side=side, name=name, api=api, star=1, pos=spawn_pos,
-        max_hp=hp, hp=hp, ad=ad, attack_speed=0.7, armor=armor, mr=mr,
-        attack_range=1, mana=0.0, max_mana=0.0, items=Counter(), role='tank',
-        base_max_hp=hp, star_base_ad=max(1.0, ad), damage_reduction=dr,
-        base_attack_speed=0.7,
+    return ctx.spawn_summon(
+        side, name, api, hp, ad, armor, mr,
+        dr=dr, attack_speed=0.7, no_attack=no_attack, extra_state=extra_state,
     )
-    dummy.state['is_summon'] = True
-    if no_attack:
-        dummy.state['no_attack'] = True
-    if extra_state:
-        dummy.state.update(extra_state)
-    ctx.units.append(dummy)
-    return dummy
 
 
 def _has_emblem(u, engine):

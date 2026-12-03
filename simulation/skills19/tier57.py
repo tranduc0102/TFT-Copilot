@@ -12,13 +12,26 @@ def _nunu_start(u, ctx):
     u.mana_regen += ctx.raw(u, 0)
     u.state['nunu_mult'] = 1.0
     u.state['nunu_radius'] = 1
+    u.state['disco_pos'] = u.pos
 
 
 def _nunu_second(u, ctx):
     rad = u.state.get('nunu_radius', 1)
     dmg = ctx.ap(u, 1) * u.state.get('nunu_mult', 1.0)
-    ctx.mark('pulse', u, radius=rad)
-    for e in ctx.nearby(u.pos, 1 - u.side, rad):
+    bpos = u.state.get('disco_pos', u.pos)
+    enemies = ctx.enemies(u)
+    if enemies:
+        dest = ctx.best_cluster(enemies, rad) or enemies[0]
+        # Roll Disco Ball 1 hex (or 2 hexes after casting) toward enemy cluster
+        steps = 2 if u.casts > 0 else 1
+        for _ in range(steps):
+            if distance(bpos, dest.pos) > 0:
+                ray = ctx.line(bpos, dest.pos)
+                if len(ray) > 1:
+                    bpos = ray[1]
+        u.state['disco_pos'] = bpos
+    ctx.mark('disco_ball', u, bpos, radius=rad, duration=1.0)
+    for e in ctx.nearby(bpos, 1 - u.side, rad):
         ctx.hit(u, e, dmg)
 
 
@@ -26,7 +39,8 @@ def _nunu_cast(u, target, ctx):
     inc = [0.30, 0.30, 2.00][_idx(u)]
     u.state['nunu_mult'] = u.state.get('nunu_mult', 1.0) + inc
     u.state['nunu_radius'] = min(3, 1 + u.casts // 2)
-    ctx.mark('aura', u, radius=u.state['nunu_radius'])
+    bpos = u.state.get('disco_pos', u.pos)
+    ctx.mark('disco_ball', u, bpos, radius=u.state['nunu_radius'], duration=1.0)
 
 
 def _aphelios_after_attack(u, target, crit, ctx):
@@ -45,33 +59,56 @@ def _aphelios_after_attack(u, target, crit, ctx):
 
 
 def _aphelios_cast(u, target, ctx):
+    ctx.channel(u, 0.9)
     near3 = ctx.nearest(u.pos, ctx.enemies(u), 3)
     main = ctx.ad(u, 1) + ctx.ap(u, 2)
     split = ctx.ad(u, 3) + ctx.ap(u, 4)
-    for e in near3:
-        ctx.mark('web', u, e)
-        ctx.hit(u, e, main, 'physical')
-    all_e = ctx.enemies(u)
-    if all_e:
-        for i in range(16):
-            ctx.hit(u, all_e[i % len(all_e)], split, 'physical')
     u.temp_as.append((0.75, round(ctx.now + 4.0, 6)))
+    for e in near3:
+        def _hit_main(c, hit_t, dmg=main):
+            c.hit(u, hit_t, dmg, 'physical')
+        ctx.fire_projectile(u, e, _hit_main, speed=9.0, intercept=True, vfx_kind='projectile')
+
+    # Split into 16 directional bolts over 2 waves; frontline units intercept bolts along each ray
+    def _split_wave(c):
+        if u.hp <= 0:
+            return
+        all_e = c.enemies(u)
+        if not all_e:
+            return
+        front_pool = c.nearest(u.pos, all_e, min(len(all_e), 5))
+        for i in range(8):
+            aim = all_e[i % len(all_e)]
+            # Frontline units in the path can intercept split bolts
+            hit_t = c.intercept(u.pos, aim, all_e) if (i % 3 != 0) else front_pool[i % len(front_pool)]
+            c.hit(u, hit_t, split, 'physical')
+        c.mark('confetti', u, front_pool[0])
+
+    ctx.schedule(0.4, _split_wave)
+    ctx.schedule(0.7, _split_wave)
 
 
 def _mf_cast(u, target, ctx):
+    ctx.channel(u, 1.2)
     base = ctx.ad(u, 0) + ctx.ap(u, 1)
-    enemies = ctx.enemies(u)
-    if not enemies:
-        return
-    cur = target
-    mult = 1.0
-    for _ in range(12):
-        ctx.mark('confetti', u, cur)
-        ctx.hit(u, cur, base * mult, 'physical')
-        mult = max(0.20, mult * 0.70)
-        others = [e for e in enemies if e is not cur]
-        if others:
-            cur = ctx.nearest(cur.pos, others, 1)[0]
+    state = {'cur': target, 'mult': 1.0}
+    for step in range(12):
+        def _bounce(c, st=state):
+            if u.hp <= 0:
+                return
+            enemies = c.enemies(u)
+            if not enemies:
+                return
+            cur = st['cur'] if (st['cur'] and st['cur'].hp > 0) else c.nearest(u.pos, enemies, 1)[0]
+            c.mark('projectile', u, cur, duration=0.25)
+            c.hit(u, cur, base * st['mult'], 'physical')
+            st['mult'] = max(0.20, st['mult'] * 0.70)
+            others = [e for e in enemies if e is not cur]
+            st['cur'] = c.nearest(cur.pos, others, 1)[0] if others else cur
+        if step == 0:
+            _bounce(ctx)
+        else:
+            ctx.schedule(round(step * 0.1, 2), _bounce)
 
 
 def _taliyah_cast(u, target, ctx):
@@ -154,17 +191,32 @@ def _vlad_start(u, ctx):
     u.omnivamp += [0.30, 0.30, 1.00][_idx(u)]
 
 
+def _vlad_second(u, ctx):
+    # Official passive: enemies afflicted with any debuff become Charmed!
+    for e in ctx.enemies(u):
+        if ctx.has_debuff(e):
+            e.charmed_until = max(e.charmed_until, round(ctx.now + 3.0, 6))
+
+
 def _vlad_cast(u, target, ctx):
     every = int(ctx.raw(u, 1))
     if u.casts % every == 0:
-        # Chandelier drop on entire board, -10% per hex from center
-        center = target.pos
-        ctx.mark('bomb', u, target, radius=4)
+        # Chandelier drop on entire board after 0.5s windup, -10% per hex from center
+        ctx.channel(u, 0.7)
+        center = (ctx.best_cluster(ctx.enemies(u), 2) or target).pos
         base = ctx.ap(u, 2)
-        for e in ctx.enemies(u):
-            d = distance(center, e.pos)
-            mult = max(0.30, 1.0 - 0.10 * d)
-            ctx.hit(u, e, base * mult, charm=3.0)
+        ctx.mark('chandelier', u, center, radius=4, duration=1.0)
+
+        def _drop_chandelier(c):
+            if u.hp <= 0:
+                return
+            c.mark('chandelier', u, center, radius=4, duration=0.8)
+            for e in c.enemies(u):
+                d = distance(center, e.pos)
+                mult = max(0.30, 1.0 - 0.10 * d)
+                c.hit(u, e, base * mult, charm=3.0)
+
+        ctx.schedule(0.4, _drop_chandelier)
     else:
         chosen = ctx.nearest(u.pos, ctx.enemies(u), 3)
         dmg = ctx.ap(u, 0)
@@ -225,33 +277,47 @@ def _teemo_enemy_death(teemo, victim, ctx):
 def _leesin_cast(u, target, ctx):
     combo_len = int(ctx.raw(u, 0)) + (u.casts - 1)
     combo_len = min(combo_len, 9) if u.star < 3 else 12
+    ctx.channel(u, min(2.4, combo_len * 0.25))
     steps = ['dragon', 'tempest', 'heaven']
     for i in range(combo_len):
         move = steps[i % 3]
-        if move == 'dragon':
-            dmg = ctx.ad(u, 1) + ctx.ap(u, 2)
-            ctx.mark('swing', u, target, radius=2)
-            ctx.hit(u, target, dmg, 'physical')
-            for e in ctx.nearby(target.pos, 1 - u.side, 2):
-                if e is not target:
-                    ctx.hit(u, e, dmg * 0.40, 'physical')
-        elif move == 'tempest':
-            dmg = ctx.ad(u, 3) + ctx.ap(u, 4)
-            stun = ctx.raw(u, 5)
-            ctx.mark('swing', u, target, radius=1)
-            ctx.hit(u, target, dmg, 'physical', stun=stun)
-            for e in ctx.nearby(target.pos, 1 - u.side, 1):
-                if e is not target:
-                    ctx.hit(u, e, dmg * 0.50, 'physical')
-        else:
-            dmg = ctx.ad(u, 6) + ctx.ap(u, 7)
-            ctx.mark('blast', u, target)
-            if target.state.get('leesin_marked'):
-                ctx.hit(u, target, dmg, 'physical')
-                ctx.hit(u, target, dmg * 4.0, 'true')
+
+        def _step(c, mv=move):
+            if u.hp <= 0:
+                return
+            enemies = c.enemies(u)
+            if not enemies:
+                return
+            t = target if target.hp > 0 else c.nearest(u.pos, enemies, 1)[0]
+            if mv == 'dragon':
+                dmg = c.ad(u, 1) + c.ap(u, 2)
+                c.mark('swing', u, t, radius=2)
+                c.hit(u, t, dmg, 'physical')
+                for e in c.nearby(t.pos, 1 - u.side, 2):
+                    if e is not t:
+                        c.hit(u, e, dmg * 0.40, 'physical')
+            elif mv == 'tempest':
+                dmg = c.ad(u, 3) + c.ap(u, 4)
+                stun = c.raw(u, 5)
+                c.mark('swing', u, t, radius=1)
+                c.hit(u, t, dmg, 'physical', stun=stun)
+                for e in c.nearby(t.pos, 1 - u.side, 1):
+                    if e is not t:
+                        c.hit(u, e, dmg * 0.50, 'physical')
             else:
-                target.state['leesin_marked'] = True
-                ctx.hit(u, target, dmg, 'physical')
+                dmg = c.ad(u, 6) + c.ap(u, 7)
+                c.mark('blast', u, t)
+                if t.state.get('leesin_marked'):
+                    c.hit(u, t, dmg, 'physical')
+                    c.hit(u, t, dmg * 4.0, 'true')
+                else:
+                    t.state['leesin_marked'] = True
+                    c.hit(u, t, dmg, 'physical')
+
+        if i == 0:
+            _step(ctx)
+        else:
+            ctx.schedule(round(i * 0.25, 2), _step)
 
 
 def _gwen_after_attack(u, target, crit, ctx):
@@ -290,11 +356,26 @@ def _gwen_cast(u, target, ctx):
 
 
 def _zeri_cast(u, target, ctx):
-    ctx.dash_open(u, target)
+    ctx.channel(u, 1.2)
     per = ctx.ad(u, 0) + ctx.ap(u, 1)
-    ctx.mark('confetti', u, target)
-    for _ in range(6):
-        ctx.hit(u, target, per, 'physical', ignore_armor=0.40)
+    for shot in range(6):
+        def _laser(c, idx=shot):
+            if u.hp <= 0:
+                return
+            enemies = c.enemies(u)
+            if not enemies:
+                return
+            t = target if target.hp > 0 else c.nearest(u.pos, enemies, 1)[0]
+            if idx % 2 == 0:
+                c.dash_open(u, t)
+            hit_t = c.intercept(u.pos, t, enemies)
+            c.mark('projectile', u, hit_t, duration=0.3)
+            c.hit(u, hit_t, per, 'physical', ignore_armor=0.40)
+
+        if shot == 0:
+            _laser(ctx)
+        else:
+            ctx.schedule(round(shot * 0.2, 2), _laser)
 
 
 def _pyke_thresh(u):
@@ -461,18 +542,30 @@ def _vi_cast(u, target, ctx):
     ally_sh = ctx.ap(u, 2)
     for ally in ctx.nearest(u.pos, ctx.allies(u, include_self=False), ally_cnt):
         ctx.shield(ally, ally_sh, 2.0, u)
-    slams = min(int(ctx.raw(u, 3)), 12)
+    total_slams = int(ctx.raw(u, 3))
+    slams = min(total_slams, 10)
+    ctx.channel(u, min(2.0, slams * 0.2))
     main = ctx.ad(u, 4)
     splash = ctx.ad(u, 5)
-    ctx.mark('swing', u, target, radius=2)
-    for _ in range(slams):
-        ctx.hit(u, target, main, 'physical')
-        for e in ctx.nearby(target.pos, 1 - u.side, 2):
-            if e is not target:
-                ctx.hit(u, e, splash, 'physical')
-    if int(ctx.raw(u, 3)) > slams:
-        extra = int(ctx.raw(u, 3)) - slams
-        ctx.hit(u, target, main * extra, 'physical')
+    for i in range(slams):
+        def _slam(c, last=(i == slams - 1)):
+            if u.hp <= 0:
+                return
+            enemies = c.enemies(u)
+            if not enemies:
+                return
+            t = target if target.hp > 0 else c.nearest(u.pos, enemies, 1)[0]
+            c.mark('swing', u, t, radius=2)
+            mult = (1 + max(0, total_slams - slams)) if last else 1
+            c.hit(u, t, main * mult, 'physical')
+            for e in c.nearby(t.pos, 1 - u.side, 2):
+                if e is not t:
+                    c.hit(u, e, splash, 'physical')
+
+        if i == 0:
+            _slam(ctx)
+        else:
+            ctx.schedule(round(i * 0.2, 2), _slam)
 
 
 def _janna_cast(u, target, ctx):
@@ -587,7 +680,8 @@ def _sona_second(u, ctx):
     t = u.state.get('sona_ticks', 0) + 1
     u.state['sona_ticks'] = t
     if t % 3 == 0:
-        ctx.gain_mana(u, ctx.raw(u, 0) + 1.0, ignore_lock=True)
+        mana_per_atk = 1.0 + 5.0 * u.items['DA_SpearOfShojin'] + 2.0 * u.items['DA_NashorsTooth']
+        ctx.gain_mana(u, ctx.raw(u, 0) + mana_per_atk, ignore_lock=True)
         e_cnt = int(ctx.raw(u, 1))
         dmg = ctx.ap(u, 2)
         for e in ctx.nearest(u.pos, ctx.enemies(u), e_cnt):
@@ -601,19 +695,28 @@ def _sona_second(u, ctx):
 
 
 def _sona_cast(u, target, ctx):
-    enemies = ctx.enemies(u)
+    ctx.channel(u, 0.8)
     stun = ctx.raw(u, 7)
-    if enemies:
-        share = ctx.ap(u, 6) / len(enemies)
-        ctx.mark('aura', u, radius=5)
-        for e in enemies:
-            ctx.hit(u, e, share, stun=stun)
-    allies = ctx.allies(u, include_self=True)
-    if allies:
-        sh_dur = ctx.raw(u, 8)
-        sh_share = ctx.ap(u, 9) / len(allies)
-        for a in allies:
-            ctx.shield(a, sh_share, sh_dur, u)
+    sh_dur = ctx.raw(u, 8)
+    dmg_pool = ctx.ap(u, 6)
+    sh_pool = ctx.ap(u, 9)
+    ctx.mark('sona_wave', u, u, radius=6, duration=0.9)
+
+    def _wave_hit(c):
+        if u.hp <= 0:
+            return
+        enemies = c.enemies(u)
+        if enemies:
+            share = dmg_pool / len(enemies)
+            for e in enemies:
+                c.hit(u, e, share, stun=stun)
+        allies = c.allies(u, include_self=True)
+        if allies:
+            sh_share = sh_pool / len(allies)
+            for a in allies:
+                c.shield(a, sh_share, sh_dur, u)
+
+    ctx.schedule(0.3, _wave_hit)
 
 
 def _rakan_cast(u, target, ctx):
@@ -664,7 +767,7 @@ HANDLERS = {
     'DA_Taliyah19': {'on_cast': _taliyah_cast},
     'DA_Nidalee19': {'on_cast': _nidalee_cast},
     'DA_TwistedFate19': {'on_cast': _tf_cast, 'on_attack': _tf_attack},
-    'DA_Vladimir19': {'on_start': _vlad_start, 'on_cast': _vlad_cast},
+    'DA_Vladimir19': {'on_start': _vlad_start, 'on_second': _vlad_second, 'on_cast': _vlad_cast},
     'DA_Teemo19': {'after_attack': _teemo_after_attack, 'on_cast': _teemo_cast, 'on_second': _teemo_second, 'on_enemy_death': _teemo_enemy_death},
     'DA_LeeSin19': {'on_cast': _leesin_cast},
     'DA_Gwen19': {'after_attack': _gwen_after_attack, 'on_cast': _gwen_cast},

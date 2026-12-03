@@ -1,5 +1,5 @@
 {
-  "model_version": "s19-experimental-7",
+  "model_version": "s19-experimental-8",
   "set": 19,
   "patch": "19.1",
   "live_calibrated": false,
@@ -3344,9 +3344,14 @@
     "tick_seconds": 0.1,
     "move_seconds_per_hex": 0.4,
     "cast_lock_seconds": 0.5,
-    "tank_mana_per_damage": 0.01,
-    "mana_lock_seconds": 1.0,
-    "overtime_start_seconds": 30.0
+    "tank_mana_per_damage": 0.02,
+    "mana_lock_seconds": 0.5,
+    "overtime_start_seconds": 30.0,
+    "fighter_mana_per_damage": 0.01,
+    "other_mana_per_damage": 0.005,
+    "tank_pre_mana_per_damage": 0.01,
+    "fighter_pre_mana_per_damage": 0.005,
+    "other_pre_mana_per_damage": 0.003
   },
   "traits": {
     "DA_MissFortune19_UniqueTrait": {

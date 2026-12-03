@@ -176,13 +176,20 @@ def _zac_cast(u, target, ctx):
 
 
 def _alune_cast(u, target, ctx):
-    ctx.mark('bomb', u, target, radius=2)
-    ctx.hit(u, target, ctx.ap(u, 0), alune_overflow=True)
-    victims = ctx.nearby(target.pos, 1 - u.side, 2)
-    if victims:
-        share = ctx.ap(u, 1) / len(victims)
-        for e in victims:
-            ctx.hit(u, e, share)
+    ctx.channel(u, 0.5)
+    main_dmg = ctx.ap(u, 0)
+    splash_pool = ctx.ap(u, 1)
+
+    def _impact(c, hit_t):
+        c.mark('bomb', u, hit_t, radius=2)
+        c.hit(u, hit_t, main_dmg, alune_overflow=True)
+        victims = c.nearby(hit_t.pos, 1 - u.side, 2)
+        if victims:
+            share = splash_pool / len(victims)
+            for e in victims:
+                c.hit(u, e, share)
+
+    ctx.fire_projectile(u, target, _impact, speed=8.0, vfx_kind='projectile', radius=2)
 
 
 def _alune_kill(source, victim, attack, meta, ctx):
@@ -259,14 +266,40 @@ def _yone_scale(u, idx, ctx):
 
 def _yone_cast(u, target, ctx):
     slashes = int(ctx.raw(u, 1))
+    waves = min(slashes, 10)
+    ctx.channel(u, min(1.1, waves * 0.1 + 0.1))
     per = _yone_scale(u, 2, ctx)
     finisher = _yone_scale(u, 3, ctx)
-    others = [e for e in ctx.enemies(u) if e is not target]
-    pool = [target] + ctx.nearest(target.pos, others, 2)
-    ctx.mark('swing', u, target, radius=1)
-    for i in range(slashes):
-        ctx.hit(u, pool[i % len(pool)], per, 'physical')
-    ctx.hit(u, target, finisher, 'physical')
+    extra_mult = max(1.0, slashes / max(1, waves))
+    for i in range(waves):
+        def _slash(c, idx=i):
+            if u.hp <= 0:
+                return
+            enemies = c.enemies(u)
+            if not enemies:
+                return
+            t = target if target.hp > 0 else c.nearest(u.pos, enemies, 1)[0]
+            others = [e for e in enemies if e is not t]
+            pool = [t] + c.nearest(t.pos, others, 2)
+            c.mark('swing', u, t, radius=1, duration=0.25)
+            c.hit(u, pool[idx % len(pool)], per * extra_mult, 'physical')
+
+        if i == 0:
+            _slash(ctx)
+        else:
+            ctx.schedule(round(i * 0.1, 2), _slash)
+
+    def _finish(c):
+        if u.hp <= 0:
+            return
+        enemies = c.enemies(u)
+        if not enemies:
+            return
+        t = target if target.hp > 0 else c.nearest(u.pos, enemies, 1)[0]
+        c.mark('blast', u, t)
+        c.hit(u, t, finisher, 'physical')
+
+    ctx.schedule(round(waves * 0.1, 2), _finish)
 
 
 def _locke_after_attack(u, target, crit, ctx):
@@ -313,6 +346,8 @@ def _jhin_attack(u, target, ctx):
     seq = u.state.get('jhin_seq', 0)
     crit = ctx.rng.random() < u.crit
     c_mult = u.crit_multiplier if crit else 1.0
+    violins = 4 if seq >= 4 else shot
+    violin_dmg = ctx.ad(u, 0) * violins * c_mult
     if shot >= 4:
         u.mana = 0.0
         u.casts += 1
@@ -320,7 +355,7 @@ def _jhin_attack(u, target, ctx):
         u.state['jhin_seq'] = seq
         if seq >= 4:
             u.attack_range = 10
-        dmg = (ctx.ad(u, 1) + ctx.ap(u, 2)) * c_mult
+        dmg = (ctx.ad(u, 1) + ctx.ap(u, 2)) * c_mult + violin_dmg
         if seq >= 4:
             cells = ctx.ray(u.pos, target.pos, 7)
             ctx.mark('line', u, target, cells=cells)
@@ -333,12 +368,11 @@ def _jhin_attack(u, target, ctx):
                 ctx.hit(u, e, dmg * m, 'physical', attack=True, is_crit=crit, charm=4.0)
                 m *= 0.4
         else:
-            ctx.mark('web', u, target)
+            ctx.mark('projectile', u, target)
             ctx.hit(u, target, dmg, 'physical', attack=True, is_crit=crit, charm=4.0)
     else:
         u.mana = float(shot)
         base_dmg = u.ad * c_mult
-        violin_dmg = ctx.ad(u, 0) * c_mult
         if seq >= 4:
             cells = ctx.ray(u.pos, target.pos, 7)
             victims = [e for e in ctx.enemies(u) if e.pos in set(cells)]
@@ -357,16 +391,22 @@ def _jhin_attack(u, target, ctx):
 
 def _garen_cast(u, target, ctx):
     ctx.heal(u, ctx.hp(u, 0) + ctx.ap(u, 1))
-    cells = ctx.ray(u.pos, target.pos, 3)
+    cells = ctx.ray(u.pos, target.pos, 4)
     ctx.mark('line', u, target, cells=cells)
     dmg = ctx.ad(u, 2)
-    hit_any = False
-    for e in ctx.enemies(u):
-        if e.pos in set(cells):
-            ctx.hit(u, e, dmg, 'physical', weaken=4.0)
-            hit_any = True
-    if not hit_any:
-        ctx.hit(u, target, dmg, 'physical', weaken=4.0)
+
+    def _wave(c):
+        if u.hp <= 0:
+            return
+        hit_any = False
+        for e in c.enemies(u):
+            if e.pos in set(cells):
+                c.hit(u, e, dmg, 'physical', weaken=4.0)
+                hit_any = True
+        if not hit_any and target.hp > 0:
+            c.hit(u, target, dmg, 'physical', weaken=4.0)
+
+    ctx.schedule(0.2, _wave)
 
 
 def _yorick_cast(u, target, ctx):
@@ -441,15 +481,24 @@ def _vayne_attack(u, target, ctx):
 
 
 def _jinx_cast(u, target, ctx):
-    pool = ctx.nearest(u.pos, ctx.enemies(u), 4)
-    if not pool:
-        return
+    ctx.channel(u, 1.2)
     per = ctx.ad(u, 0) + ctx.ap(u, 1)
-    for i in range(16):
-        e = pool[i % len(pool)]
-        ctx.hit(u, e, per, 'physical')
-    for e in pool:
-        ctx.mark('bomb', u, e, radius=0)
+    for wave in range(4):
+        def _barrage(c):
+            if u.hp <= 0:
+                return
+            pool = c.nearest(u.pos, c.enemies(u), 4)
+            if not pool:
+                return
+            for i in range(4):
+                e = pool[i % len(pool)]
+                c.mark('projectile', u, e, duration=0.25)
+                c.hit(u, e, per, 'physical')
+
+        if wave == 0:
+            _barrage(ctx)
+        else:
+            ctx.schedule(round(wave * 0.3, 2), _barrage)
 
 
 def _thresh_second(u, ctx):

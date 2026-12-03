@@ -1118,6 +1118,26 @@ function drawEffects(ctx, effects) {
       const [tx, ty] = hexCenter(...eff.center);
       ctx.strokeStyle = '#5ce88a'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(tx, ty - 6, 32, 0, Math.PI * 2); ctx.stroke();
+    } else if (eff.kind === 'projectile') {
+      const [x, y] = hexCenter(...eff.source), [tx, ty] = hexCenter(...eff.center);
+      ctx.strokeStyle = eff.side ? '#ff85a8' : '#63e6be'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc((x + tx) / 2, (y + ty) / 2, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (eff.kind === 'chandelier') {
+      const [tx, ty] = hexCenter(...eff.center);
+      ctx.fillStyle = '#ffd43b28'; ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(tx, ty, HEX_R * 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#fff3bf'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(tx, ty, HEX_R * 1.8, 0, Math.PI * 2); ctx.stroke();
+    } else if (eff.kind === 'disco_ball') {
+      const [tx, ty] = hexCenter(...eff.center);
+      ctx.fillStyle = '#da77f240'; ctx.strokeStyle = '#e599f7'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(tx, ty, HEX_R * Math.max(0.7, (eff.radius || 1) * 0.75), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (eff.kind === 'sona_wave') {
+      const [tx, ty] = hexCenter(...eff.center);
+      ctx.fillStyle = '#ffd43b1f'; ctx.strokeStyle = '#74c0fc'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(tx, ty, HEX_R * 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     } else if (['web', 'confetti'].includes(eff.kind)) {
       ctx.strokeStyle = eff.side ? '#ffafc4' : '#9be8db'; ctx.lineWidth = 2;
       const [x, y] = hexCenter(...eff.source), [tx, ty] = hexCenter(...eff.center);
@@ -1308,7 +1328,25 @@ async function init() {
     renderChampPicker();
     renderItemPicker();
     renderAugPicker();
-    loadSample();
+    const preset = new URLSearchParams(location.search).get('preset');
+    if (preset && /^[a-zA-Z0-9_-]+$/.test(preset)) {
+      try {
+        const pr = await fetch(`/static/${preset}.json`);
+        if (!pr.ok) throw Error('Không tìm thấy bàn preset: ' + preset);
+        const pdata = await pr.json();
+        boards.own = Array.isArray(pdata.own) ? pdata.own : [];
+        boards.enemy = Array.isArray(pdata.enemy) ? pdata.enemy : [];
+        augments.own = Array.isArray(pdata.own_augments) ? pdata.own_augments.slice(0, 3) : [];
+        augments.enemy = Array.isArray(pdata.enemy_augments) ? pdata.enemy_augments.slice(0, 3) : [];
+        selectedUnit = boards.own.length ? {side: 'own', index: 0} : null;
+        onBoardChanged(`Đã nạp ${pdata.title || preset}. Bấm ▶ Giả lập ngay trên bàn để xem diễn biến.`);
+      } catch (err) {
+        loadSample();
+        status(err.message);
+      }
+    } else {
+      loadSample();
+    }
   } catch (error) { status(error.message); }
 }
 init();

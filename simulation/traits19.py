@@ -557,6 +557,22 @@ def on_combat_start(side_units, info, ctx):
     if 'DA_KDA19' in active:
         _trigger_kda_songs(side_units, info, ctx, active['DA_KDA19'])
 
+    # 19b. Rock / DemonVision (3/4/5/7) - Spawn real Hellfire Idol unit scaling with Rock star levels
+    if 'DA_DemonVision19' in active:
+        rock_units = [u for u in side_units if has_trait(u, 'DA_DemonVision19', info)]
+        stars = sum(u.star for u in rock_units)
+        idol_star = 3 if stars >= 9 else (2 if stars >= 5 else 1)
+        idol = ctx.spawn_summon(
+            side_units[0].side, 'Thần Tượng Hỏa Ngục', 'DA_Summon_HellfireIdol',
+            hp=1100.0 + 220.0 * stars, ad=55.0 + 12.0 * stars,
+            armor=45.0 + 4.5 * stars, mr=45.0 + 4.5 * stars,
+            star=idol_star, attack_speed=0.75, role='tank',
+        )
+        if idol is not None:
+            st['rock_idol_id'] = idol.id
+            st['rock_stars'] = stars
+            info['unit_traits'][idol.id] = {'DA_DemonVision19'}
+
     # 20. Unique Champion Traits
     for u in side_units:
         if u.api == 'DA_Alistar19' and (u.max_hp - u.base_max_hp) > 450.0:
@@ -679,33 +695,34 @@ def on_second(side_units, info, ctx):
         for u in living:
             ctx.heal(u, u.max_hp * 0.008)
 
-    # Rock / DemonVision (3/4/5/7): Hellfire Idol fires every 3s
+    # Rock / DemonVision (3/4/5/7): Living Hellfire Idol casts every 3s
     if 'DA_DemonVision19' in active and sec % 3 == 0:
         bp = active['DA_DemonVision19']
-        rock_units = [u for u in living if has_trait(u, 'DA_DemonVision19', info)]
-        if rock_units:
-            stars = sum(u.star for u in side_units if has_trait(u, 'DA_DemonVision19', info))
-            owner = rock_units[0]
-            enemies = ctx.alive(1 - owner.side)
+        idol_id = st.get('rock_idol_id')
+        idol = next((u for u in living if u.id == idol_id), None)
+        if idol is not None:
+            stars = st.get('rock_stars', 3)
+            enemies = ctx.alive(1 - idol.side)
             if enemies:
-                base_idol = 80.0 + 35.0 * stars
+                base_idol = 90.0 + 38.0 * stars
                 if bp >= 5:
                     aim = ctx.best_cluster(enemies, 2) or enemies[0]
-                    cells = ctx.ray(owner.pos, aim.pos, 5)
-                    ctx.mark('line', owner, aim, cells=cells)
+                    cells = ctx.ray(idol.pos, aim.pos, 5)
+                    ctx.mark('line', idol, aim, cells=cells)
                     for e in enemies:
                         if e.pos in set(cells) or e is aim:
-                            ctx.hit(owner, e, base_idol * 1.4)
+                            ctx.hit(idol, e, base_idol * 1.45)
                 else:
-                    t = ctx.nearest(owner.pos, enemies, 1)[0]
-                    ctx.mark('blast', owner, t)
-                    ctx.hit(owner, t, base_idol)
+                    t = ctx.nearest(idol.pos, enemies, 1)[0]
+                    ctx.mark('blast', idol, t)
+                    ctx.hit(idol, t, base_idol)
                 if bp >= 7:
                     stored = st.get('rock_dmg_window', 0.0)
                     st['rock_dmg_window'] = 0.0
                     if stored > 0:
-                        for e in ctx.nearest(owner.pos, enemies, 2):
-                            ctx.hit(owner, e, stored * 0.18)
+                        for e in ctx.nearest(idol.pos, enemies, 2):
+                            ctx.mark('projectile', idol, e)
+                            ctx.hit(idol, e, stored * 0.18)
 
     # Classical (2+): +1% Damage Amp every 6s if any enemy is Charmed
     if 'DA_Virtuosos19' in active and sec % 6 == 0:
@@ -976,11 +993,14 @@ def on_damage_resolved(source, target, dealt, kind, attack, meta, src_info, tgt_
         if rell:
             ctx.heal(rell, dealt * 0.25)
 
-    # Rock (4/7): heal 10% of Rock damage dealt & accumulate 3s damage window
+    # Rock (4/7): Hellfire Idol heals for 10% of Rock damage dealt & accumulates 3s window
     if 'DA_DemonVision19' in src_active and has_trait(source, 'DA_DemonVision19', src_info):
         src_info['state']['rock_dmg_window'] = src_info['state'].get('rock_dmg_window', 0.0) + dealt
         if src_active['DA_DemonVision19'] >= 4:
-            ctx.heal(source, dealt * 0.10)
+            idol_id = src_info['state'].get('rock_idol_id')
+            idol = next((a for a in ctx.alive(source.side) if a.id == idol_id), None)
+            if idol is not None:
+                ctx.heal(idol, dealt * 0.10)
 
     # Zeri Goth: steal 8% AD on first hit against each enemy
     if source.api == 'DA_Zeri19':
@@ -1017,17 +1037,29 @@ def on_damage_resolved(source, target, dealt, kind, attack, meta, src_info, tgt_
         target.state['nidalee_leaped'] = True
         ctx.dash_away(target)
 
-    # Pentakill (3/5/7): execute first 2/3/4 enemies dropping below 10% HP & trigger ghoul burst
-    if 'DA_Pentakill19' in src_active and has_trait(source, 'DA_Pentakill19', src_info) and target.hp > 0:
+    # Pentakill (3/5/7): execute first 2/3/4 enemies dropping below 10% HP (or killed) & spawn real Ghoul / Iron Maiden
+    if 'DA_Pentakill19' in src_active and has_trait(source, 'DA_Pentakill19', src_info) and not meta.get('td_bonus'):
         left_ex = src_info['state'].get('pentakill_executes_left', 0)
-        if left_ex > 0 and target.hp <= target.max_hp * 0.10:
+        if left_ex > 0 and target.hp <= target.max_hp * 0.10 and not target.state.get('pk_executed'):
+            target.state['pk_executed'] = True
             src_info['state']['pentakill_executes_left'] = left_ex - 1
-            ctx.hit(source, target, target.hp * 2.0, 'true', attack=False, td_bonus=True)
-            # Ghoul / Iron Maiden splash damage to adjacent enemies
-            ghoul_dmg = 140.0 if src_active['DA_Pentakill19'] < 7 else 260.0
-            for e in ctx.nearby(target.pos, 1 - source.side, 1):
-                if e is not target:
-                    ctx.hit(source, e, ghoul_dmg, 'magic', attack=False, td_bonus=True)
+            if target.hp > 0:
+                ctx.hit(source, target, target.hp * 2.0, 'true', attack=False, td_bonus=True)
+                ctx.mark('item_execute', source, target)
+            bp = src_active['DA_Pentakill19']
+            if bp >= 7 and not src_info['state'].get('iron_maiden_spawned'):
+                src_info['state']['iron_maiden_spawned'] = True
+                ctx.spawn_summon(
+                    source.side, 'Nữ Kỵ Sĩ Thép', 'DA_Summon_IronMaiden',
+                    hp=2200.0, ad=145.0, armor=65.0, mr=65.0,
+                    star=2, attack_speed=0.85, role='tank', near_pos=target.pos,
+                )
+            else:
+                ctx.spawn_summon(
+                    source.side, 'Ma Sương', 'DA_Summon_Ghoul',
+                    hp=750.0, ad=85.0, armor=35.0, mr=35.0,
+                    star=1, attack_speed=0.90, role='fighter', near_pos=target.pos,
+                )
 
 
 def on_kill(source, victim, src_info, tgt_info, ctx):
@@ -1037,10 +1069,12 @@ def on_kill(source, victim, src_info, tgt_info, ctx):
         if classicals:
             ally = ctx.lowest_hp_ratio(classicals)
             ctx.heal(ally, ally.max_hp * 0.10)
+            ctx.mark('item_heal', victim, ally)
 
-    # Arcanist Emblem: +10 mana on kill
-    if source.items['DA_Arcanist19_Emblem']:
-        ctx.gain_mana(source, 10.0 * source.items['DA_Arcanist19_Emblem'], ignore_lock=True)
+    # Arcanist Emblem: +10 mana on takedown (killer + Arcanist Emblem holders who participated)
+    for ally in ctx.alive(source.side):
+        if ally.items['DA_Arcanist19_Emblem']:
+            ctx.gain_mana(ally, 10.0 * ally.items['DA_Arcanist19_Emblem'], ignore_lock=True)
 
     # Dr. Mundo Record Label: contracted artist kills give Mundo +25 max HP
     owner_id = source.state.get('mundo_artist_owner')

@@ -389,16 +389,104 @@ class CombatContext:
     def schedule(self, delay, callback):
         self.pending.append((round(self.now + delay, 6), callback))
 
-    def mark(self, kind, source, target=None, radius=0, cells=None):
+    def channel(self, u, duration):
+        """Lock unit attacks & mana gain during a multi-tick channeled cast."""
+        end = round(self.now + duration, 6)
+        u.locked_until = max(u.locked_until, end)
+        u.mana_locked_until = max(u.mana_locked_until, end)
+        u.attack_at = max(u.attack_at, end)
+
+    def has_debuff(self, u):
+        """True if unit currently suffers any S19 debuff (Burn, Wound, Shred, Sunder, Weaken, Chill, Vulnerable)."""
+        now = self.now + EPS
+        return (
+            u.burn_until > now
+            or u.wound_until > now
+            or u.armor_shred_until > now
+            or u.mr_shred_until > now
+            or u.flat_armor_shred > 0.0
+            or u.flat_mr_shred > 0.0
+            or u.weaken_until > now
+            or u.chill_until > now
+            or u.vulnerable_until > now
+        )
+
+    def fire_projectile(self, source, target, on_arrive, *, speed=7.0, intercept=False,
+                        vfx_kind='projectile', radius=0, retarget=True):
+        """Launch a traveling projectile that resolves after hex-distance travel delay."""
+        start_pos = source.pos
+        dest_pos = target.pos if hasattr(target, 'pos') else target
+        dist = max(1, distance(start_pos, dest_pos))
+        delay = max(0.1, round(dist / max(1.0, speed), 2))
+        self.mark(vfx_kind, start_pos, dest_pos, radius=radius, duration=min(0.8, delay + 0.25), side=source.side)
+
+        def _impact(c):
+            if source.hp <= 0:
+                return
+            enemies = c.enemies(source)
+            if not enemies:
+                return
+            t = target if (hasattr(target, 'hp') and target.hp > 0) else None
+            if t is None and retarget:
+                t = c.nearest(dest_pos, enemies, 1)[0]
+            if t is None:
+                return
+            if intercept:
+                t = c.intercept(start_pos, t, enemies)
+            on_arrive(c, t)
+
+        self.schedule(delay, _impact)
+        return delay
+
+    def spawn_summon(self, side, name, api, hp, ad, armor, mr, *,
+                     dr=0.0, star=1, attack_speed=0.75, attack_range=1,
+                     role='tank', no_attack=False, near_pos=None, extra_state=None):
+        """Spawn a real combatable summon Fighter on an open hex."""
+        occupied = {f.pos for f in self.units if f.hp > 0}
+        spawn_pos = None
+        if near_pos is not None:
+            for c in NEIGHBORS.get(near_pos, []):
+                if c not in occupied:
+                    spawn_pos = c
+                    break
+        if spawn_pos is None:
+            row_pref = [4, 5, 6, 7] if side == 0 else [3, 2, 1, 0]
+            col_pref = [3, 2, 4, 1, 5, 0, 6]
+            for r in row_pref:
+                for c in col_pref:
+                    if (c, r) not in occupied:
+                        spawn_pos = (c, r)
+                        break
+                if spawn_pos is not None:
+                    break
+        if spawn_pos is None:
+            return None
+        next_id = max((u.id for u in self.units), default=-1) + 1
+        summon = Fighter(
+            id=next_id, side=side, name=name, api=api, star=star, pos=spawn_pos,
+            max_hp=hp, hp=hp, ad=ad, attack_speed=attack_speed, armor=armor, mr=mr,
+            attack_range=attack_range, mana=0.0, max_mana=0.0, items=Counter(), role=role,
+            base_max_hp=hp, star_base_ad=max(1.0, ad), damage_reduction=dr,
+            base_attack_speed=attack_speed,
+        )
+        summon.state['is_summon'] = True
+        if no_attack:
+            summon.state['no_attack'] = True
+        if extra_state:
+            summon.state.update(extra_state)
+        self.units.append(summon)
+        return summon
+
+    def mark(self, kind, source, target=None, radius=0, cells=None, duration=0.6, side=None):
         if not self.record:
             return
         src_pos = source.pos if hasattr(source, 'pos') else source
-        side = source.side if hasattr(source, 'side') else 0
+        eff_side = side if side is not None else (source.side if hasattr(source, 'side') else 0)
         center = target.pos if hasattr(target, 'pos') else (target or src_pos)
         eff = {
-            'kind': kind, 'side': side,
+            'kind': kind, 'side': eff_side,
             'source': list(src_pos), 'center': list(center),
-            'radius': radius, 'expires': round(self.now + 0.6, 6),
+            'radius': radius, 'expires': round(self.now + duration, 6),
         }
         if cells:
             eff['cells'] = [list(c) for c in cells]
@@ -1124,8 +1212,16 @@ class Season19:
                     target.wound_until = max(target.wound_until, dur)
                     target.burn_source = source
 
+                pre_mit = max(0.0, raw_amount)
                 if target.role == 'tank':
-                    ctx.gain_mana(target, amount * self.a['tank_mana_per_damage'])
+                    m_gain = min(42.5, pre_mit * self.a.get('tank_pre_mana_per_damage', 0.01) + amount * self.a['tank_mana_per_damage'])
+                    ctx.gain_mana(target, m_gain)
+                elif target.role == 'fighter' or target.attack_range <= 2:
+                    m_gain = min(42.5, pre_mit * self.a.get('fighter_pre_mana_per_damage', 0.005) + amount * self.a.get('fighter_mana_per_damage', 0.01))
+                    ctx.gain_mana(target, m_gain)
+                else:
+                    m_gain = min(42.5, pre_mit * self.a.get('other_pre_mana_per_damage', 0.003) + amount * self.a.get('other_mana_per_damage', 0.005))
+                    ctx.gain_mana(target, m_gain)
 
                 items19.on_damage_resolved(source, target, dealt, kind, attack, meta, ctx)
                 if side_traits is not None:

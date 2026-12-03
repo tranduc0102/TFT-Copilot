@@ -81,11 +81,18 @@ class ReplayBoard(QWidget):
         for effect in self.frame.get('effects', []):
             kind = effect['kind']
             color = QColor('#9be8db' if effect['side'] == 0 else '#ffafc4')
-            if kind in ['web', 'confetti', 'item_zap', 'item_execute']:
+            if kind in ['web', 'confetti', 'projectile', 'item_zap', 'item_execute']:
                 a, b = centers[tuple(effect['source'])], centers[tuple(effect['center'])]
                 line_col = QColor('#66d9ff') if kind == 'item_zap' else QColor('#ff4d6d') if kind == 'item_execute' else color
-                painter.setPen(QPen(line_col, 2.5 if kind.startswith('item_') else 2))
+                painter.setPen(QPen(line_col, 2.5 if kind.startswith('item_') or kind == 'projectile' else 2))
                 painter.drawLine(QPointF(*a), QPointF(*b))
+            elif kind in ['chandelier', 'disco_ball', 'sona_wave']:
+                cx, cy = centers[tuple(effect['center'])]
+                ring_col = QColor('#ffd43b') if kind == 'chandelier' else QColor('#e599f7') if kind == 'disco_ball' else QColor('#74c0fc')
+                fill = QColor(ring_col); fill.setAlpha(45)
+                painter.setBrush(fill); painter.setPen(QPen(ring_col, 2.5))
+                rad = size * (1.8 if kind == 'chandelier' else 2.2 if kind == 'sona_wave' else max(0.6, effect.get('radius', 1) * 0.6))
+                painter.drawEllipse(QPointF(cx, cy), rad, rad)
             elif kind in ['item_shield', 'item_stasis', 'item_heal']:
                 cx, cy = centers[tuple(effect['center'])]
                 ring_col = QColor('#5ce88a') if kind == 'item_heal' else QColor('#ffe066') if kind == 'item_stasis' else QColor('#f3d27a')

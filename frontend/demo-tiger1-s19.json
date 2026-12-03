@@ -1,0 +1,29 @@
+{
+  "title": "Demo trận video Tiger1 (4 Cổ Điển + Sona + Vladimir 2★) vs Nhà trên (Rock Thần Tượng + Disco + Zeri/Vayne)",
+  "own": [
+    {"unit": "瑟提", "star": 1, "pos": [0, 1], "items": []},
+    {"unit": "卡特琳娜", "star": 1, "pos": [0, 2], "items": []},
+    {"unit": "锤石", "star": 2, "pos": [0, 3], "items": ["石像鬼石板甲", "石像鬼石板甲", "狂徒铠甲"]},
+    {"unit": "永恩", "star": 2, "pos": [1, 4], "items": ["泰坦的坚决", "死亡之刃"]},
+    {"unit": "奈德丽", "star": 1, "pos": [1, 0], "items": []},
+    {"unit": "弗拉基米尔", "star": 2, "pos": [2, 3], "items": ["虚空之杖", "蓝霸符", "珠光护手"]},
+    {"unit": "斯维因", "star": 2, "pos": [2, 5], "items": []},
+    {"unit": "巴德", "star": 1, "pos": [3, 2], "items": []},
+    {"unit": "娑娜", "star": 1, "pos": [3, 5], "items": ["夜之锋刃", "法师纹章"]},
+    {"unit": "烬", "star": 2, "pos": [3, 6], "items": ["巨人杀手", "无尽之刃", "朔极之矛"]}
+  ],
+  "enemy": [
+    {"unit": "蒙多医生", "star": 2, "pos": [0, 6], "items": []},
+    {"unit": "奥拉夫", "star": 2, "pos": [0, 5], "items": []},
+    {"unit": "派克", "star": 2, "pos": [0, 4], "items": []},
+    {"unit": "卡蜜尔", "star": 2, "pos": [0, 3], "items": []},
+    {"unit": "努努和威朗普", "star": 2, "pos": [0, 2], "items": ["适应性头盔"]},
+    {"unit": "布隆", "star": 2, "pos": [0, 1], "items": ["振奋盔甲", "振奋盔甲", "石像鬼石板甲"]},
+    {"unit": "泽丽", "star": 2, "pos": [1, 0], "items": ["夜之锋刃", "无尽之刃", "正义之手"]},
+    {"unit": "提莫", "star": 1, "pos": [3, 3], "items": []},
+    {"unit": "崔斯特", "star": 2, "pos": [3, 2], "items": ["纳什之牙"]},
+    {"unit": "薇恩", "star": 2, "pos": [3, 1], "items": ["鬼索的狂暴之刃", "无尽之刃", "巨人杀手"]}
+  ],
+  "own_augments": [],
+  "enemy_augments": []
+}
