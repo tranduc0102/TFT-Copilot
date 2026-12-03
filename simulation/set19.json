@@ -1,5 +1,5 @@
 {
-  "model_version": "s19-experimental-4",
+  "model_version": "s19-experimental-5",
   "set": 19,
   "patch": "19.1",
   "live_calibrated": false,
@@ -2424,6 +2424,182 @@
       "stats": {},
       "source_stat_line": "Out-of-combat team size +1",
       "source_description": "你的队伍获得+1最大队伍规模。在携带者阵亡时，有10%几率掉落1金币。充满了某位哲学家的智慧……"
+    },
+    "DA_Pentakill19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_Pentakill19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【五杀乐队】羁绊。"
+    },
+    "DA_Virtuosos19_Emblem": {
+      "stats": {
+        "scaleAP": 10.0
+      },
+      "emblem_trait": "DA_Virtuosos19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【古典乐】羁绊。被其技能命中的敌人会陷入沉醉3秒。陷入【沉醉】的敌人会为【古典乐】弈子提供加成。"
+    },
+    "DA_KDA19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_KDA19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【K/DA】羁绊。"
+    },
+    "DA_Oceansong19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_OceanSong19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【海之歌】羁绊。"
+    },
+    "DA_Heartsteel19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_Heartsteel19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【心之钢】羁绊。【本命】效果：获得每种【心之钢】加成的125%。"
+    },
+    "DA_IonicSpark19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_IonicSpark19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【离子火花】羁绊。"
+    },
+    "DA_IllBeats19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_Illbeats19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【酷炫节拍】羁绊。"
+    },
+    "DA_DemonVision19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_DemonVision19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【摇滚恶魔】羁绊。"
+    },
+    "DA_Hitmaker19_Emblem": {
+      "stats": {
+        "scaleAD": 10.0
+      },
+      "emblem_trait": "DA_Hitmaker19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【音乐制作人】羁绊。变为1个额外的【金曲制作人】。"
+    },
+    "DA_Swiftstriker19_Emblem": {
+      "stats": {
+        "scaleAS": 10.0
+      },
+      "emblem_trait": "DA_Swiftstriker19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【迅击鼓手】羁绊。攻击造成12/12/22/33/42/50额外真实伤害。伤害基于阶段数提升。"
+    },
+    "DA_Arcanist19_Emblem": {
+      "stats": {
+        "scaleAP": 10.0
+      },
+      "emblem_trait": "DA_Arcanist19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【法师】羁绊。在击杀时获得10法力值。"
+    },
+    "TFT_Emblem_CHANGEME": {
+      "stats": {
+        "TFTManaRegen": 1.0
+      },
+      "emblem_trait": "DA_Prodigy19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【天才】羁绊。施放技能时，每消耗10法力值，就会获得1%最大生命值。"
+    },
+    "DA_Bodyguard19_Emblem": {
+      "stats": {
+        "scaleArmor": 20.0
+      },
+      "emblem_trait": "DA_Bodyguard19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【护卫】羁绊。获得相当于20%总护甲的物理加成和相当于20%总魔法抗性的法术加成。"
+    },
+    "DA_Mosher19_Emblem": {
+      "stats": {
+        "scaleCrit": 20.0
+      },
+      "emblem_trait": "DA_Mosher19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【舞者】羁绊。基于敌人的已损失生命值，对其造成至多40%额外伤害。"
+    },
+    "DA_Frontman19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_Frontman19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【主唱】羁绊。攻击造成携带者12%最大生命值的魔法伤害。"
+    },
+    "DA_Renegade19_Emblem": {
+      "stats": {
+        "scaleCrit": 20.0
+      },
+      "emblem_trait": "DA_Renegade19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【非主流】羁绊。暴击有50%几率造成40%额外暴击伤害。"
+    },
+    "DA_Choreographer19_Emblem": {
+      "stats": {
+        "scaleMR": 20.0
+      },
+      "emblem_trait": "DA_Choreographer19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【编舞师】羁绊，并根据其位于前2排还是后2排获得额外加成。前排：提升25%治疗量和护盾值。后排：20%攻击速度和额外移动速度。难以捉摸 - 无法被打造。"
+    },
+    "DA_GlitterBomb19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_GlitterBomb19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【高能流行】羁绊。难以捉摸 - 无法被打造。"
+    },
+    "DA_Jazz19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_Jazz19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【爵士乐】羁绊。难以捉摸 - 无法被打造。"
+    },
+    "DA_Juggernaut19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_Juggernaut19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【主宰】羁绊，以及不可阻挡效果。携带者每拥有1000最大生命值，就会获得5%伤害增幅。难以捉摸 - 无法被打造。"
+    },
+    "DA_Manager19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_Manager19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【经纪人】羁绊。在施放技能时，将携带者消耗法力值的20%提供给位于【聚光灯格】内的友军。难以捉摸 - 无法被打造。"
+    },
+    "DA_TrueDamage19_Emblem": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "emblem_trait": "DA_TrueDamage19",
+      "source_stat_line": "Emblem",
+      "source_description": "携带者获得【真实伤害】羁绊。难以捉摸 - 无法被打造。"
     }
   },
   "assumptions": {
@@ -2437,5 +2613,509 @@
     "tank_mana_per_damage": 0.01,
     "mana_lock_seconds": 1.0,
     "overtime_start_seconds": 30.0
+  },
+  "traits": {
+    "DA_MissFortune19_UniqueTrait": {
+      "name": "8比特音乐",
+      "display": "8-Bit",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Arcanist19": {
+      "name": "法师",
+      "display": "Pháp Sư",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_OceanSong19": {
+      "name": "海之歌",
+      "display": "Beach Pop",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Rell19_UniqueTrait": {
+      "name": "节奏大师",
+      "display": "Phối Nhịp",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Bodyguard19": {
+      "name": "护卫",
+      "display": "Vệ Sĩ",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Rakan19_UniqueTrait": {
+      "name": "幻翎BOYS",
+      "display": "Boy Band",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Choreographer19": {
+      "name": "编舞师",
+      "display": "Biên Đạo",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Virtuosos19": {
+      "name": "古典乐",
+      "display": "Cổ Điển",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Collab19": {
+      "name": "合奏",
+      "display": "Collab",
+      "thresholds": [
+        3,
+        5
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Malzahar19_UniqueTrait": {
+      "name": "作曲家",
+      "display": "Nhạc Sĩ",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Alistar19_UniqueTrait": {
+      "name": "乡村音乐",
+      "display": "Đồng Quê",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Nunu19_UniqueTrait": {
+      "name": "迪斯科",
+      "display": "Disco",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_EDM19": {
+      "name": "电子舞曲",
+      "display": "EDM",
+      "thresholds": [
+        2
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Amumu19_UniqueTrait": {
+      "name": "EMO",
+      "display": "Emo",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Encore19": {
+      "name": "安可",
+      "display": "Encore",
+      "thresholds": [
+        2,
+        4
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Akali_TrueDamage19_UniqueTrait": {
+      "name": "说唱女王",
+      "display": "Freestyle",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Frontman19": {
+      "name": "主唱",
+      "display": "Hát Chính",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Zeri19_UniqueTrait": {
+      "name": "哥特",
+      "display": "Goth",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Heavenscale19": {
+      "name": "国风",
+      "display": "Cổ Phong",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Heartsteel19": {
+      "name": "心之钢",
+      "display": "Trái Tim Sắt Đá",
+      "thresholds": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Hitmaker19": {
+      "name": "音乐制作人",
+      "display": "Hitmaker",
+      "thresholds": [
+        2,
+        4
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Teemo19_UniqueTrait": {
+      "name": "气氛大王",
+      "display": "Khuấy Động",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_GlitterBomb19": {
+      "name": "高能流行",
+      "display": "Hyperpop",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Illbeats19": {
+      "name": "酷炫节拍",
+      "display": "Illbeats",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Seraphine19_IndieTrait": {
+      "name": "独立音乐人",
+      "display": "Indie",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Seraphine19_RisingStarTrait": {
+      "name": "明日新星",
+      "display": "Tân Binh",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Seraphine19_SuperstarTrait": {
+      "name": "超级巨星",
+      "display": "Siêu Sao",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_IonicSpark19": {
+      "name": "离子火花",
+      "display": "Nỏ Sét",
+      "thresholds": [
+        3,
+        5,
+        7,
+        10
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Jazz19": {
+      "name": "爵士乐",
+      "display": "Jazz",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Juggernaut19": {
+      "name": "主宰",
+      "display": "Dũng Sĩ",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_KDA19": {
+      "name": "K/DA",
+      "display": "K/DA",
+      "thresholds": [
+        3,
+        5,
+        7,
+        10,
+        13,
+        15,
+        21
+      ],
+      "unique": false,
+      "count_mode": "stars"
+    },
+    "DA_Manager19": {
+      "name": "经纪人",
+      "display": "Quản Lý",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Nidalee19_UniqueTrait": {
+      "name": "马里亚奇",
+      "display": "Mariachi",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Gwen19_UniqueTrait": {
+      "name": "灵罗吉他",
+      "display": "Du Dương",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_BaronNashor19_UniqueTrait": {
+      "name": "一只怪乐团",
+      "display": "Quái Vật Solo",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Pentakill19": {
+      "name": "五杀乐队",
+      "display": "Pentakill",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Prodigy19": {
+      "name": "天才",
+      "display": "Phi Thường",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Sona19_UniqueTrait": {
+      "name": "音乐总监",
+      "display": "Nhà Sản Xuất",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_RnB19": {
+      "name": "R&B",
+      "display": "R&B",
+      "thresholds": [
+        1,
+        2
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_DrMundo19_UniqueTrait": {
+      "name": "唱片大亨",
+      "display": "Hãng Đĩa",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Renegade19": {
+      "name": "非主流",
+      "display": "Ngoại Đạo",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_DemonVision19": {
+      "name": "摇滚恶魔",
+      "display": "Rock",
+      "thresholds": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Mosher19": {
+      "name": "舞者",
+      "display": "Đồ Tể",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Swiftstriker19": {
+      "name": "迅击鼓手",
+      "display": "Tốc Kích",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Garen19_UniqueTrait": {
+      "name": "合成器浪潮",
+      "display": "Synthwave",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_TwistedFate19_UniqueTrait": {
+      "name": "探戈",
+      "display": "Tango",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    },
+    "DA_Trickshot19": {
+      "name": "花式射手",
+      "display": "Xạ Thuật Sư",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_TrueDamage19": {
+      "name": "真实伤害",
+      "display": "True Damage",
+      "thresholds": [
+        3,
+        5
+      ],
+      "unique": false,
+      "count_mode": "units"
+    },
+    "DA_Janna19_UniqueTrait": {
+      "name": "乐风仙子",
+      "display": "Ân Phong",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "count_mode": "units"
+    }
   }
 }

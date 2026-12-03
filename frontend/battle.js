@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 let catalog, result = null, playing = null;
 const portraits = new Map();
 const itemPictures = new Map();
-let championData = new Map(), itemData = new Map();
+let championData = new Map(), itemData = new Map(), traitData = new Map();
 function picture(cache, api, url) {
   if (!cache.has(api) && url) {
     const image = new Image();
@@ -115,8 +115,54 @@ function buildStatBar(unit) {
   }
   return bar;
 }
+function computeBoardTraits(side) {
+  const counts = new Map();
+  const unitTraits = boards[side].map(unit => {
+    const champ = catalog.champions.find(c => c.name === unit.unit);
+    const set = new Set(champ?.traits || []);
+    for (const itemName of unit.items || []) {
+      const it = catalog.items.find(i => i.name === itemName);
+      if (it?.emblem_trait) set.add(it.emblem_trait);
+    }
+    return {unit, champ, set};
+  });
+  for (const row of unitTraits) {
+    for (const api of row.set) {
+      const inc = api === 'DA_KDA19' ? (row.unit.star || 1) : 1;
+      counts.set(api, (counts.get(api) || 0) + inc);
+    }
+  }
+  const rows = [];
+  for (const [api, count] of counts.entries()) {
+    const meta = traitData.get(api);
+    if (!meta) continue;
+    let active = 0;
+    for (const t of meta.thresholds) if (count >= t) active = t;
+    rows.push({...meta, count, active});
+  }
+  rows.sort((a, b) => (b.active > 0) - (a.active > 0) || (a.unique - b.unique) || (b.active - a.active) || (b.count - a.count) || a.display.localeCompare(b.display));
+  return rows;
+}
+function renderTraits(side) {
+  const box = $(side + '-traits');
+  if (!box) return;
+  box.replaceChildren();
+  const rows = computeBoardTraits(side);
+  if (!rows.length) return;
+  const activeMode = $('mode').value === 'skills';
+  for (const r of rows) {
+    const nextBp = r.thresholds.find(t => t > r.count) || r.thresholds[r.thresholds.length - 1];
+    const unitSuffix = r.count_mode === 'stars' ? '★' : '';
+    const el = document.createElement('span');
+    el.className = 'trait-pill' + (activeMode && r.active > 0 ? (r.unique ? ' active unique' : ' active') : '');
+    el.textContent = r.active > 0 ? `${r.display} · ${r.count}${unitSuffix}/${r.active}` : `${r.display} · ${r.count}${unitSuffix}/${nextBp}`;
+    el.title = r.desc || r.display;
+    box.append(el);
+  }
+}
 function render(side) {
   const box = $(side); box.replaceChildren();
+  renderTraits(side);
   boards[side].forEach((unit, index) => {
     const row = document.createElement('div'); row.className = 'unit';
     const champion = catalog.champions.find(c => c.name === unit.unit);
@@ -215,6 +261,26 @@ function showReport() {
   $('outcomes').textContent = `${result.own_wins} thắng · ${result.enemy_wins} thua · ${result.draws} hòa · ${result.unresolved} chưa phân định / ${result.trials} lượt. Chưa phải xác suất thắng trận thật.`;
   $('timing').textContent = `Giao tranh TB: ${result.mean_combat_seconds.toFixed(1)}s · CPU: ${result.compute_seconds.toFixed(2)}s · Seed: ${result.seed} · 0 lượt gọi LLM`;
   $('interval').textContent = result.model_sampling_interval_95 ? `Khoảng lấy mẫu 95%: ${result.model_sampling_interval_95.map(v => v.toFixed(1)).join('–')}%. Chỉ đo nhiễu của mô hình, không đo độ chính xác với game.` : '';
+  const rt = $('report-traits');
+  if (rt) {
+    rt.replaceChildren();
+    for (const [key, label] of [['own', 'Tộc/hệ tôi:'], ['enemy', 'Tộc/hệ địch:']]) {
+      const activeList = (result.traits?.[key] || []).filter(t => t.active > 0);
+      const wrap = document.createElement('div');
+      const strong = document.createElement('strong'); strong.textContent = label; wrap.append(strong);
+      if (!activeList.length) {
+        const none = document.createElement('span'); none.className = 'dim'; none.textContent = 'Không kích hoạt'; wrap.append(none);
+      } else {
+        for (const t of activeList) {
+          const el = document.createElement('span');
+          el.className = 'trait-pill active' + (t.unique ? ' unique' : '');
+          el.textContent = `${t.display} (${t.count}${t.count_mode === 'stars' ? '★' : ''}/${t.active})`;
+          wrap.append(el);
+        }
+      }
+      rt.append(wrap);
+    }
+  }
   $('metrics').replaceChildren();
   for (const unit of result.units) {
     const row = document.createElement('tr');
@@ -227,6 +293,7 @@ function showReport() {
       b.className = 'bonus-val';
       const detail = [];
       if (Math.round(unit.item_bonus_hp || 0) > 0) detail.push(`đồ +${Math.round(unit.item_bonus_hp)}`);
+      if (Math.round(unit.trait_bonus_hp || 0) > 0) detail.push(`tộc/hệ +${Math.round(unit.trait_bonus_hp)}`);
       if (Math.round(unit.skill_bonus_hp || 0) > 0) detail.push(`chiêu/NT +${Math.round(unit.skill_bonus_hp)}`);
       b.textContent = ` (+${bonusHp}${detail.length ? ': ' + detail.join(', ') : ''})`;
       hpCell.append(b);
@@ -317,6 +384,7 @@ function renderFrameUnits(frame) {
       const meta = document.createElement('div'); meta.className = 'frame-meta';
       const details = [`Gốc: ${Math.round(unit.base_max_hp || unit.max_hp)}`];
       if (Math.round(unit.item_bonus_hp || 0) > 0) details.push(`Đồ: +${Math.round(unit.item_bonus_hp)} máu`);
+      if (Math.round(unit.trait_bonus_hp || 0) > 0) details.push(`Tộc/hệ: +${Math.round(unit.trait_bonus_hp)} máu`);
       if (Math.round(unit.skill_bonus_hp || 0) > 0) details.push(`Kỹ năng/NT: +${Math.round(unit.skill_bonus_hp)} máu`);
       if (Math.round(unit.shield || 0) > 0) details.push(`Lá chắn: +${Math.round(unit.shield)}`);
       if (Math.round(unit.healing || 0) > 0) details.push(`Đã hồi: +${Math.round(unit.healing)}`);
@@ -331,10 +399,10 @@ function renderFrameUnits(frame) {
 function draw() {
   if (!result) return;
   const frame = result.replay[Number($('timeline').value)], ctx = $('board').getContext('2d');
-  const W = 820, H = 580;
+  const W = 840, H = 620;
   ctx.clearRect(0, 0, W, H);
   $('clock').textContent = frame.time.toFixed(1) + 's';
-  const center = (c, r) => [72 + (c + (r % 2) * 0.5) * 96, 46 + r * 69];
+  const center = (c, r) => [76 + (c + (r % 2) * 0.5) * 98, 48 + r * 74];
   const drawHex = (x, y, rad) => {
     ctx.beginPath();
     for (let n = 0; n < 6; n++) {
@@ -455,10 +523,11 @@ async function init() {
     if (!response.ok) throw Error(catalog.detail);
     championData = new Map(catalog.champions.map(c => [c.apiName, c]));
     itemData = new Map(catalog.items.map(i => [i.apiName, i]));
-    const counts = catalog.counts || {champions: catalog.champions.length, skills: supported().length, passives_total: 0, passives_implemented: 0, items: catalog.items.length};
-    $('version').textContent = `S19 · snapshot ${catalog.patch} · ${catalog.model_version} · ${counts.skills}/${counts.champions} kỹ năng (${counts.passives_implemented}/${counts.passives_total} nội tại)`;
+    traitData = new Map((catalog.traits || []).map(t => [t.apiName, t]));
+    const counts = catalog.counts || {champions: catalog.champions.length, skills: supported().length, passives_total: 0, passives_implemented: 0, traits: traitData.size, items: catalog.items.length};
+    $('version').textContent = `S19 · snapshot ${catalog.patch} · ${catalog.model_version} · ${counts.skills}/${counts.champions} kỹ năng (${counts.passives_implemented}/${counts.passives_total} nội tại) · ${counts.traits}/49 tộc/hệ · ${counts.items}/140 đồ`;
     const skillOpt = $('mode').querySelector('option[value="skills"]');
-    if (skillOpt) skillOpt.textContent = `Kỹ năng & nội tại thử nghiệm • ${counts.skills}/${counts.champions} tướng`;
+    if (skillOpt) skillOpt.textContent = `Kỹ năng, nội tại & ${counts.traits} tộc/hệ • ${counts.skills} tướng`;
     $('controls').disabled = false;
     $('sample').onclick = loadSample; $('import').onclick = importMain;
     $('add-own').onclick = () => add('own'); $('add-enemy').onclick = () => add('enemy');

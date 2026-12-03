@@ -196,8 +196,8 @@ class Season19CombatTests(unittest.TestCase):
         self.assertGreater(smeech['units'][0]['shielding'], 0)
         baron = self.engine.simulate(board('Baron Nashor', star=2), board('Taric', star=3, pos=[0, 3]) + board('Lillia', star=3, pos=[0, 4]), trials=1, seed=1901)
         self.assertEqual(baron['own_wins'], 1)
-        # All 49 standard items (10 components + 39 craftable) run cleanly
-        self.assertEqual(len(self.engine.rules['items']), 49)
+        # All 71 supported items (10 components + 39 craftable + 22 emblems) run cleanly
+        self.assertEqual(len(self.engine.rules['items']), 71)
         for item_api in self.engine.rules['items']:
             res = self.engine.simulate(board('Taric', star=2, items=[item_api]), board('Lillia', star=2), trials=1, seed=1901)
             self.assertGreater(res['units'][0]['damage'] + res['units'][0]['shielding'], 0, item_api)
@@ -205,6 +205,63 @@ class Season19CombatTests(unittest.TestCase):
         tank = self.engine.fighter(self.engine.prepare(board('Taric', star=1, items=['DA_SunfireCape', 'DA_ProtectorsVow']), 0, 'skills')[0], 0)
         self.assertAlmostEqual(tank.max_hp, (700 + 150) * 1.08)
         self.assertAlmostEqual(tank.start_mana, 50.0)
+
+    def test_traits_emblems_and_trait_bonus_hp(self):
+        # 1. Frontman (2) + Heartsteel (3) activates both traits and grants trait_bonus_hp
+        res = self.engine.simulate(
+            board('Sett', star=2, pos=[0, 2], items=['DA_WarmogsArmor'])
+            + board('Kayn', star=2, pos=[0, 3])
+            + board('Ezreal', star=2, pos=[3, 3])
+            + board('Elise', star=2, pos=[0, 4]),
+            board('Lillia', star=2, pos=[0, 2], items=['DA_WarmogsArmor'])
+            + board('Neeko', star=2, pos=[3, 2], items=['DA_SpearOfShojin'])
+            + board('Gragas', star=2, pos=[0, 3])
+            + board("Kai'Sa", star=2, pos=[3, 4]),
+            trials=3, seed=1901,
+        )
+        own_active = {t['apiName']: t['active'] for t in res['traits']['own'] if t['active']}
+        enemy_active = {t['apiName']: t['active'] for t in res['traits']['enemy'] if t['active']}
+        self.assertEqual(own_active['DA_Heartsteel19'], 3)
+        self.assertEqual(own_active['DA_Frontman19'], 2)
+        # K/DA counts total star levels: 4 x 2* = 8 stars -> breakpoint 7
+        self.assertEqual(enemy_active['DA_KDA19'], 7)
+        sett = next(u for u in res['units'] if u['apiName'] == 'DA_Sett19')
+        self.assertGreater(sett['trait_bonus_hp'], 200)
+        self.assertGreater(sett['item_bonus_hp'], 800)
+        self.assertGreater(sett['skill_bonus_hp'], 500)
+        # K/DA (5+) Drum Go Dum gives shields to all K/DA units
+        for u in res['units']:
+            if u['side'] == 1:
+                self.assertGreater(u['shielding'], 0, u['apiName'])
+        # Replay frames also carry trait_bonus_hp
+        frame_sett = next(u for u in res['replay'][0]['units'] if u['apiName'] == 'DA_Sett19')
+        self.assertGreater(frame_sett['trait_bonus_hp'], 0)
+        # 2. Emblem activates a trait breakpoint (Frontman Emblem + Elise -> Frontman 2)
+        emb_res = self.engine.simulate(
+            board('Elise', star=2, pos=[0, 3]) + board('Taric', star=2, pos=[0, 4], items=['DA_Frontman19_Emblem']),
+            board('Lillia', star=2, pos=[0, 3]),
+            trials=1, seed=1901,
+        )
+        emb_active = {t['apiName']: t['active'] for t in emb_res['traits']['own'] if t['active']}
+        self.assertEqual(emb_active['DA_Frontman19'], 2)
+        # 3. R&B (2) Mel + Rell activates soul link (Rell takes redirected dmg & heals)
+        rnb = self.engine.simulate(
+            board('Mel', star=2, pos=[3, 3]) + board('Rell', star=2, pos=[0, 3]),
+            board('Ziggs', star=2, pos=[3, 3]) + board('Taric', star=2, pos=[0, 3]),
+            trials=1, seed=1901,
+        )
+        self.assertEqual({t['apiName']: t['active'] for t in rnb['traits']['own'] if t['active']}['DA_RnB19'], 2)
+        rell = next(u for u in rnb['units'] if u['apiName'] == 'DA_Rell19')
+        self.assertGreater(rell['healing'], 0)
+        # 4. Sona (Producer) adopts her team's band trait (e.g. K/DA)
+        sona_res = self.engine.simulate(
+            board('Sona', star=2, pos=[3, 3]) + board('Neeko', star=2, pos=[3, 2]),
+            board('Taric', star=2, pos=[0, 3]),
+            trials=1, seed=1901,
+        )
+        sona_traits = {t['apiName']: t for t in sona_res['traits']['own']}
+        self.assertEqual(sona_traits['DA_KDA19']['count'], 4)  # 2* Neeko + 2* Sona = 4 stars -> K/DA (3)
+        self.assertEqual(sona_traits['DA_KDA19']['active'], 3)
 
 
 class SimulationApiTests(unittest.TestCase):
@@ -215,8 +272,10 @@ class SimulationApiTests(unittest.TestCase):
             self.assertEqual(client.get('/battle').status_code, 200)
             catalog = client.get('/api/simulation/catalog').json()
             self.assertEqual(len(catalog['champions']), 94)
-            self.assertEqual(len(catalog['items']), 49)
+            self.assertEqual(len(catalog['items']), 71)
+            self.assertEqual(len(catalog['traits']), 49)
             self.assertEqual(catalog['counts']['skills'], 94)
+            self.assertEqual(catalog['counts']['traits'], 49)
             self.assertEqual(catalog['counts']['passives_implemented'], 33)
             self.assertEqual(catalog['counts']['passives_total'], 33)
             self.assertTrue(all(c['stats']['hp'] > 0 for c in catalog['champions']))

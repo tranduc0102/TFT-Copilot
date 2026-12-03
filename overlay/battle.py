@@ -191,9 +191,10 @@ class BattlePanel(QWidget):
         self.result = None
         self.frames = []
         skill_count = len(Season19().rules['skills'])
+        trait_count = len(Season19().rules.get('traits', {}))
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 8, 0, 0)
-        note = QLabel('S19 • mô hình thử nghiệm chạy CPU, 0 token. Chưa tính tộc/hệ, lõi hoặc nâng cấp trong trận. % thuộc mô hình, chưa xác nhận bằng trận thật.')
+        note = QLabel('S19 • mô hình thử nghiệm chạy CPU, 0 token (đủ 94 tướng, 33 nội tại, 49 tộc/hệ và 71 đồ/Ấn). Chưa tính lõi/Tạo Tác/Ánh Sáng. % thuộc mô hình, chưa xác nhận bằng trận thật.')
         note.setWordWrap(True)
         layout.addWidget(note)
         self.pages = QTabWidget()
@@ -241,7 +242,7 @@ class BattlePanel(QWidget):
         layout.addLayout(actions)
         controls = QHBoxLayout()
         self.mode = QComboBox()
-        self.mode.addItem(f'Kỹ năng & nội tại • {skill_count}/94 tướng', 'skills')
+        self.mode.addItem(f'Kỹ năng, nội tại & {trait_count} tộc/hệ • {skill_count}/94 tướng', 'skills')
         self.mode.addItem('Chỉ đánh thường • 94 tướng', 'basic')
         self.mode.currentIndexChanged.connect(self.invalidate)
         controls.addWidget(self.mode, 1)
@@ -365,8 +366,13 @@ class BattlePanel(QWidget):
         parts = [
             f'<h2>Tôi thắng trong mô hình: {rate}</h2>',
             f"<p>{result['own_wins']} thắng · {result['enemy_wins']} thua · {result['draws']} hòa · {result['unresolved']} chưa phân định / {result['trials']} lượt</p>",
-            '<p><b>Chưa phải xác suất thắng trận thật.</b> Tộc/hệ, lõi và cơ chế chưa hỗ trợ không được tính.</p>',
+            '<p><b>Chưa phải xác suất thắng trận thật.</b> Đã áp dụng kỹ năng/nội tại/tộc-hệ thử nghiệm; lõi và cơ chế chưa hỗ trợ không được tính.</p>',
         ]
+        for key, label in [('own', 'Tộc/hệ tôi'), ('enemy', 'Tộc/hệ địch')]:
+            active_t = [t for t in result.get('traits', {}).get(key, []) if t.get('active', 0) > 0]
+            if active_t:
+                txt = ', '.join(f"{t['display']} ({t['count']}{'★' if t.get('count_mode')=='stars' else ''}/{t['active']})" for t in active_t)
+                parts.append(f'<p><b>{label}:</b> {esc(txt)}</p>')
         interval = result['model_sampling_interval_95']
         if interval:
             parts.append(f'<p>Khoảng lấy mẫu 95%: {interval[0]:.1f}–{interval[1]:.1f}%. Chỉ đo nhiễu của mô hình, không đo độ chính xác với game.</p>')
@@ -420,6 +426,8 @@ class BattlePanel(QWidget):
             bonus_parts = []
             if round(u.get('item_bonus_hp', 0)) > 0:
                 bonus_parts.append(f"đồ +{round(u['item_bonus_hp'])}")
+            if round(u.get('trait_bonus_hp', 0)) > 0:
+                bonus_parts.append(f"tộc/hệ +{round(u['trait_bonus_hp'])}")
             if round(u.get('skill_bonus_hp', 0)) > 0:
                 bonus_parts.append(f"chiêu/NT +{round(u['skill_bonus_hp'])}")
             bonus_str = f" <span style='color:#7ef2a1'>(+{bonus}: {', '.join(bonus_parts)})</span>" if bonus > 0 else ''

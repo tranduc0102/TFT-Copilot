@@ -147,6 +147,7 @@ class Fighter:
     role: str
     base_max_hp: float = 0.0
     item_bonus_hp: float = 0.0
+    trait_bonus_hp: float = 0.0
     passive_bonus_hp: float = 0.0
     skill_bonus_hp: float = 0.0
     star_base_ad: float = 1.0
@@ -343,8 +344,9 @@ class CombatContext:
     def heal(self, f, amount):
         if f.hp <= 0 or amount <= 0:
             return
-        if f.items['DA_Crownguard']:
-            amount *= (1.0 + 0.20 * f.items['DA_Crownguard'])
+        hs_amp = 0.20 * f.items['DA_Crownguard'] + f.state.get('heal_shield_amp', 0.0)
+        if hs_amp > 0:
+            amount *= (1.0 + hs_amp)
         if self.now + EPS < f.wound_until:
             amount *= 0.67
         if self.now + EPS >= self.engine.a.get('overtime_start_seconds', 30.0):
@@ -366,8 +368,9 @@ class CombatContext:
     def shield(self, f, amount, duration, owner):
         if amount <= 0:
             return
-        if f.items['DA_Crownguard']:
-            amount *= (1.0 + 0.20 * f.items['DA_Crownguard'])
+        hs_amp = 0.20 * f.items['DA_Crownguard'] + f.state.get('heal_shield_amp', 0.0)
+        if hs_amp > 0:
+            amount *= (1.0 + hs_amp)
         if self.now + EPS >= self.engine.a.get('overtime_start_seconds', 30.0):
             amount *= 0.5
         f.shields.append([amount, round(self.now + duration, 6)])
@@ -529,6 +532,9 @@ class Season19:
         if type(max_seconds) not in (int, float) or not math.isfinite(max_seconds) or not 1 <= max_seconds <= 120:
             raise ValueError('Giới hạn giao tranh cần 1–120 giây.')
         prepared = self.prepare(own, 0, mode) + self.prepare(enemy, 1, mode)
+        from simulation import traits19
+        sample_units = [self.fighter(entry, i, mode=mode) for i, entry in enumerate(prepared)]
+        trait_summary = traits19.compute_traits(self, sample_units) if mode == 'skills' else {0: {'list': []}, 1: {'list': []}}
         totals, wins, draws, unresolved, elapsed_total = {}, [0, 0], 0, 0, 0
         replay = None
         started = time.perf_counter()
@@ -556,13 +562,14 @@ class Season19:
                     'item_bonus_hp': round(f.item_bonus_hp, 1),
                     'start_mana': round(f.start_mana, 1),
                     'max_mana': f.max_mana,
-                    'max_hp': 0.0, 'bonus_hp': 0.0, 'skill_bonus_hp': 0.0,
+                    'max_hp': 0.0, 'bonus_hp': 0.0, 'trait_bonus_hp': 0.0, 'skill_bonus_hp': 0.0,
                     'damage': 0.0, 'healing': 0.0, 'shielding': 0.0,
                     'attacks': 0.0, 'casts': 0.0, 'remaining_hp': 0.0,
                 })
                 for key, value in [
                     ('max_hp', f.max_hp),
                     ('bonus_hp', f.max_hp - f.base_max_hp),
+                    ('trait_bonus_hp', f.trait_bonus_hp),
                     ('skill_bonus_hp', f.passive_bonus_hp + f.skill_bonus_hp + sum(a for a, _ in f.temp_hp_buffs)),
                     ('damage', f.damage), ('healing', f.healing), ('shielding', f.shielding),
                     ('attacks', f.attacks), ('casts', f.casts), ('remaining_hp', f.hp),
@@ -585,6 +592,7 @@ class Season19:
             'model_sampling_interval_95': interval,
             'live_win_probability': None, 'live_calibrated': False, 'runtime_llm_calls': 0,
             'mean_combat_seconds': elapsed_total / trials, 'compute_seconds': time.perf_counter() - started,
+            'traits': {'own': trait_summary[0]['list'], 'enemy': trait_summary[1]['list']},
             'units': list(totals.values()), 'replay': replay,
             'limitations': self.limitations(mode), 'assumptions': self.a.copy(),
             'input': {'own': own, 'enemy': enemy}, 'catalog_sha256': self.rules['catalog_sha256'],
@@ -593,19 +601,23 @@ class Season19:
     def limitations(self, mode):
         n_skills = len(self.rules['skills'])
         n_items = len(self.rules['items'])
+        n_traits = len(self.rules.get('traits', {}))
         return [
-            ('Chỉ đánh thường; toàn bộ kỹ năng và nội tại tướng bị tắt.' if mode == 'basic' else
-             f'Đủ {n_skills}/94 tướng có kỹ năng & nội tại thử nghiệm (gồm toàn bộ 33/33 tướng có nội tại) và {n_items}/140 trang bị (đủ 10 mảnh + 39 đồ ghép cơ bản); timing, đường đạn và hình nón được đơn giản hóa trên lưới hex.'),
-            'Chưa tính hiệu ứng tộc/hệ (kể cả nâng cấp Heartsteel/EDM/Hyperpop/Cổ Điển/Producer), lõi, mở khóa, ấn/tạo tác/ánh sáng hoặc sức mạnh tích lũy từ vòng trước.',
+            ('Chỉ đánh thường; toàn bộ kỹ năng, nội tại và tộc/hệ bị tắt.' if mode == 'basic' else
+             f'Đủ {n_skills}/94 tướng (33/33 nội tại), {n_traits}/49 tộc/hệ (gồm nâng cấp Heartsteel Bias, EDM, K/DA theo tổng sao, R&B, Rock, Pentakill, True Damage, Cổ Điển…) và {n_items}/140 trang bị (10 mảnh + 39 đồ ghép + 22 Ấn); timing và đường đạn được đơn giản hóa trên lưới hex.'),
+            'Chưa tính 357 lõi công nghệ, 69 trang bị đặc biệt (Tạo Tác/Ánh Sáng), mở khóa ngoài trận hoặc sức mạnh tích lũy từ vòng trước.',
             'Mana nhận khi bị đánh, nhịp di chuyển, khóa mana/tung chiêu, chí mạng, tăng chỉ số theo sao và bù giờ (từ giây 30) dùng tham số mô hình chưa hiệu chuẩn S19.',
             'Mô hình chọn địch gần nhất, va chạm ô và BFS; chưa áp dụng ưu tiên mục tiêu theo vai trò hay đạn bay liên tục.',
             'Hết thời gian tối đa được tính chưa phân định. % chỉ thuộc mô hình, chưa được đối chiếu trận thật.',
         ]
 
-    def _effective_as(self, u, now):
+    def _effective_as(self, u, now, trait_info=None):
         rage = 0.07 * int(now) * u.items['DA_GuinsoosRageblade']
         temp_as = sum(val for val, exp in u.temp_as if exp > now + EPS)
         extra = u.bonus_as + temp_as
+        if trait_info is not None:
+            from simulation import traits19
+            extra += traits19.dynamic_as_bonus(u, trait_info)
         if now + EPS >= self.a.get('overtime_start_seconds', 30.0):
             extra += 1.0
         if u.state.get('ashe_empowered', 0) > 0:
@@ -622,8 +634,8 @@ class Season19:
         return min(5.0, max(0.2, speed))
 
     @staticmethod
-    def _effective_dr(u, now):
-        mult = 1.0 - u.damage_reduction
+    def _effective_dr(u, now, extra_dr=0.0):
+        mult = (1.0 - u.damage_reduction) * (1.0 - extra_dr)
         if u.items['DA_SteadfastHeart']:
             sh_dr = 0.15 if u.hp > u.max_hp * 0.50 else 0.05
             mult *= (1.0 - sh_dr) ** u.items['DA_SteadfastHeart']
@@ -666,6 +678,9 @@ class Season19:
             if u.items['DA_Evenshroud']:
                 u.state['evenshroud_until'] = 15.0
 
+        from simulation import traits19
+        side_traits = traits19.compute_traits(self, units) if mode == 'skills' else None
+
         if mode == 'skills':
             start_order = units[:]
             rng.shuffle(start_order)
@@ -673,6 +688,8 @@ class Season19:
                 h = self.handlers.get(u.api, {})
                 if 'on_start' in h:
                     h['on_start'](u, ctx)
+            for side in (0, 1):
+                traits19.on_combat_start([u for u in units if u.side == side], side_traits[side], ctx)
 
         def _tick_titan(unit):
             cnt = unit.items['DA_TitansResolve']
@@ -766,6 +783,10 @@ class Season19:
                         if 'on_second' in h:
                             h['on_second'](u, ctx)
 
+            if tick and tick % 10 == 0 and mode == 'skills' and side_traits is not None:
+                for side in (0, 1):
+                    traits19.on_second([u for u in units if u.side == side], side_traits[side], ctx)
+
             living = ctx.alive()
             teams = {u.side for u in living}
             if len(teams) < 2:
@@ -813,12 +834,14 @@ class Season19:
                             ctx.hit(e, u, spent_mana * 1.5 * e.items['DA_IonicSpark'])
                     if 'on_cast' in h:
                         h['on_cast'](u, target, ctx)
+                    if side_traits is not None:
+                        traits19.on_cast(u, target, spent_mana, side_traits[u.side], ctx)
                     continue
 
                 # Basic attack (or attack-replacing passive)
                 if now + EPS >= u.attack_at:
                     u.attacks += 1
-                    eff_as = self._effective_as(u, now)
+                    eff_as = self._effective_as(u, now, side_traits[u.side] if side_traits else None)
                     u.attack_at = round(now + 1.0 / eff_as, 6)
                     _tick_titan(u)
                     if u.items['DA_KrakensFury']:
@@ -846,6 +869,8 @@ class Season19:
                         ctx.hit(lulu_buff[0], target, lulu_buff[1])
                     if 'after_attack' in h:
                         h['after_attack'](u, target, crit, ctx)
+                    if side_traits is not None:
+                        traits19.on_attack(u, target, crit, side_traits[u.side], ctx)
 
             # Resolve scheduled callbacks
             future = []
@@ -866,8 +891,10 @@ class Season19:
                     th = self.handlers.get(target.api, {})
                     if 'on_damage_taken' in th:
                         amount = th['on_damage_taken'](target, source, amount, kind, ctx)
-                if not attack and kind != 'true' and (source.items['DA_JeweledGauntlet'] + source.items['DA_InfinityEdge']) and rng.random() < source.crit:
+                has_precision = (source.items['DA_JeweledGauntlet'] + source.items['DA_InfinityEdge']) > 0 or source.state.get('trait_precision')
+                if not attack and kind != 'true' and has_precision and rng.random() < source.crit:
                     amount *= source.crit_multiplier
+                    meta = {**meta, 'is_crit': True}
                     if source.items['DA_StrikersFlail']:
                         fl = [t for t in source.state.get('flail_stacks', []) if t > now + EPS]
                         fl.append(round(now + 5.0, 6))
@@ -875,7 +902,8 @@ class Season19:
                 flail_amp = 0.05 * len([t for t in source.state.get('flail_stacks', []) if t > now + EPS]) * source.items['DA_StrikersFlail']
                 gs_amp = 0.15 * source.items['DA_GiantSlayer'] if target.role == 'tank' else 0.0
                 hoj_dmg_bonus = 1.0 + (0.18 * source.items['DA_HandOfJustice'] if source.hp > source.max_hp * 0.50 else 0.0)
-                amp = (1.0 if source.weaken_until <= now + EPS else 0.9) * (1.0 + source.dmg_amp + flail_amp + gs_amp) * hoj_dmg_bonus
+                trait_dmg_mult = traits19.damage_multiplier(source, target, kind, attack, meta, side_traits[source.side], side_traits[target.side], ctx) if side_traits else 1.0
+                amp = (1.0 if source.weaken_until <= now + EPS else 0.9) * (1.0 + source.dmg_amp + flail_amp + gs_amp) * hoj_dmg_bonus * trait_dmg_mult
                 vuln = 1.10 if target.vulnerable_until > now + EPS else 1.0
                 if source.items['DA_LastWhisper']:
                     target.armor_shred_until = max(target.armor_shred_until, round(now + 3.0, 6))
@@ -892,21 +920,37 @@ class Season19:
                     target.wound_until = max(target.wound_until, dur)
                     target.burn_source = source
                 ev_res = 15.0 * target.items['DA_Evenshroud'] if now + EPS < target.state.get('evenshroud_until', 0.0) else 0.0
+                tgt_living = [e for e in living if e.side == target.side and e.hp > 0]
+                bg_res = traits19.dynamic_resists(target, side_traits[target.side], tgt_living) if side_traits else 0.0
                 if kind == 'true':
                     res_mult = 1.0
                 elif kind == 'physical':
-                    res = (target.armor + ev_res - target.flat_armor_shred) * (0.7 if target.armor_shred_until > now + EPS else 1.0)
+                    res = (target.armor + ev_res + bg_res - target.flat_armor_shred) * (0.7 if target.armor_shred_until > now + EPS else 1.0)
                     if res > 0 and meta.get('ignore_armor'):
                         res *= (1.0 - meta['ignore_armor'])
                     res_mult = resistance_multiplier(res + 10.0 * sum(e.target is target for e in living if e.side != target.side) * target.items['DA_GargoyleStoneplate'])
                 else:
-                    res = (target.mr + ev_res - target.flat_mr_shred) * (0.7 if target.mr_shred_until > now + EPS else 1.0)
+                    res = (target.mr + ev_res + bg_res - target.flat_mr_shred) * (0.7 if target.mr_shred_until > now + EPS else 1.0)
                     if res > 0 and meta.get('ignore_mr'):
                         res *= (1.0 - meta['ignore_mr'])
                     res_mult = resistance_multiplier(res + 10.0 * sum(e.target is target for e in living if e.side != target.side) * target.items['DA_GargoyleStoneplate'])
-                dr = 0.0 if kind == 'true' else self._effective_dr(target, now)
+                extra_dr = traits19.dynamic_dr(target, side_traits[target.side], tgt_living, ctx) if side_traits else 0.0
+                dr = 0.0 if kind == 'true' else self._effective_dr(target, now, extra_dr)
                 bramble_mult = (0.95 ** target.items['DA_BrambleVest']) if attack else 1.0
                 amount *= res_mult * amp * vuln * (1.0 - dr) * bramble_mult
+
+                # R&B (2) Mel -> Rell 70% damage redirect
+                if side_traits is not None and not meta.get('rnb_redirect'):
+                    target, amount, redir_unit, redir_amt = traits19.redirect_rnb_target(target, amount, side_traits[target.side], ctx)
+                    if redir_unit is not None and redir_amt > 0:
+                        r_before = redir_unit.hp
+                        r_left = redir_amt
+                        for s in redir_unit.shields:
+                            ab = min(s[0], r_left)
+                            s[0] -= ab
+                            r_left -= ab
+                        redir_unit.hp = max(0.0, r_before - r_left)
+                        source.damage += (redir_amt - r_left) + min(r_before, r_left)
 
                 before = target.hp
                 left = amount
@@ -947,7 +991,8 @@ class Season19:
                         ctx.shield(target, target.max_hp * 0.20 * target.items['DA_ProtectorsVow'], 5.0, target)
 
                 hoj_vamp = 0.12 * source.items['DA_HandOfJustice'] if source.hp <= source.max_hp * 0.50 else 0.0
-                vamp_total = source.omnivamp + hoj_vamp + meta.get('vamp', 0.0)
+                trait_vamp = traits19.dynamic_omnivamp(source, side_traits[source.side]) if side_traits else 0.0
+                vamp_total = source.omnivamp + hoj_vamp + trait_vamp + meta.get('vamp', 0.0)
                 if vamp_total > 0 and dealt > 0:
                     ctx.heal(source, dealt * vamp_total)
                 if source.items['DA_HextechGunblade'] and dealt > 0:
@@ -974,6 +1019,9 @@ class Season19:
                 if target.role == 'tank':
                     ctx.gain_mana(target, amount * self.a['tank_mana_per_damage'])
 
+                if side_traits is not None:
+                    traits19.on_damage_resolved(source, target, dealt, kind, attack, meta, side_traits[source.side], side_traits[target.side], ctx)
+
                 if before > 0 and target.hp <= 0:
                     if mode == 'skills':
                         th = self.handlers.get(target.api, {})
@@ -983,6 +1031,8 @@ class Season19:
                         sh = self.handlers.get(source.api, {})
                         if 'on_kill' in sh:
                             sh['on_kill'](source, target, attack, kill_meta, ctx)
+                        if side_traits is not None:
+                            traits19.on_kill(source, target, side_traits[source.side], side_traits[target.side], ctx)
                         for opp in ctx.alive(1 - target.side):
                             oh = self.handlers.get(opp.api, {})
                             if 'on_enemy_death' in oh:
@@ -1029,6 +1079,7 @@ class Season19:
                 'base_max_hp': round(u.base_max_hp, 1),
                 'bonus_hp': round(u.max_hp - u.base_max_hp, 1),
                 'item_bonus_hp': round(u.item_bonus_hp, 1),
+                'trait_bonus_hp': round(u.trait_bonus_hp, 1),
                 'skill_bonus_hp': round(u.passive_bonus_hp + u.skill_bonus_hp + sum(a for a, e in u.temp_hp_buffs if e > now + EPS), 1),
                 'shield': round(sum(s[0] for s in u.shields), 1),
                 'healing': round(u.healing, 1),

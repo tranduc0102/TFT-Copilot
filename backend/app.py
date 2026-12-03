@@ -218,6 +218,8 @@ def simulation_catalog():
         champions = []
         passives_total = 0
         passives_impl = 0
+        trait_rules = engine.rules.get('traits', {})
+        cn_to_trait_api = {meta['name']: tapi for tapi, meta in trait_rules.items()}
         for u in engine.champions:
             api = u['apiName']
             desc = engine.descriptions.get(api, u.get('ability_desc', ''))
@@ -235,6 +237,7 @@ def simulation_catalog():
                 'apiName': api,
                 'cost': u['cost'],
                 'icon': portrait_url(api),
+                'traits': [cn_to_trait_api[t] for t in u.get('traits', []) if t in cn_to_trait_api],
                 'skill': skill_rule is not None,
                 'has_passive': has_passive,
                 'passive_implemented': bool(skill_rule is not None and has_passive),
@@ -273,19 +276,31 @@ def simulation_catalog():
                 'stats': rule['stats'],
                 'hp_pct': hp_pct,
                 'start_mana': start_mana_bonus,
+                'emblem_trait': rule.get('emblem_trait'),
             })
+        traits = [{
+            'apiName': tapi,
+            'name': meta['name'],
+            'display': meta['display'],
+            'thresholds': meta['thresholds'],
+            'unique': meta['unique'],
+            'count_mode': meta.get('count_mode', 'units'),
+            'desc': engine.descriptions.get(tapi, ''),
+        } for tapi, meta in trait_rules.items()]
         return {
             'set': 19,
             'patch': engine.rules['patch'],
             'model_version': engine.rules['model_version'],
             'champions': champions,
             'items': items,
+            'traits': traits,
             'assumptions': engine.a,
             'counts': {
                 'champions': len(champions),
                 'skills': len(engine.rules['skills']),
                 'passives_total': passives_total,
                 'passives_implemented': passives_impl,
+                'traits': len(traits),
                 'items': len(items),
             },
             'limitations': engine.limitations('skills'),
