@@ -1,0 +1,852 @@
+{
+  "set": 19,
+  "note": "Original portraits from tactics.tools catalog. Characters and artwork belong to Riot Games; cached for local display.",
+  "images": [
+    {
+      "apiName": "DA_Elise19",
+      "source": "https://ap.tft.tools/img/s99/face/da_elise19.jpg",
+      "file": "DA_Elise19.webp",
+      "sha256": "705dd407c55d6e6a257047c3157795150c93e4fc177e235da9243098d89c38b3",
+      "bytes": 26192,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Zoe19",
+      "source": "https://ap.tft.tools/img/s99/face/da_zoe19.jpg",
+      "file": "DA_Zoe19.webp",
+      "sha256": "eedf17c0ab2830fc8757f923a4ad9725b624ede593ca261df240aeaeb276fb95",
+      "bytes": 44356,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Kennen19",
+      "source": "https://ap.tft.tools/img/s99/face/da_kennen19.jpg",
+      "file": "DA_Kennen19.webp",
+      "sha256": "13e5cef1e09e208aa1b02a0f26db523e8e029f3b7ed19393497625e5fe79f7b1",
+      "bytes": 61230,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Kayn19",
+      "source": "https://ap.tft.tools/img/s99/face/da_kayn19.jpg",
+      "file": "DA_Kayn19.webp",
+      "sha256": "dcf58ffaa0d1591299961f0efedb845f5e38aa4944547223cb4e372cf32bdf89",
+      "bytes": 39518,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Katarina19",
+      "source": "https://ap.tft.tools/img/s99/face/da_katarina19.jpg",
+      "file": "DA_Katarina19.webp",
+      "sha256": "8b27e243a40e4d2772e6f1c04e5cc0043ad72a3d888cbe50ebf53e02b2eea33e",
+      "bytes": 35300,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Kobuko19",
+      "source": "https://ap.tft.tools/img/s99/face/da_kobuko19.jpg",
+      "file": "DA_Kobuko19.webp",
+      "sha256": "32424ae8e648486e9ad5ed6c83bcafba6a2778afdd40c6ffc6d6d743f53bdb8d",
+      "bytes": 36512,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Ziggs19",
+      "source": "https://ap.tft.tools/img/s99/face/da_ziggs19.jpg",
+      "file": "DA_Ziggs19.webp",
+      "sha256": "2b41434f5cfa7f377d481bc96bee02bbbd084a8f4fae4634637e8836651b450b",
+      "bytes": 78022,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Taric19",
+      "source": "https://ap.tft.tools/img/s99/face/da_taric19.jpg",
+      "file": "DA_Taric19.webp",
+      "sha256": "5112769270679cb7566b5c682280b778ea713bcaa2a8bbd1247e135f5f2b4fac",
+      "bytes": 23178,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Olaf19",
+      "source": "https://ap.tft.tools/img/s99/face/da_olaf19.jpg",
+      "file": "DA_Olaf19.webp",
+      "sha256": "ecb316ea13dace613a8d217b0f24d2d0ba3b7f9067796a9400a0961f83ac1cd7",
+      "bytes": 29390,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Neeko19",
+      "source": "https://ap.tft.tools/img/s99/face/da_neeko19.jpg",
+      "file": "DA_Neeko19.webp",
+      "sha256": "36b74374ef9ceee4e3756ecea096f22dca027a0d4e4301bf4af5182f0f2ad16f",
+      "bytes": 44116,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Sett19",
+      "source": "https://ap.tft.tools/img/s99/face/da_sett19.jpg",
+      "file": "DA_Sett19.webp",
+      "sha256": "b3a98e323cdbd296e8551e6fd0fe6559e785b2496e3cd8da6f69a451e3b1bbe8",
+      "bytes": 32288,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Gnar19",
+      "source": "https://ap.tft.tools/img/s99/face/da_gnar19.jpg",
+      "file": "DA_Gnar19.webp",
+      "sha256": "c79df311e1bb5601d5788bb07d23387a1b6374f6cff7d019cc65f6756e74840e",
+      "bytes": 39408,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Yunara19",
+      "source": "https://ap.tft.tools/img/s99/face/da_yunara19.jpg",
+      "file": "DA_Yunara19.webp",
+      "sha256": "8b8d49ca2bf6d6e051ade25b611e6238b3084649ffde52d98fd00f33bdb9577b",
+      "bytes": 30160,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Lillia19",
+      "source": "https://ap.tft.tools/img/s99/face/da_lillia19.jpg",
+      "file": "DA_Lillia19.webp",
+      "sha256": "097001a0b5fa0fe71529682c3c533f0c353d271b73f08bd2b9aad7601edeae29",
+      "bytes": 27622,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Varus19",
+      "source": "https://ap.tft.tools/img/s99/face/da_varus19.jpg",
+      "file": "DA_Varus19.webp",
+      "sha256": "648463ac8777ea9d7a64383ae3b1df46c3a7f212f247343c498c8b4f602cc0ed",
+      "bytes": 48250,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Ezreal19",
+      "source": "https://ap.tft.tools/img/s99/face/da_ezreal19.jpg",
+      "file": "DA_Ezreal19.webp",
+      "sha256": "7b72851c2977c752989e5e80a2dabe4d9c4aff3bd0eeeb3e037835312190611e",
+      "bytes": 32702,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Illaoi19",
+      "source": "https://ap.tft.tools/img/s99/face/da_illaoi19.jpg",
+      "file": "DA_Illaoi19.webp",
+      "sha256": "a66947959a0d7c3d34343aa4b9e2722eff5c16a6d57bfdd73bb1c49b3ab9ea1d",
+      "bytes": 30968,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Nasus19",
+      "source": "https://ap.tft.tools/img/s99/face/da_nasus19.jpg",
+      "file": "DA_Nasus19.webp",
+      "sha256": "1cdc23d8c3e3f74179d0479ac601974d3517d31a484a980c33cb0b4ddcdefc8a",
+      "bytes": 28712,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Karthus19",
+      "source": "https://ap.tft.tools/img/s99/face/da_karthus19.jpg",
+      "file": "DA_Karthus19.webp",
+      "sha256": "e5394f1f660bba9f325e31e0a3a5134dccc070ce7b3758685f016838d05054fe",
+      "bytes": 30498,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Camille19",
+      "source": "https://ap.tft.tools/img/s99/face/da_camille19.jpg",
+      "file": "DA_Camille19.webp",
+      "sha256": "44f51a7f12405287dea193e51859c58a8de8bee077b138ab55f2102ac92d8687",
+      "bytes": 36392,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Lucian19",
+      "source": "https://ap.tft.tools/img/s99/face/da_lucian19.jpg",
+      "file": "DA_Lucian19.webp",
+      "sha256": "ff576b6949cd4ecafc7807607b9b216099eb65893bf99b2ad9aef415e0325aa8",
+      "bytes": 30268,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Gragas19",
+      "source": "https://ap.tft.tools/img/s99/face/da_gragas19.jpg",
+      "file": "DA_Gragas19.webp",
+      "sha256": "45baebf45f84873b7db9e091749e75bc5cf00bfa0ba0b3b5f8345e240863b09d",
+      "bytes": 37486,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Qiyana19",
+      "source": "https://ap.tft.tools/img/s99/face/da_qiyana19.jpg",
+      "file": "DA_Qiyana19.webp",
+      "sha256": "7df70d342352740666d2f6c32c7f4206e78cae6ff8143c52f761eea04d6eadbc",
+      "bytes": 48750,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Annie19",
+      "source": "https://ap.tft.tools/img/s99/face/da_annie19.jpg",
+      "file": "DA_Annie19.webp",
+      "sha256": "ea94f6f0c206b2399d9b87328c9fe17bccbb5dc2634e2c425acd3ca9549bdd0c",
+      "bytes": 30614,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Tristana19",
+      "source": "https://ap.tft.tools/img/s99/face/da_tristana19.jpg",
+      "file": "DA_Tristana19.webp",
+      "sha256": "39fbe1e1e963ef29e86faad61eccf8ac05a5ea2e9aed82a8b9363f9c8e49d37b",
+      "bytes": 41962,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Lux19",
+      "source": "https://ap.tft.tools/img/s99/face/da_lux19.jpg",
+      "file": "DA_Lux19.webp",
+      "sha256": "38043cf4e41fe1e36574e41eb47f8d9becd96367079e8e6f15270c783f43c712",
+      "bytes": 24554,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_RenataGlasc19",
+      "source": "https://ap.tft.tools/img/s99/face/da_renataglasc19.jpg",
+      "file": "DA_RenataGlasc19.webp",
+      "sha256": "bbad058f0c41f0250608dcd7c4c257f2c3b241b1dc8dfac77b0eb861356bd6c6",
+      "bytes": 39732,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Lulu19",
+      "source": "https://ap.tft.tools/img/s99/face/da_lulu19.jpg",
+      "file": "DA_Lulu19.webp",
+      "sha256": "2ab18b03f2c1f3ceedc71661862ec3cc5e0d083c0b8edc1d5bb461a5c36a2461",
+      "bytes": 48202,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Ashe19",
+      "source": "https://ap.tft.tools/img/s99/face/da_ashe19.jpg",
+      "file": "DA_Ashe19.webp",
+      "sha256": "531e0959e490c35c2beca5f2871a7408036da6a10bfe1b38dc9546d267080e15",
+      "bytes": 45686,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Samira19",
+      "source": "https://ap.tft.tools/img/s99/face/da_samira19.jpg",
+      "file": "DA_Samira19.webp",
+      "sha256": "c105cb9b3478fc725463bf11c53b52a036d3b3cf1116fe7cefc53b140ea2d7a9",
+      "bytes": 48264,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Seraphine19_Indie",
+      "source": "https://ap.tft.tools/img/s99/face/da_seraphine19_indie.jpg",
+      "file": "DA_Seraphine19_Indie.webp",
+      "sha256": "e7414fd0ff779bbafd68a192107b2c19028ceb40bd1825ea00242d7211f22eb1",
+      "bytes": 21294,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Jax19",
+      "source": "https://ap.tft.tools/img/s99/face/da_jax19.jpg",
+      "file": "DA_Jax19.webp",
+      "sha256": "22be54cf2199eea2f6fdd75347c37ce4c6c57c2eec892fbb390742a7112cd39c",
+      "bytes": 77474,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Renekton19",
+      "source": "https://ap.tft.tools/img/s99/face/da_renekton19.jpg",
+      "file": "DA_Renekton19.webp",
+      "sha256": "e3fbd65aaac7ba2c7af4b9e5342ab5c032396f26966214e8c2a0eaf737a02df9",
+      "bytes": 31738,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Evelynn19",
+      "source": "https://ap.tft.tools/img/s99/face/da_evelynn19.jpg",
+      "file": "DA_Evelynn19.webp",
+      "sha256": "5c89b7762aa24f931f7a9d9733d061a0349fc455bc478353c93ee7b986c056c0",
+      "bytes": 39696,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Viego19",
+      "source": "https://ap.tft.tools/img/s99/face/da_viego19.jpg",
+      "file": "DA_Viego19.webp",
+      "sha256": "651528f7ca4913054f55dc79f4cc12c90c51b57989594cfbc1575ed3ee162409",
+      "bytes": 35808,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Galio19",
+      "source": "https://ap.tft.tools/img/s99/face/da_galio19.jpg",
+      "file": "DA_Galio19.webp",
+      "sha256": "354cad588e4eaf65c2a58cb1e72ba0e1b3e922a4331751dcf77c99a5665f9cad",
+      "bytes": 32402,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_KaiSa19",
+      "source": "https://ap.tft.tools/img/s99/face/da_kaisa19.jpg",
+      "file": "DA_KaiSa19.webp",
+      "sha256": "1e287eed2ccf13edda6d1c83aad667884df2ebb18aca12d391232f64588a7041",
+      "bytes": 46098,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_KSante19",
+      "source": "https://ap.tft.tools/img/s99/face/da_ksante19.jpg",
+      "file": "DA_KSante19.webp",
+      "sha256": "0c68a00476e09d5740a512e151d9675ba8c53113395559d72b73529330e44500",
+      "bytes": 42714,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Bard19",
+      "source": "https://ap.tft.tools/img/s99/face/da_bard19.jpg",
+      "file": "DA_Bard19.webp",
+      "sha256": "3a2c93818d9e904cdda48daa7f4155a86cec332101f36f266db6843ea4446fee",
+      "bytes": 37254,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Braum19",
+      "source": "https://ap.tft.tools/img/s99/face/da_braum19.jpg",
+      "file": "DA_Braum19.webp",
+      "sha256": "ff399da14e092d0a8972460f58e3cf71df5a5fb2aecda5623b5b929665695d5b",
+      "bytes": 36822,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Draven19",
+      "source": "https://ap.tft.tools/img/s99/face/da_draven19.jpg",
+      "file": "DA_Draven19.webp",
+      "sha256": "7c31d2f792500f86153c089517c8275b51a8ba991a887b733dc16cd554c8ceea",
+      "bytes": 35558,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Tibbers19",
+      "source": "https://ap.tft.tools/img/s99/face/da_tibbers19.jpg",
+      "file": "DA_Tibbers19.webp",
+      "sha256": "4efff9e23b94adadad07f00b4b66642642463885b38ecf8e491b223f6ad5a468",
+      "bytes": 23512,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Swain19",
+      "source": "https://ap.tft.tools/img/s99/face/da_swain19.jpg",
+      "file": "DA_Swain19.webp",
+      "sha256": "eb359bd5fe33ea80a59bc103ea9cbe3eb18c45f8dfece2d7358f1429b9440d9d",
+      "bytes": 34820,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Malzahar19",
+      "source": "https://ap.tft.tools/img/s99/face/da_malzahar19.jpg",
+      "file": "DA_Malzahar19.webp",
+      "sha256": "0e60bf1b7e72b38f36e0550d4ae4ba808b3b723322c83b87a7dcc3a9480ead69",
+      "bytes": 18602,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Ekko19",
+      "source": "https://ap.tft.tools/img/s99/face/da_ekko19.jpg",
+      "file": "DA_Ekko19.webp",
+      "sha256": "c98c1157f1143472c5945b80a5d0f1bfe0a4ae1df7bcaf505f0b0154f2fa2003",
+      "bytes": 65206,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Briar19",
+      "source": "https://ap.tft.tools/img/s99/face/da_briar19.jpg",
+      "file": "DA_Briar19.webp",
+      "sha256": "043d0019c2ce7e7516a4c87c85117944fbe5d530811c743406701caf116a2947",
+      "bytes": 30066,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Senna19",
+      "source": "https://ap.tft.tools/img/s99/face/da_senna19.jpg",
+      "file": "DA_Senna19.webp",
+      "sha256": "ba71553e1784eeca137383cb9b2ef971bfef2f7d950595d8ed428a1268390fee",
+      "bytes": 57044,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Syndra19",
+      "source": "https://ap.tft.tools/img/s99/face/da_syndra19.jpg",
+      "file": "DA_Syndra19.webp",
+      "sha256": "5df4802a79ede9aa3651e12ff986168bd63bd4ed08d6cf6841d9c1a55d9132c2",
+      "bytes": 62266,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Amumu19",
+      "source": "https://ap.tft.tools/img/s99/face/da_amumu19.jpg",
+      "file": "DA_Amumu19.webp",
+      "sha256": "1956687ea482f069b31d3d08a6ec8b533a2fa20f574da756a6410d604c4215a8",
+      "bytes": 37150,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Yasuo19",
+      "source": "https://ap.tft.tools/img/s99/face/da_yasuo19.jpg",
+      "file": "DA_Yasuo19.webp",
+      "sha256": "007045c4ea2d84cbceb88e321c72326f617872d05a78cd0dd3fb6041000054c4",
+      "bytes": 65170,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Kayle19",
+      "source": "https://ap.tft.tools/img/s99/face/da_kayle19.jpg",
+      "file": "DA_Kayle19.webp",
+      "sha256": "f9e26e510fde0d860a6e416a170dfe15b8c3ee64345ab76e40c1fb7ddc3a0ae0",
+      "bytes": 28528,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Wukong19",
+      "source": "https://ap.tft.tools/img/s99/face/da_wukong19.jpg",
+      "file": "DA_Wukong19.webp",
+      "sha256": "ccb47298f4ee7248aed50c5618d260f3f6228ea527f4fb7ac7f3cde4a8df900a",
+      "bytes": 32092,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Shyvana19",
+      "source": "https://ap.tft.tools/img/s99/face/da_shyvana19.jpg",
+      "file": "DA_Shyvana19.webp",
+      "sha256": "6da61afc8597b5b50133ffc291a1bed44ca76a71e8fecd99b2c45ff05322b48e",
+      "bytes": 34278,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Yuumi19",
+      "source": "https://ap.tft.tools/img/s99/face/da_yuumi19.jpg",
+      "file": "DA_Yuumi19.webp",
+      "sha256": "5fa8921f1cfb08a69f8c70203ef8a8a7d99feb478470a528274071385530180b",
+      "bytes": 64262,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Zac19",
+      "source": "https://ap.tft.tools/img/s99/face/da_zac19.jpg",
+      "file": "DA_Zac19.webp",
+      "sha256": "820a8d04e2cc00cfd194904b9988aabc12e755ab852a1c838cf68415007baa4b",
+      "bytes": 35578,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Alune19",
+      "source": "https://ap.tft.tools/img/s99/face/da_alune19.jpg",
+      "file": "DA_Alune19.webp",
+      "sha256": "286ce8203e4843f8818a1ec365f3eb90ae37ba9932524adfa2d46195efb9bd9d",
+      "bytes": 46610,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Graves19",
+      "source": "https://ap.tft.tools/img/s99/face/da_graves19.jpg",
+      "file": "DA_Graves19.webp",
+      "sha256": "1a630c32627ccc6ff77f85693895bf6adf0f20d09f9e6378a5d4cbc534078306",
+      "bytes": 47558,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Mel19",
+      "source": "https://ap.tft.tools/img/s99/face/da_mel19.jpg",
+      "file": "DA_Mel19.webp",
+      "sha256": "5926a5e9f25a0bac910137c1fe03cf52c000b38ac6127e56b85e05324dff7ef8",
+      "bytes": 23470,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Yone19",
+      "source": "https://ap.tft.tools/img/s99/face/da_yone19.jpg",
+      "file": "DA_Yone19.webp",
+      "sha256": "49913ae286bde3c6203adc2753a9171d067906d02256ce297c10b31ce1d4d0c1",
+      "bytes": 22410,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Locke19",
+      "source": "https://ap.tft.tools/img/s99/face/da_locke19.jpg",
+      "file": "DA_Locke19.webp",
+      "sha256": "67507325bc34e27c0b86cb0036e083056a76aad6890235a9e3067baca9328276",
+      "bytes": 40390,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Jhin19",
+      "source": "https://ap.tft.tools/img/s99/face/da_jhin19.jpg",
+      "file": "DA_Jhin19.webp",
+      "sha256": "ff114e82d7ebb213178d41cfa3ab2a5584ea5bf6c98fe56f50b8fabe5f6aa479",
+      "bytes": 28550,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Garen19",
+      "source": "https://ap.tft.tools/img/s99/face/da_garen19.jpg",
+      "file": "DA_Garen19.webp",
+      "sha256": "5b9b1057b2709d34d256d5cfcb75eddc91af442eaaf776c6e1520614919595b3",
+      "bytes": 24544,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Yorick19",
+      "source": "https://ap.tft.tools/img/s99/face/da_yorick19.jpg",
+      "file": "DA_Yorick19.webp",
+      "sha256": "f76e73e598606fa9f7bfbb14759dc57f6edcf559e77b03c145add771a3f10ef8",
+      "bytes": 32434,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Leona19",
+      "source": "https://ap.tft.tools/img/s99/face/da_leona19.jpg",
+      "file": "DA_Leona19.webp",
+      "sha256": "cd8f21e41b0f138af9bf471a56ae03d5af1ea12f88762e515983aa1ce4bcebde",
+      "bytes": 65150,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Vayne19",
+      "source": "https://ap.tft.tools/img/s99/face/da_vayne19.jpg",
+      "file": "DA_Vayne19.webp",
+      "sha256": "818ba4206ec4b5257b5b32a4f5f72b85aeedc74c57b2d075d820f81da9bf0aaa",
+      "bytes": 44634,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Jinx19",
+      "source": "https://ap.tft.tools/img/s99/face/da_jinx19.jpg",
+      "file": "DA_Jinx19.webp",
+      "sha256": "625c46fa33a8fcd0ba20166ac4ebc04e9e2a1d67ef914512b95991758915eb7c",
+      "bytes": 38154,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Thresh19",
+      "source": "https://ap.tft.tools/img/s99/face/da_thresh19.jpg",
+      "file": "DA_Thresh19.webp",
+      "sha256": "2f90b68892930b1f291e2ec09fe709f2bfb033cb788b4ed10e9dffe21e1d598a",
+      "bytes": 28878,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Alistar19",
+      "source": "https://ap.tft.tools/img/s99/face/da_alistar19.jpg",
+      "file": "DA_Alistar19.webp",
+      "sha256": "933630a764c07bf69b655a26a61e70681c9726b8c79c7deefe5a550249367bf0",
+      "bytes": 33998,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_19_Ahri",
+      "source": "https://ap.tft.tools/img/s99/face/da_19_ahri.jpg",
+      "file": "DA_19_Ahri.webp",
+      "sha256": "8b487842c31915c9bab5f8e936902a2dcacd31f0f11b51a0eef3a83e8c6978b4",
+      "bytes": 36044,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Aurora19",
+      "source": "https://ap.tft.tools/img/s99/face/da_aurora19.jpg",
+      "file": "DA_Aurora19.webp",
+      "sha256": "4ee76c57d1c83515e2c83e8c3217bd7a9ff6338b96b3a604e20e055a9ae37654",
+      "bytes": 32708,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Xayah19",
+      "source": "https://ap.tft.tools/img/s99/face/da_xayah19.jpg",
+      "file": "DA_Xayah19.webp",
+      "sha256": "5efbaac393f19db0d46f20e23c01258d9b4194047b3834a9afd5ca697ee6601c",
+      "bytes": 31972,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Nunu19",
+      "source": "https://ap.tft.tools/img/s99/face/da_nunu19.jpg",
+      "file": "DA_Nunu19.webp",
+      "sha256": "63ae8d3251056650dc049127a1293cfcd68d636b0a6501076d40ae12dfd67870",
+      "bytes": 29100,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Aphelios19",
+      "source": "https://ap.tft.tools/img/s99/face/da_aphelios19.jpg",
+      "file": "DA_Aphelios19.webp",
+      "sha256": "fff03b3f2a939b88e5351b5538ecf762bfdbbcad31818b38dc2dc7a71b5298a1",
+      "bytes": 49814,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_MissFortune19",
+      "source": "https://ap.tft.tools/img/s99/face/da_missfortune19.jpg",
+      "file": "DA_MissFortune19.webp",
+      "sha256": "6f1f7d76ab989468fa5f6a3937425b832d7cec29322c1620aa14a1a4ff4684d8",
+      "bytes": 22912,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Taliyah19",
+      "source": "https://ap.tft.tools/img/s99/face/da_taliyah19.jpg",
+      "file": "DA_Taliyah19.webp",
+      "sha256": "825d368dce673a7bbbf0af883eca9eb3b081e06f232f3f1a05ca487f9f0a5630",
+      "bytes": 26420,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Nidalee19",
+      "source": "https://ap.tft.tools/img/s99/face/da_nidalee19.jpg",
+      "file": "DA_Nidalee19.webp",
+      "sha256": "545833a80c9959c56c5daed0b1181b219f35f882c50178c47c129751785565a1",
+      "bytes": 32252,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_TwistedFate19",
+      "source": "https://ap.tft.tools/img/s99/face/da_twistedfate19.jpg",
+      "file": "DA_TwistedFate19.webp",
+      "sha256": "39c1b54a7c8a46bcfcc7730e19c8b1b976300d82c899eb89d0bfd710f824573a",
+      "bytes": 15664,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Vladimir19",
+      "source": "https://ap.tft.tools/img/s99/face/da_vladimir19.jpg",
+      "file": "DA_Vladimir19.webp",
+      "sha256": "b8e7af3f4b042c30ac83b24f03f2c5a484d6cad28bd1e483bef3697c0b5d628c",
+      "bytes": 45890,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Teemo19",
+      "source": "https://ap.tft.tools/img/s99/face/da_teemo19.jpg",
+      "file": "DA_Teemo19.webp",
+      "sha256": "49115073571789d8443fd5cf00a713113fcf26d9c6c1704444ec3fa445f0bb0c",
+      "bytes": 43462,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_LeeSin19",
+      "source": "https://ap.tft.tools/img/s99/face/da_leesin19.jpg",
+      "file": "DA_LeeSin19.webp",
+      "sha256": "e7241e8d8d413dd9b80ba5a55f5bdb4a254618e0d1f5bbfce8d046483beed1e3",
+      "bytes": 47332,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Gwen19",
+      "source": "https://ap.tft.tools/img/s99/face/da_gwen19.jpg",
+      "file": "DA_Gwen19.webp",
+      "sha256": "2255a97c1ed702f59248a78d62ce81479c6fb406445693a00c856effc79a659e",
+      "bytes": 46024,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Zeri19",
+      "source": "https://ap.tft.tools/img/s99/face/da_zeri19.jpg",
+      "file": "DA_Zeri19.webp",
+      "sha256": "fa5cd1bd07cf8e2966ba535774c6b39feb5e45bcd1bb1c0653437b286b86018b",
+      "bytes": 44746,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Pyke19",
+      "source": "https://ap.tft.tools/img/s99/face/da_pyke19.jpg",
+      "file": "DA_Pyke19.webp",
+      "sha256": "5e4508940b4615dec628b7a6edea4a1ca6d828e319eed649d184e282a2758632",
+      "bytes": 36470,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Rell19",
+      "source": "https://ap.tft.tools/img/s99/face/da_rell19.jpg",
+      "file": "DA_Rell19.webp",
+      "sha256": "4260ba8cfd3c4672940214aac3d22080fecdcedb217f5453111c2ecc2481f9a4",
+      "bytes": 24608,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Mordekaiser19",
+      "source": "https://ap.tft.tools/img/s99/face/da_mordekaiser19.jpg",
+      "file": "DA_Mordekaiser19.webp",
+      "sha256": "485e459564eabd3255e9597c1196b99d5bf622a5e7030695b566aa632dd9e3b4",
+      "bytes": 43330,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_DrMundo19",
+      "source": "https://ap.tft.tools/img/s99/face/da_drmundo19.jpg",
+      "file": "DA_DrMundo19.webp",
+      "sha256": "ee644e0c1e4da89083a6706e4013aea96b5209ee2fdaaabc4e5f02b84e768bfa",
+      "bytes": 32942,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Vi19",
+      "source": "https://ap.tft.tools/img/s99/face/da_vi19.jpg",
+      "file": "DA_Vi19.webp",
+      "sha256": "481535d6e73b065ab37e040ba3a9c649ec810923ea7ad9501caa87debedf9254",
+      "bytes": 33876,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Janna19",
+      "source": "https://ap.tft.tools/img/s99/face/da_janna19.jpg",
+      "file": "DA_Janna19.webp",
+      "sha256": "c63a94d4b0ff262e2b27eaf6970a25dbfe9953b691234d344eadd2d689ad3f19",
+      "bytes": 29864,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_AkaliKDA19",
+      "source": "https://ap.tft.tools/img/s99/face/da_akalikda19.jpg",
+      "file": "DA_AkaliKDA19.webp",
+      "sha256": "0c9fd058f0406f46ca8745f8975fb31b8e70489fc328c470272a9980ecc47afd",
+      "bytes": 45480,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Akali_TrueDamage19",
+      "source": "https://ap.tft.tools/img/s99/face/da_akali_truedamage19.jpg",
+      "file": "DA_Akali_TrueDamage19.webp",
+      "sha256": "66eb70706e82e773bf432944384743dc50fef2081cf2da6f8cea4203abeee8a6",
+      "bytes": 40846,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Smeech19",
+      "source": "https://ap.tft.tools/img/s99/face/da_smeech19.jpg",
+      "file": "DA_Smeech19.webp",
+      "sha256": "07d5878ebb656f1773a33589574212f2b8720993f34214c2209342af7e54f020",
+      "bytes": 75900,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Sona19",
+      "source": "https://ap.tft.tools/img/s99/face/da_sona19.jpg",
+      "file": "DA_Sona19.webp",
+      "sha256": "e22a1158c0bfa317e61ec161814f2c2b92e2e0c6061c4f20e416f1216d8345a2",
+      "bytes": 25702,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_Rakan19",
+      "source": "https://ap.tft.tools/img/s99/face/da_rakan19.jpg",
+      "file": "DA_Rakan19.webp",
+      "sha256": "618f7cedc2923d4e2dcec1e1cc2110e84c08bfd560f05631896464ab786917e1",
+      "bytes": 27998,
+      "width": 600,
+      "height": 600
+    },
+    {
+      "apiName": "DA_BaronNashor19",
+      "source": "https://ap.tft.tools/img/s99/face/da_baronnashor19.jpg",
+      "file": "DA_BaronNashor19.webp",
+      "sha256": "e0fdf1d1d7e5ee2d7c98eecbcf5143569c1fb18062a2041cd4eefedaf2599c9a",
+      "bytes": 20844,
+      "width": 600,
+      "height": 600
+    }
+  ]
+}

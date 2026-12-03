@@ -1,0 +1,147 @@
+{
+  "set": 19,
+  "patch": "19.1",
+  "model_version": "s19-experimental-2",
+  "mode": "skills",
+  "trials": 1000,
+  "seed": 1901,
+  "own_wins": 350,
+  "enemy_wins": 650,
+  "draws": 0,
+  "unresolved": 0,
+  "model_win_pct": 35.0,
+  "model_sampling_interval_95": [
+    32.106271005247564,
+    38.00853174931908
+  ],
+  "live_win_probability": null,
+  "live_calibrated": false,
+  "runtime_llm_calls": 0,
+  "mean_combat_seconds": 30.027299999999933,
+  "compute_seconds": 4.69577720000234,
+  "units": [
+    {
+      "side": 0,
+      "unit": "Taric",
+      "apiName": "DA_Taric19",
+      "star": 2,
+      "damage": 1014.5462785714311,
+      "healing": 0.0,
+      "shielding": 350.0000000000032,
+      "attacks": 13.730999999999801,
+      "casts": 1.0000000000000007,
+      "remaining_hp": 0.0
+    },
+    {
+      "side": 0,
+      "unit": "Ziggs",
+      "apiName": "DA_Ziggs19",
+      "star": 2,
+      "damage": 2315.160921428578,
+      "healing": 0.0,
+      "shielding": 0.0,
+      "attacks": 20.07999999999994,
+      "casts": 4.963999999999915,
+      "remaining_hp": 59.35089599999991
+    },
+    {
+      "side": 1,
+      "unit": "Lillia",
+      "apiName": "DA_Lillia19",
+      "star": 2,
+      "damage": 812.271857142853,
+      "healing": 375.0,
+      "shielding": 0.0,
+      "attacks": 12.935999999999925,
+      "casts": 1.0000000000000007,
+      "remaining_hp": 0.0
+    },
+    {
+      "side": 1,
+      "unit": "Neeko",
+      "apiName": "DA_Neeko19",
+      "star": 2,
+      "damage": 2514.1772468571357,
+      "healing": 0.0,
+      "shielding": 0.0,
+      "attacks": 20.713000000000097,
+      "casts": 6.462999999999964,
+      "remaining_hp": 81.09280000000001
+    }
+  ],
+  "limitations": [
+    "7 kỹ năng thử nghiệm; timing và đường đạn được đơn giản hóa. Elise xét kẻ chặn đầu tiên trên đường hex, chưa tính bề rộng/tốc độ đạn thật.",
+    "Chưa tính hiệu ứng tộc/hệ, lõi, mở khóa, nâng cấp trong trận, trang bị ngoài danh sách hỗ trợ hoặc sức mạnh tích lũy từ vòng trước.",
+    "Mana nhận khi bị đánh, nhịp di chuyển, khóa mana/tung chiêu, chí mạng và tăng chỉ số theo sao dùng tham số mô hình chưa hiệu chuẩn S19.",
+    "Mô hình chọn địch gần nhất, va chạm ô và BFS; chưa áp dụng ưu tiên mục tiêu theo vai trò hay đạn bay thật.",
+    "Chưa có overtime; hết thời gian được tính chưa phân định. % chỉ thuộc mô hình, chưa được đối chiếu trận thật."
+  ],
+  "assumptions": {
+    "hp_per_star": 1.8,
+    "ad_per_star": 1.5,
+    "crit_chance": 0.25,
+    "crit_multiplier": 1.4,
+    "tick_seconds": 0.1,
+    "move_seconds_per_hex": 0.4,
+    "cast_lock_seconds": 0.5,
+    "tank_mana_per_damage": 0.01,
+    "mana_lock_seconds": 1.0
+  },
+  "input": {
+    "own": [
+      {
+        "unit": "Taric",
+        "star": 2,
+        "pos": [
+          0,
+          3
+        ],
+        "items": [
+          "DA_WarmogsArmor"
+        ]
+      },
+      {
+        "unit": "Ziggs",
+        "star": 2,
+        "pos": [
+          3,
+          3
+        ],
+        "items": [
+          "DA_SpearOfShojin"
+        ]
+      }
+    ],
+    "enemy": [
+      {
+        "unit": "Lillia",
+        "star": 2,
+        "pos": [
+          0,
+          3
+        ],
+        "items": [
+          "DA_WarmogsArmor"
+        ]
+      },
+      {
+        "unit": "Neeko",
+        "star": 2,
+        "pos": [
+          3,
+          3
+        ],
+        "items": [
+          "DA_SpearOfShojin"
+        ]
+      }
+    ]
+  },
+  "catalog_sha256": {
+    "champions.json": "0ac0df97f58a5e14dab5e90f362fe81ff9531d64c9a7f018932cb4b3b556ee4d",
+    "items.json": "ed86933ee0bdd6c9e083af4996948ce5063d8900ba940d76ed9acb91c470e2e0"
+  },
+  "generated_at": "2026-12-03T04:00:41.471243+00:00",
+  "scope": "Experimental S19 model output, NOT live-game measurements or validated win probability. Traits and augments disabled.",
+  "rules_sha256_lf": "22dbca3bc66535b86da5bb67775ccc2b0068e7fc28fe4d37b8e10a0cd844406c"
+}

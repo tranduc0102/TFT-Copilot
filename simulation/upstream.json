@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/tacticians-academy/teamfight-simulator.git",
+  "commit": "a3faa9ec8f278a4a3245ffb17032178f2bc66dad",
+  "declared_license": "ISC",
+  "pnpm_version": "8.15.9",
+  "academy_library_version": "0.33.0",
+  "mechanics_sets": [6, 6.5],
+  "live_calibrated_sets": [],
+  "note": "Source contains empty effects for sets >= 7. Do not relabel old mechanics as S19."
+}

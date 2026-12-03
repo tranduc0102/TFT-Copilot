@@ -4,7 +4,7 @@ import json
 import os
 from ctypes import wintypes
 
-from PySide6.QtCore import QAbstractNativeEventFilter, QSettings, Qt, QTimer
+from PySide6.QtCore import QAbstractNativeEventFilter, QSettings, QSize, Qt, QTimer
 from PySide6.QtGui import QColor, QIcon, QKeySequence, QPainter, QPixmap, QShortcut
 from PySide6.QtWidgets import (QApplication, QComboBox, QCompleter, QDialog, QDialogButtonBox,
     QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem,
@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QCompleter, QDialog, QDi
 
 from .catalog import Catalog, KINDS
 from .matchup import compare, validate_board
+from simulation.coverage import status_text
 
 STYLE = """
 QWidget { background:#121a29; color:#e1e9f8; font:13px 'Segoe UI'; }
@@ -102,6 +103,13 @@ class UnitDialog(QDialog):
         self.item_boxes = []
         for i in range(3):
             box = searchable_combo(list(self.items))
+            if catalog.version['set'] == 19:
+                from simulation.portraits import portrait_path
+                for index, canonical_name in enumerate(self.items.values()):
+                    if canonical_name:
+                        api = catalog.kn.index[canonical_name][1]['apiName']
+                        filename = portrait_path(api, 'items')
+                        if filename: box.setItemIcon(index, QIcon(str(filename)))
             self.item_boxes.append(box)
             form.addRow(f'Trang bị {i + 1}', box)
         layout.addLayout(form)
@@ -135,6 +143,7 @@ class BoardEditor(QWidget):
     def __init__(self, catalog, title, changed, parent=None):
         super().__init__(parent)
         self.catalog, self.changed, self.board = catalog, changed, []
+        self.icons = {}
         layout = QVBoxLayout(self); layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(label(title))
         self.roster = QListWidget(); self.roster.setMaximumHeight(130)
@@ -150,7 +159,7 @@ class BoardEditor(QWidget):
         self.cells = {}
         for row in range(4):
             for col in range(7):
-                cell = QPushButton('·'); cell.setMinimumHeight(32)
+                cell = QPushButton('·'); cell.setMinimumHeight(40); cell.setIconSize(QSize(26, 26))
                 cell.setToolTip(f'Hàng {row}, cột {col} • chọn tướng rồi nhấn ô để di chuyển')
                 cell.clicked.connect(lambda checked=False, r=row, c=col: self.move_to(r, c))
                 self.grid.addWidget(cell, row, col); self.cells[row, col] = cell
@@ -160,14 +169,33 @@ class BoardEditor(QWidget):
         selected = self.roster.currentRow()
         self.roster.clear()
         for unit in self.board:
-            self.roster.addItem(f"{self.catalog.name(unit['unit'])} {'★' * unit['star']}  ·  {len(unit['items'])} đồ  ·  {unit['pos']}")
+            entry = QListWidgetItem(f"{self.catalog.name(unit['unit'])} {'★' * unit['star']}  ·  {len(unit['items'])} đồ  ·  {unit['pos']}")
+            entry.setIcon(self.unit_icon(unit)); self.roster.addItem(entry)
         if self.board:
             self.roster.setCurrentRow(min(max(selected, 0), len(self.board) - 1))
         for pos, cell in self.cells.items():
             unit = next((u for u in self.board if u['pos'] == list(pos)), None)
             cell.setText(self.catalog.name(unit['unit'])[:4] + f"\n{unit['star']}★" if unit else '·')
+            cell.setIcon(self.unit_icon(unit) if unit else QIcon())
             cell.setStyleSheet('border-color:#edc66d; color:#edc66d' if unit else '')
         self.changed()
+
+    def unit_icon(self, unit):
+        if self.catalog.version['set'] != 19: return QIcon()
+        from simulation.portraits import portrait_path
+        api = self.catalog.kn.index[unit['unit']][1]['apiName']
+        key = (api, tuple(unit['items']))
+        if key not in self.icons:
+            filename = portrait_path(api)
+            if not filename: return QIcon()
+            canvas = QPixmap(64, 84 if unit['items'] else 64); canvas.fill(Qt.GlobalColor.transparent)
+            painter = QPainter(canvas); painter.drawPixmap(0, 0, 64, 64, QPixmap(str(filename)))
+            for index, name in enumerate(unit['items']):
+                item_api = self.catalog.kn.index[name][1]['apiName']
+                item_file = portrait_path(item_api, 'items')
+                if item_file: painter.drawPixmap(index*21, 64, 20, 20, QPixmap(str(item_file)))
+            painter.end(); self.icons[key] = QIcon(canvas)
+        return self.icons[key]
 
     def add(self):
         free = next(([r, c] for r in range(4) for c in range(7) if not any(u['pos'] == [r, c] for u in self.board)), None)
@@ -240,7 +268,12 @@ class OverlayWindow(QWidget):
         self.setWindowOpacity(self.opacity.value() / 100); controls.addWidget(self.opacity)
         layout.addLayout(controls)
         self.tabs = QTabWidget(); layout.addWidget(self.tabs, 1)
-        self.build_matchup(); self.build_reference()
+        self.build_matchup()
+        if self.catalog.version['set'] == 19:
+            from .battle import BattlePanel
+            self.battle = BattlePanel(self.catalog, BoardEditor, lambda: (self.own.board, self.enemy.board))
+            self.tabs.addTab(self.battle, 'Giả lập trận chiến')
+        self.build_reference()
         self.hotkey_note = label('Ctrl+Alt+T • ẩn / hiện. Dùng game ở chế độ cửa sổ không viền.', True)
         layout.addWidget(self.hotkey_note)
         layout.addWidget(QSizeGrip(self), 0, Qt.AlignmentFlag.AlignRight)
@@ -256,6 +289,7 @@ class OverlayWindow(QWidget):
         page = QWidget(); outer = QVBoxLayout(page)
         outer.setContentsMargins(0, 8, 0, 0)
         outer.addWidget(label('So hai bàn • nhập thủ công, chưa tự đọc trận', True))
+        outer.addWidget(label(status_text(self.catalog.version['set']), True))
         self.boards = QTabWidget()
         self.own = BoardEditor(self.catalog, 'Bàn của tôi', self.draft_changed)
         self.enemy = BoardEditor(self.catalog, 'Bàn đối thủ', self.draft_changed)
@@ -472,6 +506,7 @@ class OverlayWindow(QWidget):
         QApplication.instance().aboutToQuit.connect(self.cleanup)
 
     def cleanup(self):
+        if hasattr(self, 'battle'): self.battle.shutdown()
         self.settings.setValue('geometry', self.saveGeometry()); self.settings.setValue('opacity', self.opacity.value()); self.settings.sync()
         if self.hotkey: self.hotkey.release()
         if self.tray: self.tray.hide()

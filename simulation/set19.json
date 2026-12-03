@@ -1,0 +1,332 @@
+{
+  "model_version": "s19-experimental-2",
+  "set": 19,
+  "patch": "19.1",
+  "live_calibrated": false,
+  "source_urls": [
+    "https://tactics.tools/info/units",
+    "https://tactics.tools/info/items",
+    "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/roles-revamped-and-item-changes/"
+  ],
+  "catalog_sha256": {
+    "champions.json": "0ac0df97f58a5e14dab5e90f362fe81ff9531d64c9a7f018932cb4b3b556ee4d",
+    "items.json": "ed86933ee0bdd6c9e083af4996948ce5063d8900ba940d76ed9acb91c470e2e0"
+  },
+  "skills": {
+    "DA_Elise19": {
+      "values": [
+        [
+          280.0,
+          330.0,
+          400.0,
+          470.0
+        ],
+        [
+          90.0,
+          135.0,
+          200.0,
+          345.0
+        ],
+        [
+          230.0,
+          300.0,
+          350.0,
+          400.0
+        ]
+      ],
+      "role": "tank"
+    },
+    "DA_Kennen19": {
+      "values": [
+        [
+          6.0,
+          9.0,
+          14.0,
+          17.0
+        ],
+        [
+          12.0,
+          18.0,
+          30.0,
+          50.0
+        ]
+      ],
+      "role": "tank"
+    },
+    "DA_Lillia19": {
+      "values": [
+        [
+          305.0,
+          375.0,
+          575.0,
+          775.0
+        ],
+        [
+          120.0,
+          180.0,
+          270.0,
+          460.0
+        ]
+      ],
+      "role": "tank"
+    },
+    "DA_Neeko19": {
+      "values": [
+        [
+          70.0,
+          105.0,
+          155.0,
+          275.0
+        ]
+      ],
+      "role": "caster"
+    },
+    "DA_Taric19": {
+      "values": [
+        [
+          275.0,
+          350.0,
+          500.0,
+          650.0
+        ]
+      ],
+      "role": "tank"
+    },
+    "DA_Ziggs19": {
+      "values": [
+        [
+          40.0,
+          60.0,
+          90.0,
+          150.0
+        ],
+        [
+          155.0,
+          235.0,
+          355.0,
+          600.0
+        ],
+        [
+          70.0,
+          105.0,
+          160.0,
+          275.0
+        ]
+      ],
+      "role": "marksman"
+    },
+    "DA_Karthus19": {
+      "values": [
+        [
+          440.0,
+          660.0,
+          1000.0
+        ]
+      ],
+      "role": "caster"
+    }
+  },
+  "items": {
+    "DA_Deathblade": {
+      "stats": {
+        "scaleAD": 60.0
+      },
+      "source_stat_line": "60% %i:scaleAD%",
+      "source_description": "Gain 15% additional Attack Damage from all sources."
+    },
+    "DA_SpearOfShojin": {
+      "stats": {
+        "scaleAD": 18.0,
+        "scaleAP": 18.0,
+        "TFTManaRegen": 1.0
+      },
+      "source_stat_line": "18% %i:scaleAD% 18% %i:scaleAP% 1 %i:TFTManaRegen%",
+      "source_description": "Attacks grant 5 bonus Mana."
+    },
+    "DA_InfinityEdge": {
+      "stats": {
+        "scaleAD": 35.0,
+        "scaleCrit": 35.0
+      },
+      "source_stat_line": "35% %i:scaleAD% 35% %i:scaleCrit%",
+      "source_description": "Gain <keyword>Precision</keyword>. <br><br><rules>Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage.</rules>"
+    },
+    "DA_GuinsoosRageblade": {
+      "stats": {
+        "scaleAP": 10.0,
+        "scaleAS": 10.0
+      },
+      "source_stat_line": "10% %i:scaleAP% 10% %i:scaleAS%",
+      "source_description": "Gain 7% stacking Attack Speed every second."
+    },
+    "DA_VoidStaff": {
+      "stats": {
+        "scaleAP": 35.0,
+        "scaleAS": 15.0,
+        "TFTManaRegen": 1.0
+      },
+      "source_stat_line": "35% %i:scaleAP% 15% %i:scaleAS% 1 %i:TFTManaRegen%",
+      "source_description": "Attacks and Ability damage 30% <keyword>Shred</keyword> the target for 5 seconds. This effect does not stack.<br><br><rules>Shred: Reduce Magic Resist</rules>"
+    },
+    "DA_NashorsTooth": {
+      "stats": {
+        "scaleHealth": 150.0,
+        "scaleAP": 15.0,
+        "scaleAS": 10.0,
+        "scaleCrit": 20.0
+      },
+      "source_stat_line": "150 %i:scaleHealth% 15% %i:scaleAP% 10% %i:scaleAS% 20% %i:scaleCrit% ",
+      "source_description": "Attacks grant 2 bonus Mana, increased to 4 if they critically strike."
+    },
+    "DA_LastWhisper": {
+      "stats": {
+        "scaleAD": 15.0,
+        "scaleAS": 20.0,
+        "scaleCrit": 20.0
+      },
+      "source_stat_line": "15% %i:scaleAD% 20% %i:scaleAS% 20% %i:scaleCrit%",
+      "source_description": "Attacks and Ability damage 30% <keyword>Sunders</keyword> the target for 3 seconds. This effect does not stack.<br><br><rules>Sunder: Reduce Armor</rules>"
+    },
+    "DA_RabadonsDeathcap": {
+      "stats": {
+        "scaleAP": 60.0
+      },
+      "source_stat_line": "60% %i:scaleAP%",
+      "source_description": "Gain 15% additional Ability Power from all sources."
+    },
+    "DA_ArchangelsStaff": {
+      "stats": {
+        "scaleAP": 30.0,
+        "TFTManaRegen": 1.0
+      },
+      "source_stat_line": "30% %i:scaleAP% 1 %i:TFTManaRegen%",
+      "source_description": "Gain 20% Ability Power every 5 seconds in combat."
+    },
+    "DA_JeweledGauntlet": {
+      "stats": {
+        "scaleAP": 35.0,
+        "scaleCrit": 35.0
+      },
+      "source_stat_line": "35% %i:scaleAP% 35% %i:scaleCrit%",
+      "source_description": "Gain <keyword>Precision</keyword>. <br><br><rules>Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage.</rules>"
+    },
+    "DA_BlueBuff": {
+      "stats": {
+        "scaleAD": 15.0,
+        "scaleAP": 15.0,
+        "TFTManaRegen": 6.0
+      },
+      "source_stat_line": "15% %i:scaleAD% 15% %i:scaleAP% 6 %i:TFTManaRegen%",
+      "source_description": "Combat Start: Gain 10 Mana."
+    },
+    "DA_SpiritVisage": {
+      "stats": {
+        "scaleHealth": 300.0,
+        "scaleDR": 10.0,
+        "TFTManaRegen": 2.0
+      },
+      "source_stat_line": "300 %i:scaleHealth% 10% %i:scaleDR% 2 %i:TFTManaRegen%",
+      "source_description": "Regenerate 2% of missing Health each second."
+    },
+    "DA_GargoyleStoneplate": {
+      "stats": {
+        "scaleHealth": 100.0,
+        "scaleArmor": 25.0,
+        "scaleMR": 25.0
+      },
+      "source_stat_line": "100 %i:scaleHealth% 25 %i:scaleArmor% 25 %i:scaleMR%",
+      "source_description": "Gain 10 Armor and 10 Magic Resist for each enemy targeting the holder."
+    },
+    "DA_DragonsClaw": {
+      "stats": {
+        "scaleMR": 60.0
+      },
+      "source_stat_line": "60 %i:scaleMR%",
+      "source_description": "Gain 6% max Health. Every 2 seconds, heal 2.5% max Health."
+    },
+    "DA_WarmogsArmor": {
+      "stats": {
+        "scaleHealth": 550.0
+      },
+      "source_stat_line": "550 %i:scaleHealth%",
+      "source_description": "Gain 18% max Health."
+    },
+    "DA_Component_BFSword": {
+      "stats": {
+        "scaleAD": 10.0
+      },
+      "source_stat_line": "10% %i:scaleAD%",
+      "source_description": "%i:scaleAD% +10% Attack Damage"
+    },
+    "DA_Component_ChainVest": {
+      "stats": {
+        "scaleArmor": 20.0
+      },
+      "source_stat_line": "20 %i:scaleArmor%",
+      "source_description": "%i:scaleArmor% +20 Armor"
+    },
+    "DA_Component_FryingPan": {
+      "stats": {},
+      "source_stat_line": "",
+      "source_description": "<rules>...why else would it be here?</rules>"
+    },
+    "DA_Component_GiantsBelt": {
+      "stats": {
+        "scaleHealth": 150.0
+      },
+      "source_stat_line": "150 %i:scaleHealth%",
+      "source_description": "%i:scaleHealth% +150 Health"
+    },
+    "DA_Component_NeedlesslyLargeRod": {
+      "stats": {
+        "scaleAP": 10.0
+      },
+      "source_stat_line": "10% %i:scaleAP%",
+      "source_description": "%i:scaleAP% +10% Ability Power"
+    },
+    "DA_Component_NegatronCloak": {
+      "stats": {
+        "scaleMR": 20.0
+      },
+      "source_stat_line": "20 %i:scaleMR%",
+      "source_description": "%i:scaleMR% +20 Magic Resist"
+    },
+    "DA_Component_RecurveBow": {
+      "stats": {
+        "scaleAS": 10.0
+      },
+      "source_stat_line": "10% %i:scaleAS%",
+      "source_description": "%i:scaleAS% +10% Attack Speed"
+    },
+    "DA_Component_SparringGloves": {
+      "stats": {
+        "scaleCrit": 20.0
+      },
+      "source_stat_line": "20% %i:scaleCrit%",
+      "source_description": "%i:scaleCrit% +20% Critical Strike Chance"
+    },
+    "DA_Component_Spatula": {
+      "stats": {},
+      "source_stat_line": "",
+      "source_description": "<rules>It must do something...</rules>"
+    },
+    "DA_Component_TearOfTheGoddess": {
+      "stats": {
+        "TFTManaRegen": 1.0
+      },
+      "source_stat_line": "1 %i:TFTManaRegen%",
+      "source_description": "%i:TFTManaRegen% +1 Mana Regeneration"
+    }
+  },
+  "assumptions": {
+    "hp_per_star": 1.8,
+    "ad_per_star": 1.5,
+    "crit_chance": 0.25,
+    "crit_multiplier": 1.4,
+    "tick_seconds": 0.1,
+    "move_seconds_per_hex": 0.4,
+    "cast_lock_seconds": 0.5,
+    "tank_mana_per_damage": 0.01,
+    "mana_lock_seconds": 1.0
+  }
+}

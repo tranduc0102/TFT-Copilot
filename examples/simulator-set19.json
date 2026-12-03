@@ -1,0 +1,10 @@
+{
+  "own": [
+    {"unit": "Taric", "star": 2, "pos": [0, 3], "items": ["DA_WarmogsArmor"]},
+    {"unit": "Ziggs", "star": 2, "pos": [3, 3], "items": ["DA_SpearOfShojin"]}
+  ],
+  "enemy": [
+    {"unit": "Lillia", "star": 2, "pos": [0, 3], "items": ["DA_WarmogsArmor"]},
+    {"unit": "Neeko", "star": 2, "pos": [3, 3], "items": ["DA_SpearOfShojin"]}
+  ]
+}

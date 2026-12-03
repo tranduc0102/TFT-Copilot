@@ -1,0 +1,20 @@
+{
+  "set": 19,
+  "status": "partial qualitative cross-check; not live calibration",
+  "sources": [
+    {"id": "vn-showcase", "url": "https://www.youtube.com/watch?v=jxLF5EojAwY", "title": "Bách khoa toàn thư kỹ năng 94 tướng cùng 47 tộc & hệ mới", "publisher": "Đấu Trường Chân Lý and TFT Cafe", "basis": "Vietnamese auto captions and selected video frames; pre-release showcase, not a clean controlled match"},
+    {"id": "riot-rundown", "url": "https://www.youtube.com/watch?v=r3oCjVF9nIc", "title": "TFT Set 19 Prismatic Tour PBE Rundown", "publisher": "Teamfight Tactics", "basis": "Official source located; opening frame inspected, combat sections not measured"},
+    {"id": "catalog", "url": "https://tactics.tools/info/units", "basis": "S19 tooltip snapshot and values, pinned by set19.json catalog hashes"}
+  ],
+  "references": [
+    {"apiName": "DA_Elise19", "video": "vn-showcase", "start": "12:33", "end": "12:46", "review": "narration and selected frame around 12:40", "model_change": "aim at highest damage enemy; hit first living enemy on discrete hex ray", "unverified": ["continuous hitbox width", "projectile speed", "release delay", "collision while units move"]},
+    {"apiName": "DA_Ziggs19", "video": "vn-showcase", "start": "12:46", "end": "12:54", "review": "narration only", "model": "primary target bomb with adjacent splash; numeric radius 1 from tooltip", "unverified": ["flight time", "cast lock", "precise hitbox"]},
+    {"apiName": "DA_Kennen19", "video": "vn-showcase", "start": "13:41", "end": "13:47", "review": "narration and frame at 13:41", "model": "adjacent periodic pulse; 1 second interval from tooltip, not a frame measurement", "unverified": ["pulse phase", "flat reduction order relative to armor"]},
+    {"apiName": "DA_Lillia19", "video": "vn-showcase", "start": "13:55", "end": "14:04", "review": "narration and frame at 13:56", "model": "heal and radius-1 strike centered on target as an interpretation of tooltip", "unverified": ["exact AoE center", "release delay", "animation timing"]},
+    {"apiName": "DA_Neeko19", "video": "vn-showcase", "start": "14:06", "end": "14:16", "review": "narration only", "model": "three damage packets in one tick; not three measured projectile arrivals", "unverified": ["spacing between streams", "travel speed", "retargeting"]},
+    {"apiName": "DA_Taric19", "video": "vn-showcase", "start": "14:41", "end": "14:46", "review": "narration only", "model": "self plus nearby damaged ally; 2-hex search radius remains an assumption", "unverified": ["ally selection tie-break", "search radius", "cast lock"]},
+    {"apiName": "DA_Karthus19", "review": "tooltip only; no video combat reviewed", "model": "single target delayed damage and 70% recast on kill; 0.5 second delay assumed", "unverified": ["release delay", "recast target selection", "whether damage persists after caster death"]}
+  ],
+  "measured_timing_parameters": [],
+  "calibration_requirements": ["same patch as catalog", "visible units, stars, items, traits, augments and prior stacks", "known playback speed and original FPS", "multiple casts from different board arrangements", "exclude visual effects from other champions", "hold out separate complete combats for validation"]
+}

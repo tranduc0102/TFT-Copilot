@@ -1,0 +1,8 @@
+{
+  "set": 6.5,
+  "trials": 100,
+  "seed": 1901,
+  "own": [{"apiName": "TFT6_Ahri", "star": 2, "pos": [3, 2], "items": []}],
+  "enemy": [{"apiName": "TFT6_Brand", "star": 2, "pos": [3, 4], "items": []}],
+  "augments": [[], []]
+}

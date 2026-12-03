@@ -18,7 +18,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from threading import BoundedSemaphore
 
 from backend.knowledge import Knowledge, render_state, diff_state
 from backend.llm import make_client
@@ -196,6 +197,57 @@ class ChatReq(BaseModel):
 
 
 # ---------------- 接口 ----------------
+
+_simulation_slot = BoundedSemaphore(1)
+
+
+class SimulationReq(BaseModel):
+    own: list[dict] = Field(min_length=1, max_length=28)
+    enemy: list[dict] = Field(min_length=1, max_length=28)
+    trials: int = Field(default=100, ge=1, le=200, strict=True)
+    seed: int = Field(default=1901, ge=0, le=4294967295, strict=True)
+    mode: Literal['basic', 'skills'] = 'skills'
+
+
+@app.get('/api/simulation/catalog')
+def simulation_catalog():
+    from simulation.season19 import Season19
+    from simulation.portraits import portrait_url
+    try:
+        engine = Season19()
+        return {'set': 19, 'patch': engine.rules['patch'], 'model_version': engine.rules['model_version'],
+                'champions': [{'name': u['name'], 'display': engine.names.get(u['name'], u['name']),
+                               'apiName': u['apiName'], 'icon': portrait_url(u['apiName']), 'skill': u['apiName'] in engine.rules['skills']}
+                              for u in engine.champions],
+                'items': [{'name': u['name'], 'display': engine.names.get(u['name'], u['name']), 'apiName': api, 'icon': portrait_url(api, 'items')}
+                          for api in engine.rules['items'] for u in [engine.items[api]]],
+                'limitations': engine.limitations('skills')}
+    except ValueError as exc:
+        raise HTTPException(409, str(exc))
+
+
+@app.post('/api/simulation')
+def simulate_battle(req: SimulationReq):
+    from simulation.season19 import Cancelled, Season19
+    if not _simulation_slot.acquire(blocking=False):
+        raise HTTPException(429, 'Đang chạy một bài mô phỏng. Hãy chờ bài hiện tại xong.')
+    try:
+        deadline = time.monotonic() + 15
+        return Season19().simulate(req.own, req.enemy, trials=req.trials, seed=req.seed, mode=req.mode,
+                                   cancelled=lambda: time.monotonic() > deadline)
+    except Cancelled:
+        raise HTTPException(408, 'Bài mô phỏng quá 15 giây. Hãy giảm số lượt hoặc số tướng.')
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    finally:
+        _simulation_slot.release()
+
+
+@app.get('/battle')
+def battle_page():
+    if os.environ.get('TFT_WEB_GUI', '1') == '0':
+        raise HTTPException(404, 'Giao diện web đã tắt trong cấu hình.')
+    return FileResponse(ROOT / 'frontend' / 'battle.html')
 
 @app.post("/api/session")
 def api_new_session():

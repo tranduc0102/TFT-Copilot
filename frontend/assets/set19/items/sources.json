@@ -1,0 +1,1266 @@
+{
+  "set": 19,
+  "note": "Original artwork from tactics.tools catalog. Characters and artwork belong to Riot Games; cached for local display.",
+  "images": [
+    {
+      "apiName": "DA_Component_BFSword",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_BFSword.png",
+      "file": "DA_Component_BFSword.webp",
+      "sha256": "327a806696773f69fed738ee9030eff96829b6e05e7025c10465bbb91750d0d5",
+      "bytes": 1530,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Component_RecurveBow",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_RecurveBow.png",
+      "file": "DA_Component_RecurveBow.webp",
+      "sha256": "48af615c33553028ac6aba3aed909f45a4fbab5ca1df339e8aac9533510be276",
+      "bytes": 16074,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_Component_NeedlesslyLargeRod",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_NeedlesslyLargeRod.png",
+      "file": "DA_Component_NeedlesslyLargeRod.webp",
+      "sha256": "3a719a30d115c059169d7e7f14e7c548882978e7ade22f81de53c82d5163174e",
+      "bytes": 22368,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_Component_TearOfTheGoddess",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_TearOfTheGoddess.png",
+      "file": "DA_Component_TearOfTheGoddess.webp",
+      "sha256": "d68d5df26073e788d2ee0cb5da31ed5fc3ebb07886a60513733ae3eb8f28e85b",
+      "bytes": 14568,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_Component_ChainVest",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_ChainVest.png",
+      "file": "DA_Component_ChainVest.webp",
+      "sha256": "22cf5318ed6c593a3163f0b784955ed5d313d81ba24f41963fdc5cf80d4c0002",
+      "bytes": 21270,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_Component_NegatronCloak",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_NegatronCloak.png",
+      "file": "DA_Component_NegatronCloak.webp",
+      "sha256": "6c972a55733a0ebaa923341c0a2a9efd41b98c75800f86c232e3100433eef296",
+      "bytes": 23916,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_Component_GiantsBelt",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_GiantsBelt.png",
+      "file": "DA_Component_GiantsBelt.webp",
+      "sha256": "1940b6edb7b5c4a06ca16eda2920341258f54f97a58014fe63975496a686e833",
+      "bytes": 1804,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Component_SparringGloves",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_SparringGloves.png",
+      "file": "DA_Component_SparringGloves.webp",
+      "sha256": "b740b229eefa7b0d360f2643a52dc5abf8f2a3b75d9543af4b1669c9967cc771",
+      "bytes": 16364,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_Component_Spatula",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_Spatula.png",
+      "file": "DA_Component_Spatula.webp",
+      "sha256": "f6171e69040acc28063d4864f8de9f9394ec4f016cbf9a94884733c4c4d1a6f7",
+      "bytes": 1660,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Component_FryingPan",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Component_FryingPan.png",
+      "file": "DA_Component_FryingPan.webp",
+      "sha256": "91b617b983df38c562825167257c35900ed7bf5dd031ee8ee713f986bc1243a7",
+      "bytes": 3648,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Deathblade",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Deathblade.png",
+      "file": "DA_Deathblade.webp",
+      "sha256": "37be4a18c8a50a2f43f9831978f5545abd298858dfef44fb01f63dd4070964c8",
+      "bytes": 1812,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_GiantSlayer",
+      "source": "https://ap.tft.tools/img/items_s14/DA_GiantSlayer.png",
+      "file": "DA_GiantSlayer.webp",
+      "sha256": "da8c7d53533a1c9889c39dc235087c02f51b0f938d866817e2d3372b21021330",
+      "bytes": 1306,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "apiName": "DA_HextechGunblade",
+      "source": "https://ap.tft.tools/img/items_s14/DA_HextechGunblade.png",
+      "file": "DA_HextechGunblade.webp",
+      "sha256": "5ae6aa4119b5e4fee3e097ff1655a2038c35e1c36d25c9fcd1f90d1fbbcea864",
+      "bytes": 5876,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_SpearOfShojin",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SpearOfShojin.png",
+      "file": "DA_SpearOfShojin.webp",
+      "sha256": "18a2b0632fd947f8d4bcebd9101c00d2635924ec76b4e909d3ca5a8e3e6398e0",
+      "bytes": 1922,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_EdgeOfNight",
+      "source": "https://ap.tft.tools/img/items_s14/DA_EdgeOfNight.png",
+      "file": "DA_EdgeOfNight.webp",
+      "sha256": "c432add749828e04a4940fb010ec69a74051edfdd4dbcb7f1b73c459f8d8d093",
+      "bytes": 1792,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Bloodthirster",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Bloodthirster.png",
+      "file": "DA_Bloodthirster.webp",
+      "sha256": "af306cb640e4829c10029b5465a79eb3787ba238e84c4b56f45f747e97f94c9a",
+      "bytes": 22364,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_SteraksGage",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SteraksGage.png",
+      "file": "DA_SteraksGage.webp",
+      "sha256": "d6b7726e5fb4da24da8275cbcc34da98e81bbf56fe51b747c12cf4eae7fbc79d",
+      "bytes": 2028,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_InfinityEdge",
+      "source": "https://ap.tft.tools/img/items_s14/DA_InfinityEdge.png",
+      "file": "DA_InfinityEdge.webp",
+      "sha256": "933d111af882d42be0e618314e8da9c6619b7bc95d11aa9910fbdc0b55b126f5",
+      "bytes": 2388,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_RedBuff",
+      "source": "https://ap.tft.tools/img/items_s14/DA_RedBuff.png",
+      "file": "DA_RedBuff.webp",
+      "sha256": "cd4f4ea64a439e2f433c5db5a8683e2d5b97aff987d56e33566973e3c3eed31e",
+      "bytes": 2118,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_GuinsoosRageblade",
+      "source": "https://ap.tft.tools/img/items_s14/DA_GuinsoosRageblade.png",
+      "file": "DA_GuinsoosRageblade.webp",
+      "sha256": "5ea63fb3ef227c0cf2df603d09e6b0291e59a0b6091e2dafdd3d119091b5ceaa",
+      "bytes": 1802,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_VoidStaff",
+      "source": "https://ap.tft.tools/img/items_s14/DA_VoidStaff.png",
+      "file": "DA_VoidStaff.webp",
+      "sha256": "c62264ad13495300396eae2702825945061edc8374a0af3ecfe618a3e3ad0512",
+      "bytes": 3314,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_TitansResolve",
+      "source": "https://ap.tft.tools/img/items_s14/DA_TitansResolve.png",
+      "file": "DA_TitansResolve.webp",
+      "sha256": "335a5da068c966d7ba567f4fd89e7931b8d48547bd057e0b04ceb8258dcab951",
+      "bytes": 5548,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_KrakensFury",
+      "source": "https://ap.tft.tools/img/items_s14/DA_KrakensFury.png",
+      "file": "DA_KrakensFury.webp",
+      "sha256": "7c6b4edf3ff49c3948bb6f84bbe27828b99c57dd9197e827cb565f4dd48e4860",
+      "bytes": 2364,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_NashorsTooth",
+      "source": "https://ap.tft.tools/img/items_s14/DA_NashorsTooth.png",
+      "file": "DA_NashorsTooth.webp",
+      "sha256": "d5711f09873d4d599209f76e45d49299eb20bc3bfa51c558198b0184b40db866",
+      "bytes": 1734,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_LastWhisper",
+      "source": "https://ap.tft.tools/img/items_s14/DA_LastWhisper.png",
+      "file": "DA_LastWhisper.webp",
+      "sha256": "9760929962d1703c1541ef4c950b0b5fd9a8a18f11bd1374f54cabe3f09d44d3",
+      "bytes": 1336,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_RabadonsDeathcap",
+      "source": "https://ap.tft.tools/img/items_s14/DA_RabadonsDeathcap.png",
+      "file": "DA_RabadonsDeathcap.webp",
+      "sha256": "49ae7290effc91f6aa882274e538838c1ebf6ca837ca901d173801f7e5d5191f",
+      "bytes": 23126,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_ArchangelsStaff",
+      "source": "https://ap.tft.tools/img/items_s14/DA_ArchangelsStaff.png",
+      "file": "DA_ArchangelsStaff.webp",
+      "sha256": "d314f2968d67fbeba30765acfeee96f2d18f507c6762da3ab7340f5d690bbe26",
+      "bytes": 1686,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Crownguard",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Crownguard.png",
+      "file": "DA_Crownguard.webp",
+      "sha256": "cc2e40bbf29338383ea6357c71679b607a2216d42002bd28f371eaec552aff6d",
+      "bytes": 1666,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_IonicSpark",
+      "source": "https://ap.tft.tools/img/items_s14/DA_IonicSpark.png",
+      "file": "DA_IonicSpark.webp",
+      "sha256": "09a0d2ac3ecedeef87337c4322a13ea6dd89eaa6b0f592df8e5b76435e5a64cc",
+      "bytes": 5000,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Morellonomicon",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Morellonomicon.png",
+      "file": "DA_Morellonomicon.webp",
+      "sha256": "9ac8844642ea7e7c671f3045d35ac1ec7194b279d6498b14ec0b216fd4f75875",
+      "bytes": 31180,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_JeweledGauntlet",
+      "source": "https://ap.tft.tools/img/items_s14/DA_JeweledGauntlet.png",
+      "file": "DA_JeweledGauntlet.webp",
+      "sha256": "30d240ceea738a97d279ee2caeb9d0a3e402a7b8aaf51c21fe5f335f26140927",
+      "bytes": 1682,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_BlueBuff",
+      "source": "https://ap.tft.tools/img/items_s14/DA_BlueBuff.png",
+      "file": "DA_BlueBuff.webp",
+      "sha256": "ae0c490faad1c23efef69035874aabc4498759c9b5202359a682be197ddbfb0c",
+      "bytes": 1528,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_ProtectorsVow",
+      "source": "https://ap.tft.tools/img/items_s14/DA_ProtectorsVow.png",
+      "file": "DA_ProtectorsVow.webp",
+      "sha256": "6f7aa0ba09a1d1a486558f482579b91c457e906e8a58cbbd4048d8a729e3ac4a",
+      "bytes": 4816,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_AdaptiveHelm",
+      "source": "https://ap.tft.tools/img/items_s14/DA_AdaptiveHelm.png",
+      "file": "DA_AdaptiveHelm.webp",
+      "sha256": "c72ea96350f36e794909f572ceed8d5cd703414a2d602ba579a6517eb98f6c57",
+      "bytes": 1942,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_SpiritVisage",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SpiritVisage.png",
+      "file": "DA_SpiritVisage.webp",
+      "sha256": "abdc351090f93a170503104cf7586358e4f00b52bf11c1f4da3ef430bce52cee",
+      "bytes": 4128,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_HandOfJustice",
+      "source": "https://ap.tft.tools/img/items_s14/DA_HandOfJustice.png",
+      "file": "DA_HandOfJustice.webp",
+      "sha256": "6d4259e278192a0373080c6eacf3629dda82026bb6ff5671ab7096815897ee80",
+      "bytes": 1726,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_BrambleVest",
+      "source": "https://ap.tft.tools/img/items_s14/DA_BrambleVest.png",
+      "file": "DA_BrambleVest.webp",
+      "sha256": "34ee949f7935f304deadf4fb40489dce9437b4302d8d332c7fa9d4cdef12761c",
+      "bytes": 23188,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_GargoyleStoneplate",
+      "source": "https://ap.tft.tools/img/items_s14/DA_GargoyleStoneplate.png",
+      "file": "DA_GargoyleStoneplate.webp",
+      "sha256": "dd845ad2430503f5b0870f0e9d13de2fbb51d52ec70b9ac6a6885c45dfbb0712",
+      "bytes": 2134,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_SunfireCape",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SunfireCape.png",
+      "file": "DA_SunfireCape.webp",
+      "sha256": "93d2245870203b77f6b281ce777a855b09ea9218d8c4ca0de287bef6bbfcdeea",
+      "bytes": 30530,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "apiName": "DA_SteadfastHeart",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SteadfastHeart.png",
+      "file": "DA_SteadfastHeart.webp",
+      "sha256": "9f9f6730ca9184fe423ffff9f0abea7a7b356471bf2369bb00906566f851ba1e",
+      "bytes": 5632,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_DragonsClaw",
+      "source": "https://ap.tft.tools/img/items_s14/DA_DragonsClaw.png",
+      "file": "DA_DragonsClaw.webp",
+      "sha256": "55b16aea917c6301ae13aa4865e429cb7e4d05b7f46e19c80d08e98b42d5fc75",
+      "bytes": 4250,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Evenshroud",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Evenshroud.png",
+      "file": "DA_Evenshroud.webp",
+      "sha256": "f6d992b8e37ffb34fd28761d37f1f4e587f5e2683e17306b4c1ec6b3e0a4754a",
+      "bytes": 1836,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Quicksilver",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Quicksilver.png",
+      "file": "DA_Quicksilver.webp",
+      "sha256": "fa6589fab2e0bd87e0d9eb1c4e9a41eb940f8dfa8d602bff2127dc03c3c86cc1",
+      "bytes": 1494,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_WarmogsArmor",
+      "source": "https://ap.tft.tools/img/items_s14/DA_WarmogsArmor.png",
+      "file": "DA_WarmogsArmor.webp",
+      "sha256": "eb414cb52c2ec0dd195af27403a63015e0f87c907c315db92244394ff2f5a571",
+      "bytes": 2530,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_StrikersFlail",
+      "source": "https://ap.tft.tools/img/items_s14/DA_StrikersFlail.png",
+      "file": "DA_StrikersFlail.webp",
+      "sha256": "c56c56a5f5ed8f6fc9c7cd856f32d940bf7fbce53bf3b7d867efbcb806a7ed09",
+      "bytes": 6348,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_ThiefsGloves",
+      "source": "https://ap.tft.tools/img/items_s14/DA_ThiefsGloves.png",
+      "file": "DA_ThiefsGloves.webp",
+      "sha256": "383517d924ca6585683ba1d292337ac3187e93a63602d94c903a65cea27040a2",
+      "bytes": 1248,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_TacticiansCrown",
+      "source": "https://ap.tft.tools/img/items_s14/DA_TacticiansCrown.png",
+      "file": "DA_TacticiansCrown.webp",
+      "sha256": "71e5ad310de82d6bd817973336b393c784e5c0ffee8e325366833c672667362d",
+      "bytes": 7746,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_TacticiansCape",
+      "source": "https://ap.tft.tools/img/items_s14/DA_TacticiansCape.png",
+      "file": "DA_TacticiansCape.webp",
+      "sha256": "5deaf1434b0d102e9e861be28049db2140f3f2c47769e9fb9df706caad81de9f",
+      "bytes": 6314,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_TacticiansShield",
+      "source": "https://ap.tft.tools/img/items_s14/DA_TacticiansShield.png",
+      "file": "DA_TacticiansShield.webp",
+      "sha256": "72a3b1b5f5fcea99cad73fc78c3a752b0cc6c5688bee96bceda0b13206f4a722",
+      "bytes": 6238,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Pentakill19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Pentakill19_Emblem.png",
+      "file": "DA_Pentakill19_Emblem.webp",
+      "sha256": "9a26cd9d019858ed7dc16f5ab3ccd255b8bf90867e750b2e3e8fa364f2b0f833",
+      "bytes": 4138,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Virtuosos19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Virtuosos19_Emblem.png",
+      "file": "DA_Virtuosos19_Emblem.webp",
+      "sha256": "e92c0366790815fcc86f383923e2ad1cb556e5a5ae670c5c9c1b4c0b1948859a",
+      "bytes": 2962,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_KDA19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_KDA19_Emblem.png",
+      "file": "DA_KDA19_Emblem.webp",
+      "sha256": "342bb819fdf776f1454e580ce1e8f6c13167b0a2ec0ebbc0e7b3976b0cfbe401",
+      "bytes": 3306,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Oceansong19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Oceansong19_Emblem.png",
+      "file": "DA_Oceansong19_Emblem.webp",
+      "sha256": "4b92cdf8891a0ee1218d4552265820599148b86331f0a1e350298a25893eb6aa",
+      "bytes": 3910,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Heartsteel19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Heartsteel19_Emblem.png",
+      "file": "DA_Heartsteel19_Emblem.webp",
+      "sha256": "db893aa61dd73db856b52c8aa483da81fb5fcb626614af5d4aece8c766f0bdac",
+      "bytes": 2860,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_IonicSpark19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_IonicSpark19_Emblem.png",
+      "file": "DA_IonicSpark19_Emblem.webp",
+      "sha256": "7159c472a502f7f3db35996c71b9c0e85c2cf956e948d65439ccb4713aa2e817",
+      "bytes": 3840,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_IllBeats19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_IllBeats19_Emblem.png",
+      "file": "DA_IllBeats19_Emblem.webp",
+      "sha256": "09e56688703ca277e209c4eb9cbc5c3de49d8d2956a7286f3d6e8d1cc68c45df",
+      "bytes": 3580,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_DemonVision19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_DemonVision19_Emblem.png",
+      "file": "DA_DemonVision19_Emblem.webp",
+      "sha256": "6822271a845bc963769cab0b880397da28425be75f6798217064e2fdcff6a18a",
+      "bytes": 3732,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Hitmaker19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Hitmaker19_Emblem.png",
+      "file": "DA_Hitmaker19_Emblem.webp",
+      "sha256": "3a335250e90e6e66b4eabe94c63f425826135c2c6055dcb6323c1c559cf82426",
+      "bytes": 4996,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Swiftstriker19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Swiftstriker19_Emblem.png",
+      "file": "DA_Swiftstriker19_Emblem.webp",
+      "sha256": "8b619bf2e9eda24d19f9411528fa134027d39168a5d4dedeb57a68ba997e32a3",
+      "bytes": 3518,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Arcanist19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Arcanist19_Emblem.png",
+      "file": "DA_Arcanist19_Emblem.webp",
+      "sha256": "552473569e85f42da7b83b90420fa01976dc1034c4be7816cd5de26bf213dcdf",
+      "bytes": 4538,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "TFT_Emblem_CHANGEME",
+      "source": "https://ap.tft.tools/img/items_s14/TFT_Emblem_CHANGEME.png",
+      "file": "TFT_Emblem_CHANGEME.webp",
+      "sha256": "139e814b1f1ad708406ce6e3e8c5090e92ddda52fb9c88320d0db742dc13f585",
+      "bytes": 3816,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Bodyguard19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Bodyguard19_Emblem.png",
+      "file": "DA_Bodyguard19_Emblem.webp",
+      "sha256": "ab146e91f9e550963a3c121c5d125e416f184829a05757933deaf2d52ea0bf21",
+      "bytes": 4432,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Mosher19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Mosher19_Emblem.png",
+      "file": "DA_Mosher19_Emblem.webp",
+      "sha256": "fd28e521a8d96a5b01756fe0ce1aa8e986d89ca04bb6335527a994f154814913",
+      "bytes": 3344,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Frontman19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Frontman19_Emblem.png",
+      "file": "DA_Frontman19_Emblem.webp",
+      "sha256": "e53ee4f11d421b0d37231773caecda3be8b560e3eb2db56cdb53f38ed42ad4b3",
+      "bytes": 4090,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Renegade19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Renegade19_Emblem.png",
+      "file": "DA_Renegade19_Emblem.webp",
+      "sha256": "e4b789d7db6975f67a6d4ead9b3db14a8ef31e634cd6b1bc16789ab33fd0f16f",
+      "bytes": 4564,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Choreographer19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Choreographer19_Emblem.png",
+      "file": "DA_Choreographer19_Emblem.webp",
+      "sha256": "efa81eb89e57c229d0b6697f355c743ea2e1f11b007500bc0229882d2d14b2aa",
+      "bytes": 3958,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_GlitterBomb19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_GlitterBomb19_Emblem.png",
+      "file": "DA_GlitterBomb19_Emblem.webp",
+      "sha256": "8c061c472b2879b83ebbf0ac30152db24e9f83bb2dc65c96123873838c0108cb",
+      "bytes": 4428,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Jazz19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Jazz19_Emblem.png",
+      "file": "DA_Jazz19_Emblem.webp",
+      "sha256": "53d2861fb6c3aa7c09566574d7ef8f3a458d172654bc4ecefeea070717783ce1",
+      "bytes": 4428,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Juggernaut19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Juggernaut19_Emblem.png",
+      "file": "DA_Juggernaut19_Emblem.webp",
+      "sha256": "304f77c027f5a1f2f11a3f0300b11b6b01f8bb996ffcb096b43e2a0524096765",
+      "bytes": 3902,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Manager19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Manager19_Emblem.png",
+      "file": "DA_Manager19_Emblem.webp",
+      "sha256": "5afcfcb7f8a5496f60079ec093c22be3096f289b4c6d82ca1b3483e131c0ec47",
+      "bytes": 4246,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_TrueDamage19_Emblem",
+      "source": "https://ap.tft.tools/img/items_s14/DA_TrueDamage19_Emblem.png",
+      "file": "DA_TrueDamage19_Emblem.webp",
+      "sha256": "3b548b0bcf927153037cab93aed8745beff41a77477740cee3684bef56e9ad5c",
+      "bytes": 4374,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_VoidGauntlet",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_VoidGauntlet.png",
+      "file": "DA_Artifact_VoidGauntlet.webp",
+      "sha256": "ebcef3bb72aa3a30437f023c64b135915b6937e31ab9fad7759e87ee1113a33d",
+      "bytes": 4314,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_DeathsDefiance",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_DeathsDefiance.png",
+      "file": "DA_Artifact_DeathsDefiance.webp",
+      "sha256": "4936d46494b7f0d107f08ada7225fba02c05598d0588acf2707c59fd8faab59c",
+      "bytes": 1906,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_EternalPact",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_EternalPact.png",
+      "file": "DA_Artifact_EternalPact.webp",
+      "sha256": "9353e0c7ccc69167c8a8192a4df1ae4f90fb327b6e648234c690155da685bb5c",
+      "bytes": 4892,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_InfinityForce",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_InfinityForce.png",
+      "file": "DA_Artifact_InfinityForce.webp",
+      "sha256": "aadb65d9456165e687e1408a1db582f6480cc4a7645f9aeb3e75377171b05163",
+      "bytes": 2292,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_Manazane",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_Manazane.png",
+      "file": "DA_Artifact_Manazane.webp",
+      "sha256": "2ff809cf21b5517432138f16eba33e39825d2fc2ba1dff3b2eeb09ea5f016506",
+      "bytes": 2160,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_GoldCollector",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_GoldCollector.png",
+      "file": "DA_Artifact_GoldCollector.webp",
+      "sha256": "d5b33a054a174ff708c48375e936854eedf6ef9eef90791e43058c0a61c63f26",
+      "bytes": 2360,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_ZhonyasParadox",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_ZhonyasParadox.png",
+      "file": "DA_Artifact_ZhonyasParadox.webp",
+      "sha256": "bc19e9bebd5b5488cedb8a2e30cef1cd02c9c15ac8059cb646ddc7050fde0c94",
+      "bytes": 2384,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_Hullcrusher",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_Hullcrusher.png",
+      "file": "DA_Artifact_Hullcrusher.webp",
+      "sha256": "c1f34cbeba44e9db530232a947fb3450620655ea724ed0d1836fb41963e6c14b",
+      "bytes": 2276,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_HorizonFocus",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_HorizonFocus.png",
+      "file": "DA_Artifact_HorizonFocus.webp",
+      "sha256": "460e92f450b6027e69d8756a18d978407d6968bccbf2491537077509653c29b9",
+      "bytes": 2368,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_HellfireHatchet",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_HellfireHatchet.png",
+      "file": "DA_Artifact_HellfireHatchet.webp",
+      "sha256": "d49419e35847240f5c1799fd48ef067340973944a56dd9dda5523e81b7eacdf6",
+      "bytes": 4534,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_MogulsMail",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_MogulsMail.png",
+      "file": "DA_Artifact_MogulsMail.webp",
+      "sha256": "f617ff40e33f6f020d080cc2dba8db260b94e2aaaa53344ce552ff49501650be",
+      "bytes": 1880,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_CappaJuice",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_CappaJuice.png",
+      "file": "DA_Artifact_CappaJuice.webp",
+      "sha256": "b344eedfbde9fc03fa196d90ffcff1d86a970edf6be9ca8769df3044d3b5c51c",
+      "bytes": 4288,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_GamblersBlade",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_GamblersBlade.png",
+      "file": "DA_Artifact_GamblersBlade.webp",
+      "sha256": "5e0a51def751dd588be4608f8145ec70de63731090c44304c211f91ec1c35548",
+      "bytes": 1338,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_BlightingJewel",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_BlightingJewel.png",
+      "file": "DA_Artifact_BlightingJewel.webp",
+      "sha256": "ed378a989a7a2a4a921b478753e01de6bb3b3403211767a4372e6f48504ee87e",
+      "bytes": 1744,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_AegisOfDawn",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_AegisOfDawn.png",
+      "file": "DA_Artifact_AegisOfDawn.webp",
+      "sha256": "6b77374679bd0d4219b846a8b919fe4a1352d6a1dcef30d1586bb3411799832a",
+      "bytes": 5610,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_AegisOfDusk",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_AegisOfDusk.png",
+      "file": "DA_Artifact_AegisOfDusk.webp",
+      "sha256": "1c209b491c594e8228b5f18c92c2ba18f52c250e5f49f63fe7f2cb134c14f9df",
+      "bytes": 4256,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_Fishbones",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_Fishbones.png",
+      "file": "DA_Artifact_Fishbones.webp",
+      "sha256": "637edf5b263f87681c8aed7b2635a18fc7bba810df5e91faa5a5071ca64e0095",
+      "bytes": 1918,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_ForbiddenIdol",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_ForbiddenIdol.png",
+      "file": "DA_Artifact_ForbiddenIdol.webp",
+      "sha256": "90546845538668d06fb98bdcb1d9542e7c81c280a0e05e212b6772d25b0bdd85",
+      "bytes": 1756,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_LichBane",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_LichBane.png",
+      "file": "DA_Artifact_LichBane.webp",
+      "sha256": "c4699bbe58733c8cadbefab9c62309b98118ed3020c666c4f79a7c347c7e94aa",
+      "bytes": 1634,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_LightshieldCrest",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_LightshieldCrest.png",
+      "file": "DA_Artifact_LightshieldCrest.webp",
+      "sha256": "b01e6a6d461f0270e636e7513c3933aca823b985f2eb81b504eb36def663ee0d",
+      "bytes": 2170,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_LudensTempest",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_LudensTempest.png",
+      "file": "DA_Artifact_LudensTempest.webp",
+      "sha256": "f14668ed6d702f1480a8d167582d5efecde1e23d4b74c158748a7a8697af1a76",
+      "bytes": 2068,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_Mittens",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_Mittens.png",
+      "file": "DA_Artifact_Mittens.webp",
+      "sha256": "d47347ed79d407dd90d291bf89f2a1b50626f027952de34ed4b9330f22963e3f",
+      "bytes": 1412,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_RapidFireCannon",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_RapidFireCannon.png",
+      "file": "DA_Artifact_RapidFireCannon.webp",
+      "sha256": "ef76d245ecfb64e43ec113fb08b43eb26b3a5097066e985789555ef51435489d",
+      "bytes": 2060,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_SeekersArmguard",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_SeekersArmguard.png",
+      "file": "DA_Artifact_SeekersArmguard.webp",
+      "sha256": "51f6694aad51085a7af356c188f995c8c4e4d71e977d63543a175d92f37b18d4",
+      "bytes": 1576,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_SilvermereDawn",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_SilvermereDawn.png",
+      "file": "DA_Artifact_SilvermereDawn.webp",
+      "sha256": "f14a107d5533a8fccd037a24806d5ba867bbcfb24bd5ab258dee117def5241f1",
+      "bytes": 2226,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Item_Artifact_TalismanOfAscension",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Item_Artifact_TalismanOfAscension.png",
+      "file": "DA_Item_Artifact_TalismanOfAscension.webp",
+      "sha256": "155cf09ee2d173b15f626babe8fedd1ac70b64bcfbd22b2f18c83962fe853806",
+      "bytes": 1770,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_WitsEnd",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_WitsEnd.png",
+      "file": "DA_Artifact_WitsEnd.webp",
+      "sha256": "3e0899310a18d3f493ebe800b911588e9dc448b39e93084089fc938c9a58ae57",
+      "bytes": 1708,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "apiName": "DA_Artifact_TheIndomitable",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_TheIndomitable.png",
+      "file": "DA_Artifact_TheIndomitable.webp",
+      "sha256": "69aaa230dee272267f44d41ca425afc4555feef71830a0b7dc7622a4a792bd92",
+      "bytes": 3806,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_NavoriFlickerblade",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_NavoriFlickerblade.png",
+      "file": "DA_Artifact_NavoriFlickerblade.webp",
+      "sha256": "2fae547f359156a72392900b20654c5d3dc23a85cf4dabb23bf0342855e59bbd",
+      "bytes": 3062,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_StatikkShiv",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_StatikkShiv.png",
+      "file": "DA_Artifact_StatikkShiv.webp",
+      "sha256": "fa94e8c0160d4d80226c8348ec300b22d80eade430936d2f7d7a0c359ded65c6",
+      "bytes": 3348,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_TitanicHydra",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_TitanicHydra.png",
+      "file": "DA_Artifact_TitanicHydra.webp",
+      "sha256": "2220ee379c2d4c61c29f06793c3b8b8a913ca653328cd067c610f2ecd1d91a6b",
+      "bytes": 4488,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_Artifact_Dawncore",
+      "source": "https://ap.tft.tools/img/items_s14/DA_Artifact_Dawncore.png",
+      "file": "DA_Artifact_Dawncore.webp",
+      "sha256": "83763d6842c9ca4440a9b83bcbf4248432c592f9856dfc9655b79771795e099d",
+      "bytes": 3864,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_DeathbladeRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_DeathbladeRadiant.png",
+      "file": "DA_DeathbladeRadiant.webp",
+      "sha256": "6f0c48fa6aeb622806cf3afa8be31ed5e8a3694e070bc9e717e8790939b5ebc3",
+      "bytes": 4630,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_GiantSlayer_Radiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_GiantSlayer_Radiant.png",
+      "file": "DA_GiantSlayer_Radiant.webp",
+      "sha256": "eeca3f3a34158c41e3ed556f89a4ec99eb4973545f39023855bcf66b1e0d9b55",
+      "bytes": 5312,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_HextechGunbladeRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_HextechGunbladeRadiant.png",
+      "file": "DA_HextechGunbladeRadiant.webp",
+      "sha256": "2a0004a7eb70e7ffd38efa2c38a206041dd36213d744057d9bedc07a39a6a7fd",
+      "bytes": 5754,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_SpearOfShojinRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SpearOfShojinRadiant.png",
+      "file": "DA_SpearOfShojinRadiant.webp",
+      "sha256": "3b11adbe33cf7870f15bd6e66f9e30e4bf1de64d0866aa0c39254078a744539d",
+      "bytes": 5270,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_EdgeOfNightRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_EdgeOfNightRadiant.png",
+      "file": "DA_EdgeOfNightRadiant.webp",
+      "sha256": "952ecd401e107be032aa30f71db145a47fb86f5e064e82e65b78cf113b9bef4e",
+      "bytes": 4748,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_BloodthirsterRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_BloodthirsterRadiant.png",
+      "file": "DA_BloodthirsterRadiant.webp",
+      "sha256": "d906d6a8a3b110105628e41394a4ff15668e0adf73c6b80a06f18df883d6175d",
+      "bytes": 4912,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_SteraksGageRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SteraksGageRadiant.png",
+      "file": "DA_SteraksGageRadiant.webp",
+      "sha256": "9d9690e89cb283fa25019a41b1019a9a73814f31bf0f0cabfa954b42da67920a",
+      "bytes": 5272,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_InfinityEdgeRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_InfinityEdgeRadiant.png",
+      "file": "DA_InfinityEdgeRadiant.webp",
+      "sha256": "d72cce18ba8e41a74058d45cbac3986184597a98ce1de0dfdea981cfe3a9a4e9",
+      "bytes": 4842,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_RedBuffRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_RedBuffRadiant.png",
+      "file": "DA_RedBuffRadiant.webp",
+      "sha256": "3f84635037d2f927ac8b04291e94ef4bbf1c8a47738dac82201643f8d0d3981f",
+      "bytes": 2962,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_GuinsoosRagebladeRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_GuinsoosRagebladeRadiant.png",
+      "file": "DA_GuinsoosRagebladeRadiant.webp",
+      "sha256": "1ada96e36b1c466f4fee5ce5225acac2861bf507a655e9c03a77f5950d4f00c0",
+      "bytes": 5244,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_VoidStaffRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_VoidStaffRadiant.png",
+      "file": "DA_VoidStaffRadiant.webp",
+      "sha256": "969aee7f8930d9b7e96590860c49dee39993e2efef7a6e934314fc38cec78921",
+      "bytes": 3870,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_TitansResolve_Radiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_TitansResolve_Radiant.png",
+      "file": "DA_TitansResolve_Radiant.webp",
+      "sha256": "c95efb08407ca31004b180fbe0975ef7609bdfee8d8bb87c815f50c35a81c329",
+      "bytes": 5890,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_KrakensFury_Radiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_KrakensFury_Radiant.png",
+      "file": "DA_KrakensFury_Radiant.webp",
+      "sha256": "f12b2207f52ad3f93a5bc9aa4ab041029e2be9a5cc3e6d402756c1113e58e6e9",
+      "bytes": 4306,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_NashorsToothRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_NashorsToothRadiant.png",
+      "file": "DA_NashorsToothRadiant.webp",
+      "sha256": "2777dd1be440349e2e596114260201937e2f827b9e59402ab787657388de9e45",
+      "bytes": 4168,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_LastWhisperRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_LastWhisperRadiant.png",
+      "file": "DA_LastWhisperRadiant.webp",
+      "sha256": "959e4343e1a1209590ab47f0d69138e01e65e3d90762372e925675572632958e",
+      "bytes": 3956,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_RabadonsDeathcap_Radiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_RabadonsDeathcap_Radiant.png",
+      "file": "DA_RabadonsDeathcap_Radiant.webp",
+      "sha256": "9e1cebbcc9dcc9fd8a3cff383e942384c823d3f8ade76af0a303bbd775baf740",
+      "bytes": 5008,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_ArchangelsStaffRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_ArchangelsStaffRadiant.png",
+      "file": "DA_ArchangelsStaffRadiant.webp",
+      "sha256": "c6a2dbe1f7c166cda238c80927798dad65869ad30aa104f2b263c2870ed0a884",
+      "bytes": 4826,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_CrownguardRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_CrownguardRadiant.png",
+      "file": "DA_CrownguardRadiant.webp",
+      "sha256": "ddfd0b7651f9f1c071c09c336a0795b002b6c5979d029af84e852628a169794e",
+      "bytes": 4578,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_IonicSparkRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_IonicSparkRadiant.png",
+      "file": "DA_IonicSparkRadiant.webp",
+      "sha256": "f824a49427d2acfee64142f62f775afe9b5c0b49d1f8c1e512248a3fade48a42",
+      "bytes": 5698,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_MorellonomiconRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_MorellonomiconRadiant.png",
+      "file": "DA_MorellonomiconRadiant.webp",
+      "sha256": "dd37b41d8718fc21a3e88bdfa3c249b611fa2893c282fd4536a4c67a4749d7e6",
+      "bytes": 5118,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_JeweledGauntletRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_JeweledGauntletRadiant.png",
+      "file": "DA_JeweledGauntletRadiant.webp",
+      "sha256": "53de3e110957d15e39574c9b173e7a90b7e18c6c958d4044b974d77770c65c01",
+      "bytes": 4712,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_BlueBuffRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_BlueBuffRadiant.png",
+      "file": "DA_BlueBuffRadiant.webp",
+      "sha256": "ad8565e8b0e720d317f695041b21be71d6dc7539fd0da857bae7094a700fc938",
+      "bytes": 3912,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_ProtectorsVowRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_ProtectorsVowRadiant.png",
+      "file": "DA_ProtectorsVowRadiant.webp",
+      "sha256": "4fbffaa33d49d62c4b7e8d9ed661ec91cbbad571217ef3977edc79ebb5ac3d5e",
+      "bytes": 5018,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_AdaptiveHelm_Radiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_AdaptiveHelm_Radiant.png",
+      "file": "DA_AdaptiveHelm_Radiant.webp",
+      "sha256": "e471b82ae6d321c869c96e3bea1feb119dd3f97708f3215d055f58549fe79bcb",
+      "bytes": 4794,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_SpiritVisage_Radiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SpiritVisage_Radiant.png",
+      "file": "DA_SpiritVisage_Radiant.webp",
+      "sha256": "97608d286cbdd4ed73286715b2e2664fa8281c1664c08e9cbd435f8926ef27a8",
+      "bytes": 4122,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_HandOfJusticeRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_HandOfJusticeRadiant.png",
+      "file": "DA_HandOfJusticeRadiant.webp",
+      "sha256": "4852e86f72dd79806a437017489926cdd6ea1c6621ce6cdf54ab077905601bda",
+      "bytes": 4268,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_BrambleVestRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_BrambleVestRadiant.png",
+      "file": "DA_BrambleVestRadiant.webp",
+      "sha256": "22bfa45fea1db8af13e7d6855431c56a41b5e0f93d1a6d0d5e01156128dffb95",
+      "bytes": 4944,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_GargoyleStoneplate_Radiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_GargoyleStoneplate_Radiant.png",
+      "file": "DA_GargoyleStoneplate_Radiant.webp",
+      "sha256": "f2bb48b1955b448d9c5251195e6fe2192f218863381c9d0fd4e30f5918ff6850",
+      "bytes": 5256,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_SunfireCape_Radiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SunfireCape_Radiant.png",
+      "file": "DA_SunfireCape_Radiant.webp",
+      "sha256": "abac3e40b30b5b37db178ca35f19f28ad126f72608b2e6f09021d1f5601417ed",
+      "bytes": 5890,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_SteadfastHeartRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_SteadfastHeartRadiant.png",
+      "file": "DA_SteadfastHeartRadiant.webp",
+      "sha256": "d57b3e64d740d36a7d304f317be479e8785773fdc037a60760cd8d16a52b6b76",
+      "bytes": 5242,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_DragonsClawRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_DragonsClawRadiant.png",
+      "file": "DA_DragonsClawRadiant.webp",
+      "sha256": "2e8097ebcb6bf93cee9ef3712731e94ac184de5a4a9fd2c3192e30c16c465138",
+      "bytes": 4832,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_EvenshroudRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_EvenshroudRadiant.png",
+      "file": "DA_EvenshroudRadiant.webp",
+      "sha256": "5e5b385e23f07c26b6fd989beb04723b5e5b820b74dd985bbd58e987c2b98489",
+      "bytes": 3628,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_QuicksilverRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_QuicksilverRadiant.png",
+      "file": "DA_QuicksilverRadiant.webp",
+      "sha256": "9e2980f2693fd005958c8cf6804856ef369c4667d4a918f4658826b7fb9a951e",
+      "bytes": 4476,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_WarmogsArmorRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_WarmogsArmorRadiant.png",
+      "file": "DA_WarmogsArmorRadiant.webp",
+      "sha256": "40dd1953e897a140ef01b28562c0617e72c70caed69cbd269a0aa080334720b6",
+      "bytes": 5906,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_StrikersFlailRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_StrikersFlailRadiant.png",
+      "file": "DA_StrikersFlailRadiant.webp",
+      "sha256": "321f0a489a8d88b2170c6bbbf562aae30f865ef5215c60a7b4f7ef70a579bfa6",
+      "bytes": 6324,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_ThiefsGlovesRadiant",
+      "source": "https://ap.tft.tools/img/items_s14/DA_ThiefsGlovesRadiant.png",
+      "file": "DA_ThiefsGlovesRadiant.webp",
+      "sha256": "892cc17537a5573e296fe19789d5c0f1688c1d769cf3252cb513a32f9557f6a9",
+      "bytes": 3786,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "apiName": "DA_RadiantLuckyItemChest",
+      "source": "https://ap.tft.tools/img/items_s14/DA_RadiantLuckyItemChest.png",
+      "file": "DA_RadiantLuckyItemChest.webp",
+      "sha256": "648962a04fde8f832ea0f65c895214721a97d0139ca44d8b8b9c2fdfa98388a0",
+      "bytes": 4646,
+      "width": 128,
+      "height": 128
+    }
+  ]
+}
