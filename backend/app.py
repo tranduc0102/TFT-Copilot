@@ -204,6 +204,8 @@ _simulation_slot = BoundedSemaphore(1)
 class SimulationReq(BaseModel):
     own: list[dict] = Field(min_length=1, max_length=28)
     enemy: list[dict] = Field(min_length=1, max_length=28)
+    own_augments: list[str] = Field(default_factory=list, max_length=3)
+    enemy_augments: list[str] = Field(default_factory=list, max_length=3)
     trials: int = Field(default=100, ge=1, le=200, strict=True)
     seed: int = Field(default=1901, ge=0, le=4294967295, strict=True)
     mode: Literal['basic', 'skills'] = 'skills'
@@ -255,7 +257,7 @@ def simulation_catalog():
                     'max_mana': max_mana,
                 },
             })
-        from simulation import items19
+        from simulation import items19, traits19
         items = []
         for api, rule in engine.rules['items'].items():
             u = engine.items[api]
@@ -278,8 +280,27 @@ def simulation_catalog():
             'thresholds': meta['thresholds'],
             'unique': meta['unique'],
             'count_mode': meta.get('count_mode', 'units'),
+            'tier_effects': {str(k): v for k, v in traits19.TRAIT_TIER_SUMMARIES.get(tapi, {}).items()},
             'desc': engine.descriptions.get(tapi, ''),
         } for tapi, meta in trait_rules.items()]
+        aug_rules = engine.rules.get('augments', {})
+        augments = []
+        combat_aug_count = 0
+        for a in engine.augment_list:
+            api = a['apiName']
+            am = aug_rules.get(api, {})
+            kind = am.get('kind', 'economy')
+            if kind == 'combat':
+                combat_aug_count += 1
+            augments.append({
+                'apiName': api,
+                'name': a['name'],
+                'display': am.get('display', engine.names.get(a['name'], a['name'])),
+                'tier': am.get('tier', 'gold'),
+                'kind': kind,
+                'summary_vi': am.get('summary_vi', ''),
+                'desc': engine.descriptions.get(api, a.get('desc', '')),
+            })
         return {
             'set': 19,
             'patch': engine.rules['patch'],
@@ -287,6 +308,7 @@ def simulation_catalog():
             'champions': champions,
             'items': items,
             'traits': traits,
+            'augments': augments,
             'assumptions': engine.a,
             'counts': {
                 'champions': len(champions),
@@ -295,6 +317,8 @@ def simulation_catalog():
                 'passives_implemented': passives_impl,
                 'traits': len(traits),
                 'items': len(items),
+                'augments': len(augments),
+                'combat_augments': combat_aug_count,
             },
             'limitations': engine.limitations('skills'),
         }
@@ -309,8 +333,12 @@ def simulate_battle(req: SimulationReq):
         raise HTTPException(429, 'Đang chạy một bài mô phỏng. Hãy chờ bài hiện tại xong.')
     try:
         deadline = time.monotonic() + 15
-        return Season19().simulate(req.own, req.enemy, trials=req.trials, seed=req.seed, mode=req.mode,
-                                   cancelled=lambda: time.monotonic() > deadline)
+        return Season19().simulate(
+            req.own, req.enemy,
+            own_augments=req.own_augments, enemy_augments=req.enemy_augments,
+            trials=req.trials, seed=req.seed, mode=req.mode,
+            cancelled=lambda: time.monotonic() > deadline,
+        )
     except Cancelled:
         raise HTTPException(408, 'Bài mô phỏng quá 15 giây. Hãy giảm số lượt hoặc số tướng.')
     except ValueError as exc:

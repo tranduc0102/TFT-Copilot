@@ -148,6 +148,7 @@ class Fighter:
     base_max_hp: float = 0.0
     item_bonus_hp: float = 0.0
     trait_bonus_hp: float = 0.0
+    augment_bonus_hp: float = 0.0
     passive_bonus_hp: float = 0.0
     skill_bonus_hp: float = 0.0
     star_base_ad: float = 1.0
@@ -336,7 +337,7 @@ class CombatContext:
         if f.max_mana > 0 and (ignore_lock or self.now + EPS >= f.mana_locked_until):
             if self.mode == 'skills' and f.api in _SPECIAL_MANA_APIS and not ignore_lock:
                 return
-            mult = 1.0 + 0.15 * f.items['DA_AdaptiveHelm'] + 0.30 * f.items['DA_AdaptiveHelm_Radiant']
+            mult = 1.0 + 0.15 * f.items['DA_AdaptiveHelm'] + 0.30 * f.items['DA_AdaptiveHelm_Radiant'] + f.state.get('promised_mana_mult', 0.0)
             if self.now + EPS >= self.engine.a.get('overtime_start_seconds', 30.0):
                 mult *= 1.5
             f.mana = min(f.max_mana, f.mana + amount * mult)
@@ -352,8 +353,12 @@ class CombatContext:
         if self.now + EPS >= self.engine.a.get('overtime_start_seconds', 30.0):
             amount *= 0.5
         gained = max(0.0, min(amount, f.max_hp - f.hp))
+        overflow = max(0.0, amount - gained)
         f.hp += gained
         f.healing += gained
+        if overflow > 0 and f.state.get('celestial_cap', 0.0) > 0:
+            from simulation import augments19
+            augments19.on_heal_overflow(f, overflow, self)
 
     def add_max_hp(self, f, amount, temp_duration=0.0):
         if amount <= 0:
@@ -421,9 +426,32 @@ class Season19:
             for item in group:
                 for key in [item['name'], item['apiName'], self.names.get(item['name'], item['name'])]:
                     self.items[key] = item
+        self.augment_list = json.loads((pack / 'augments.json').read_text(encoding='utf-8'))
+        self.augments = {}
+        for aug in self.augment_list:
+            self.augments[aug['apiName']] = aug
+            self.augments.setdefault(aug['name'], aug)
+            vi = self.names.get(aug['name'], aug['name'])
+            self.augments.setdefault(vi, aug)
         self.a = self.rules['assumptions']
         from simulation.skills19 import HANDLERS
         self.handlers = HANDLERS
+
+    def prepare_augments(self, augs):
+        if augs is None:
+            return []
+        if not isinstance(augs, list) or len(augs) > 3:
+            raise ValueError('Mỗi bên chọn tối đa 3 lõi công nghệ.')
+        seen, out = set(), []
+        for entry in augs:
+            if not isinstance(entry, str) or entry not in self.augments:
+                raise ValueError('Lõi công nghệ không tồn tại: ' + str(entry))
+            api = self.augments[entry]['apiName']
+            if api in seen:
+                raise ValueError('Không chọn trùng lõi công nghệ trên cùng một bên.')
+            seen.add(api)
+            out.append(api)
+        return out
 
     def prepare(self, board, side, mode):
         if not isinstance(board, list) or not 1 <= len(board) <= 28:
@@ -522,7 +550,8 @@ class Season19:
         items19.init_fighter_items(f, sums)
         return f
 
-    def simulate(self, own, enemy, *, trials=100, seed=1901, mode='skills', max_seconds=60,
+    def simulate(self, own, enemy, *, own_augments=None, enemy_augments=None,
+                 trials=100, seed=1901, mode='skills', max_seconds=60,
                  progress=None, cancelled=None):
         if mode not in ['basic', 'skills']:
             raise ValueError('Chế độ cần là basic hoặc skills.')
@@ -531,6 +560,14 @@ class Season19:
         if type(max_seconds) not in (int, float) or not math.isfinite(max_seconds) or not 1 <= max_seconds <= 120:
             raise ValueError('Giới hạn giao tranh cần 1–120 giây.')
         prepared = self.prepare(own, 0, mode) + self.prepare(enemy, 1, mode)
+        own_aug_apis = self.prepare_augments(own_augments)
+        enemy_aug_apis = self.prepare_augments(enemy_augments)
+        side_augments = {0: own_aug_apis, 1: enemy_aug_apis}
+        aug_rules = self.rules.get('augments', {})
+        aug_summary = {
+            'own': [{'apiName': api, **aug_rules.get(api, {'display': api, 'tier': 'gold', 'kind': 'economy', 'summary_vi': ''})} for api in own_aug_apis],
+            'enemy': [{'apiName': api, **aug_rules.get(api, {'display': api, 'tier': 'gold', 'kind': 'economy', 'summary_vi': ''})} for api in enemy_aug_apis],
+        }
         from simulation import traits19
         sample_units = [self.fighter(entry, i, mode=mode) for i, entry in enumerate(prepared)]
         trait_summary = traits19.compute_traits(self, sample_units) if mode == 'skills' else {0: {'list': []}, 1: {'list': []}}
@@ -544,6 +581,7 @@ class Season19:
             outcome, seconds, frames = self.combat(
                 units, random.Random((seed + trial) & 0xFFFFFFFF),
                 mode, max_seconds, trial == 0, cancelled,
+                side_augments=side_augments,
             )
             if outcome in (0, 1):
                 wins[outcome] += 1
@@ -561,7 +599,8 @@ class Season19:
                     'item_bonus_hp': round(f.item_bonus_hp, 1),
                     'start_mana': round(f.start_mana, 1),
                     'max_mana': f.max_mana,
-                    'max_hp': 0.0, 'bonus_hp': 0.0, 'trait_bonus_hp': 0.0, 'skill_bonus_hp': 0.0,
+                    'max_hp': 0.0, 'bonus_hp': 0.0, 'trait_bonus_hp': 0.0,
+                    'augment_bonus_hp': 0.0, 'skill_bonus_hp': 0.0,
                     'damage': 0.0, 'healing': 0.0, 'shielding': 0.0,
                     'attacks': 0.0, 'casts': 0.0, 'remaining_hp': 0.0,
                 })
@@ -569,6 +608,7 @@ class Season19:
                     ('max_hp', f.max_hp),
                     ('bonus_hp', f.max_hp - f.base_max_hp),
                     ('trait_bonus_hp', f.trait_bonus_hp),
+                    ('augment_bonus_hp', f.augment_bonus_hp),
                     ('skill_bonus_hp', f.passive_bonus_hp + f.skill_bonus_hp + sum(a for a, _ in f.temp_hp_buffs)),
                     ('damage', f.damage), ('healing', f.healing), ('shielding', f.shielding),
                     ('attacks', f.attacks), ('casts', f.casts), ('remaining_hp', f.hp),
@@ -592,25 +632,30 @@ class Season19:
             'live_win_probability': None, 'live_calibrated': False, 'runtime_llm_calls': 0,
             'mean_combat_seconds': elapsed_total / trials, 'compute_seconds': time.perf_counter() - started,
             'traits': {'own': trait_summary[0]['list'], 'enemy': trait_summary[1]['list']},
+            'augments': aug_summary,
             'units': list(totals.values()), 'replay': replay,
             'limitations': self.limitations(mode), 'assumptions': self.a.copy(),
-            'input': {'own': own, 'enemy': enemy}, 'catalog_sha256': self.rules['catalog_sha256'],
+            'input': {'own': own, 'enemy': enemy, 'own_augments': own_aug_apis, 'enemy_augments': enemy_aug_apis},
+            'catalog_sha256': self.rules['catalog_sha256'],
         }
 
     def limitations(self, mode):
         n_skills = len(self.rules['skills'])
         n_items = len(self.rules['items'])
         n_traits = len(self.rules.get('traits', {}))
+        aug_rules = self.rules.get('augments', {})
+        n_augs = len(aug_rules)
+        n_combat_augs = sum(1 for a in aug_rules.values() if a.get('kind') == 'combat')
         return [
-            ('Chỉ đánh thường; toàn bộ kỹ năng, nội tại và tộc/hệ bị tắt.' if mode == 'basic' else
-             f'Đủ {n_skills}/94 tướng (33/33 nội tại), {n_traits}/49 tộc/hệ và đủ {n_items}/140 trang bị (10 mảnh + 39 đồ ghép + 22 Ấn + 32 Tạo Tác + 37 Ánh Sáng); timing và đường đạn được đơn giản hóa trên lưới hex.'),
-            'Chưa tính 357 lõi công nghệ, mở khóa ngoài trận hoặc sức mạnh tích lũy từ vòng trước.',
+            ('Chỉ đánh thường; toàn bộ kỹ năng, nội tại, tộc/hệ và lõi công nghệ bị tắt.' if mode == 'basic' else
+             f'Đủ {n_skills}/94 tướng (33/33 nội tại), {n_traits}/49 tộc/hệ, {n_items}/140 trang bị và {n_augs}/357 lõi ({n_combat_augs} lõi giao tranh chạy hiệu ứng thực; các lõi kinh tế/cấp Ấn được đánh dấu rõ ngoài giao tranh).'),
+            'Các lõi kinh tế, cửa hàng, vòng đi chợ hoặc chỉ số tích lũy qua nhiều vòng trước dùng mức ước tính minh bạch hoặc không cộng chỉ số ảo.',
             'Mana nhận khi bị đánh, nhịp di chuyển, khóa mana/tung chiêu, chí mạng, tăng chỉ số theo sao và bù giờ (từ giây 30) dùng tham số mô hình chưa hiệu chuẩn S19.',
             'Mô hình chọn địch gần nhất, va chạm ô và BFS; chưa áp dụng ưu tiên mục tiêu theo vai trò hay đạn bay liên tục.',
             'Hết thời gian tối đa được tính chưa phân định. % chỉ thuộc mô hình, chưa được đối chiếu trận thật.',
         ]
 
-    def _effective_as(self, u, now, trait_info=None):
+    def _effective_as(self, u, now, trait_info=None, side_augs=None):
         if u.items['DA_Artifact_SilvermereDawn']:
             return 0.5
         rage = 0.07 * int(now) * u.items['DA_GuinsoosRageblade'] + 0.16 * int(now) * u.items['DA_GuinsoosRagebladeRadiant']
@@ -622,6 +667,9 @@ class Season19:
         if trait_info is not None:
             from simulation import traits19
             extra += traits19.dynamic_as_bonus(u, trait_info)
+        if side_augs:
+            from simulation import augments19
+            extra += augments19.dynamic_as_bonus(u, side_augs)
         if now + EPS >= self.a.get('overtime_start_seconds', 30.0):
             extra += 1.0
         if u.state.get('ashe_empowered', 0) > 0:
@@ -651,15 +699,16 @@ class Season19:
                 mult *= (1.0 - val)
         return min(0.85, max(0.0, 1.0 - mult))
 
-    def combat(self, units, rng, mode, limit, record, cancelled):
+    def combat(self, units, rng, mode, limit, record, cancelled, side_augments=None):
         dt = self.a['tick_seconds']
         frames = []
         pending = []
         events = []
         effects = []
         ctx = CombatContext(self, units, rng, mode, record, events, pending, effects)
+        side_augments = side_augments or {0: [], 1: []}
 
-        from simulation import items19, traits19
+        from simulation import augments19, items19, traits19
         craftable_pool = [
             api for api, meta in self.rules['items'].items()
             if meta.get('category') == 'craftable' and api not in ('DA_ThiefsGloves', 'DA_TacticiansCrown', 'DA_TacticiansCape', 'DA_TacticiansShield')
@@ -698,6 +747,11 @@ class Season19:
                     h['on_start'](u, ctx)
             for side in (0, 1):
                 traits19.on_combat_start([u for u in units if u.side == side], side_traits[side], ctx)
+            for side in (0, 1):
+                augments19.on_combat_start(
+                    side, [u for u in units if u.side == side], [u for u in units if u.side == 1 - side],
+                    side_augments[side], side_traits[side], ctx,
+                )
 
         def _tick_titan(unit):
             cnt = unit.items['DA_TitansResolve']
@@ -797,6 +851,7 @@ class Season19:
             if tick and tick % 10 == 0 and mode == 'skills' and side_traits is not None:
                 for side in (0, 1):
                     traits19.on_second([u for u in units if u.side == side], side_traits[side], ctx)
+                    augments19.on_second(side, [u for u in units if u.side == side], side_augments[side], side_traits[side], ctx)
 
             living = ctx.alive()
             teams = {u.side for u in living}
@@ -810,7 +865,7 @@ class Season19:
             order = living[:]
             rng.shuffle(order)
             for u in order:
-                if now + EPS < max(u.stunned_until, u.locked_until):
+                if u.state.get('no_attack') or now + EPS < max(u.stunned_until, u.locked_until):
                     continue
                 enemies = ctx.enemies(u)
                 if not enemies:
@@ -848,12 +903,13 @@ class Season19:
                     items19.on_cast(u, spent_mana, ctx)
                     if side_traits is not None:
                         traits19.on_cast(u, target, spent_mana, side_traits[u.side], ctx)
+                        augments19.on_cast(u, target, spent_mana, side_augments[u.side], side_traits[u.side], ctx)
                     continue
 
                 # Basic attack (or attack-replacing passive)
                 if now + EPS >= u.attack_at:
                     u.attacks += 1
-                    eff_as = self._effective_as(u, now, side_traits[u.side] if side_traits else None)
+                    eff_as = self._effective_as(u, now, side_traits[u.side] if side_traits else None, side_augments[u.side] if mode == 'skills' else None)
                     u.attack_at = round(now + 1.0 / eff_as, 6)
                     _tick_titan(u)
                     items19._tick_rad_titan(u, ctx)
@@ -912,7 +968,7 @@ class Season19:
                 has_precision = (
                     source.items['DA_JeweledGauntlet'] + source.items['DA_InfinityEdge']
                     + source.items['DA_JeweledGauntletRadiant'] + source.items['DA_InfinityEdgeRadiant']
-                ) > 0 or source.state.get('trait_precision')
+                ) > 0 or source.state.get('trait_precision') or source.state.get('aug_precision')
                 if not attack and kind != 'true' and has_precision and rng.random() < source.crit:
                     amount *= source.crit_multiplier
                     meta = {**meta, 'is_crit': True}
@@ -980,6 +1036,10 @@ class Season19:
                     deferred = amount * 0.50
                     amount *= 0.50
                     target.state.setdefault('dd_dot', []).append((deferred / 4.0, round(now + 4.0, 6)))
+
+                # Omelas Sacrifice Dummy redirect
+                if mode == 'skills' and side_augments[target.side]:
+                    target, amount = augments19.redirect_damage(target, amount, side_augments[target.side], ctx)
 
                 # R&B (2) Mel -> Rell 70% damage redirect
                 if side_traits is not None and not meta.get('rnb_redirect'):
@@ -1070,6 +1130,7 @@ class Season19:
                 items19.on_damage_resolved(source, target, dealt, kind, attack, meta, ctx)
                 if side_traits is not None:
                     traits19.on_damage_resolved(source, target, dealt, kind, attack, meta, side_traits[source.side], side_traits[target.side], ctx)
+                    augments19.on_damage_resolved(source, target, dealt, kind, attack, meta, side_augments[source.side], side_augments[target.side], ctx)
 
                 if before > 0 and target.hp <= 0:
                     items19.on_kill(source, target, overkill, ctx)
@@ -1084,6 +1145,7 @@ class Season19:
                             sh['on_kill'](source, target, attack, kill_meta, ctx)
                         if side_traits is not None:
                             traits19.on_kill(source, target, side_traits[source.side], side_traits[target.side], ctx)
+                            augments19.on_kill(source, target, side_augments[source.side], side_augments[target.side], side_traits[source.side], side_traits[target.side], ctx)
                         for opp in ctx.alive(1 - target.side):
                             oh = self.handlers.get(opp.api, {})
                             if 'on_enemy_death' in oh:
@@ -1131,7 +1193,9 @@ class Season19:
                 'bonus_hp': round(u.max_hp - u.base_max_hp, 1),
                 'item_bonus_hp': round(u.item_bonus_hp, 1),
                 'trait_bonus_hp': round(u.trait_bonus_hp, 1),
+                'augment_bonus_hp': round(u.augment_bonus_hp, 1),
                 'skill_bonus_hp': round(u.passive_bonus_hp + u.skill_bonus_hp + sum(a for a, e in u.temp_hp_buffs if e > now + EPS), 1),
+                'is_summon': bool(u.state.get('is_summon')),
                 'shield': round(sum(s[0] for s in u.shields), 1),
                 'healing': round(u.healing, 1),
                 'mana': round(u.mana, 1),

@@ -28,6 +28,8 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(report['experimental_passive_entities'], 33)
         self.assertEqual(report['passive_champions_total'], 33)
         self.assertEqual(report['experimental_item_entities'], 140)
+        self.assertEqual(report['experimental_augment_entities'], 357)
+        self.assertEqual(report['experimental_combat_augment_entities'], 109)
         self.assertEqual(report['runtime_llm_calls'], 0)
         self.assertIn('chưa xác nhận', status_text(19))
 

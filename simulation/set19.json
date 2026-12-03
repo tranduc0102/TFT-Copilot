@@ -1,5 +1,5 @@
 {
-  "model_version": "s19-experimental-6",
+  "model_version": "s19-experimental-7",
   "set": 19,
   "patch": "19.1",
   "live_calibrated": false,
@@ -10,7 +10,8 @@
   ],
   "catalog_sha256": {
     "champions.json": "0ac0df97f58a5e14dab5e90f362fe81ff9531d64c9a7f018932cb4b3b556ee4d",
-    "items.json": "ed86933ee0bdd6c9e083af4996948ce5063d8900ba940d76ed9acb91c470e2e0"
+    "items.json": "ed86933ee0bdd6c9e083af4996948ce5063d8900ba940d76ed9acb91c470e2e0",
+    "augments.json": "7bc84274e05c89ac67c71fe31e8f56ce57ac9c12b58ae7de6d1928b7f35d52fe"
   },
   "skills": {
     "DA_Elise19": {
@@ -3849,6 +3850,2507 @@
       ],
       "unique": true,
       "count_mode": "units"
+    }
+  },
+  "augments": {
+    "da_18_fourcing": {
+      "name": "四之力",
+      "display": "Ép Bốn",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +100 Máu mỗi trang bị trên tướng 4 vàng mạnh nhất"
+    },
+    "da_18_weighttheworth": {
+      "name": "等待得值",
+      "display": "Xứng Đáng Chờ Đợi",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_aimhigh": {
+      "name": "志存高远",
+      "display": "Hướng Tới Đỉnh Cao",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_arcanistcirclet": {
+      "name": "法师之环",
+      "display": "Vòng Tròn Pháp Sư",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_arcanistcrown": {
+      "name": "法师之冕",
+      "display": "Vương Miện Pháp Sư",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_choreographercirclet": {
+      "name": "编舞师之环",
+      "display": "Vòng Tròn Biên Đạo",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_choreographercrown": {
+      "name": "编舞师之冕",
+      "display": "Vương Miện Biên Đạo",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_demonvisioncirclet": {
+      "name": "摇滚恶魔之环",
+      "display": "Vòng Tròn Rock",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_demonvisioncrown": {
+      "name": "摇滚恶魔之冕",
+      "display": "Vương Miện Rock",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_heartsteelcirclet": {
+      "name": "心之钢之环",
+      "display": "Vòng Tròn Heartsteel",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_heartsteelcrown": {
+      "name": "心之钢之冕",
+      "display": "Vương Miện Heartsteel",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_heartsteelprismatictour": {
+      "name": "棱彩巡演：心之钢",
+      "display": "Heartsteel Nhạc Hội Muôn Màu",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_heartsteelprismatictourplus": {
+      "name": "棱彩巡演：心之钢+",
+      "display": "Heartsteel Nhạc Hội Muôn Màu+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_hitmakercirclet": {
+      "name": "音乐制作人之环",
+      "display": "Vòng Tròn Hitmaker",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_hitmakercrown": {
+      "name": "音乐制作人之冕",
+      "display": "Vương Miện Hitmaker",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_illbeatscirclet": {
+      "name": "大触打击乐之环",
+      "display": "Vòng Tròn Illbeats",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_illbeatscrown": {
+      "name": "大触打击乐之冕",
+      "display": "Vương Miện Illbeats",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_ionicsparkcirclet": {
+      "name": "离子火花之环",
+      "display": "Vòng Tròn Ionic Spark",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_ionicsparkcrown": {
+      "name": "离子火花之冕",
+      "display": "Vương Miện Ionic Spark",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_ionicsparkprismatictour": {
+      "name": "棱彩巡演：离子火花",
+      "display": "Nhạc Hội Muôn Màu Ionic Spark",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_ionicsparkprismatictourplus": {
+      "name": "离子火花棱彩巡回+",
+      "display": "Ionic Spark Nhạc Hội Muôn Màu+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_jazzcirclet": {
+      "name": "爵士乐之环",
+      "display": "Vòng Tròn Jazz",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_jazzcrown": {
+      "name": "爵士乐之冕",
+      "display": "Vương Miện Jazz",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_kdacirclet": {
+      "name": "K/DA之环",
+      "display": "Vòng Tròn K/DA",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_kdacrown": {
+      "name": "K/DA之冕",
+      "display": "Vương Miện K/DA",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_kdaprismatictour": {
+      "name": "棱彩巡演：K/DA",
+      "display": "Nhạc Hội Muôn Màu K/DA",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_kdaprismatictourplus": {
+      "name": "棱彩巡演：K/DA+",
+      "display": "K/DA Nhạc Hội Muôn Màu+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_moshercirclet": {
+      "name": "舞者之环",
+      "display": "Vòng Tròn Đồ Tể",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_moshercrown": {
+      "name": "舞者之冕",
+      "display": "Vương Miện Đồ Tể",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_oceansongcirclet": {
+      "name": "海之歌之环",
+      "display": "Vòng Tròn Beach Pop",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_oceansongcrown": {
+      "name": "海之歌之冕",
+      "display": "Vương Miện Beach Pop",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_pentakillcirclet": {
+      "name": "五杀乐队之环",
+      "display": "Vòng Tròn Pentakill",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_pentakillcrown": {
+      "name": "五杀乐队之冕",
+      "display": "Vương Miện Pentakill",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_pentakillprismatictour": {
+      "name": "棱彩巡演：五杀乐队",
+      "display": "Nhạc Hội Muôn Màu Pentakill",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_pentakillprismatictourplus": {
+      "name": "五杀炫彩巡回+",
+      "display": "Pentakill Nhạc Hội Muôn Màu+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_pyramidscheme": {
+      "name": "金字塔骗局",
+      "display": "Mô Hình Đa Cấp Độ",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_pyramidscheme_level2": {
+      "name": "金字塔骗局，等级2",
+      "display": "Mô Hình Đa Cấp Độ, Cấp 2",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_pyramidscheme_level3": {
+      "name": "金字塔计划，等级3",
+      "display": "Mô Hình Đa Cấp Độ, Cấp 3",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_pyramidscheme_level4": {
+      "name": "金字塔骗局，等级4",
+      "display": "Mô Hình Đa Cấp Độ, Cấp 4",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_pyramidscheme_level5": {
+      "name": "金字塔骗局，等级5",
+      "display": "Mô Hình Đa Cấp Độ, Cấp 5",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_pyramidscheme_level6": {
+      "name": "金字塔骗局，等级6",
+      "display": "Mô Hình Đa Cấp Độ, Cấp 6",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_pyramidscheme_level7": {
+      "name": "金字塔骗局，等级7",
+      "display": "Mô Hình Đa Cấp Độ, Cấp 7",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_pyramidscheme_level8": {
+      "name": "金字塔骗局，等级8",
+      "display": "Mô Hình Đa Cấp Độ, Cấp 8",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_rarecollection": {
+      "name": "稀有珍藏",
+      "display": "Bộ Sưu Tập Hiếm",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +40 Máu & +3% Tốc đánh mỗi tướng mở khóa khác nhau"
+    },
+    "da_19_renegadecirclet": {
+      "name": "非主流之环",
+      "display": "Vòng Tròn Ngoại Đạo",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_renegadecrown": {
+      "name": "非主流之冕",
+      "display": "Vương Miện Ngoại Đạo",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_swiftstrikercirclet": {
+      "name": "迅击鼓手之环",
+      "display": "Vòng Tròn Tốc Kích",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_swiftstrikercrown": {
+      "name": "迅击鼓手之冕",
+      "display": "Vương Miện Tốc Kích",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_truedamagecirclet": {
+      "name": "真实伤害之环",
+      "display": "Vòng Tròn True Damage",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_truedamagecrown": {
+      "name": "真实伤害之冕",
+      "display": "Vương Miện True Damage",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_truedamageprismatictour": {
+      "name": "棱彩巡演：真实伤害",
+      "display": "True Damage Nhạc Hội Muôn Màu",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_19_virtuososcirclet": {
+      "name": "古典乐之环",
+      "display": "Vòng Tròn Cổ Điển",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_19_virtuososcrown": {
+      "name": "古典乐之冕",
+      "display": "Vương Miện Cổ Điển",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_advancedloan": {
+      "name": "高级贷款",
+      "display": "Vay Tạm Ứng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_advancedloanplus": {
+      "name": "高级贷款+",
+      "display": "Vay Tạm Ứng+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_allthatshimmers": {
+      "name": "闪若金鳞",
+      "display": "Kim Long Lấp Lánh",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_allthatshimmers+": {
+      "name": "闪若金鳞+",
+      "display": "Kim Long Lấp Lánh+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_annie19_heroaugment": {
+      "name": " 我看不到舞台",
+      "display": "Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Annie mạnh nhất thành Thuật Sư Phép (+25 SMPT, +15% TĐĐ; +20% Máu nếu có Tibbers)"
+    },
+    "da_arcaneviktory": {
+      "name": "双城赢家",
+      "display": "Arcane Viktor-y",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Giây thứ 8 và 18: Làm choáng toàn bộ đội địch 1.5s"
+    },
+    "da_armedandgenerous": {
+      "name": "悬枪济世",
+      "display": "Vũ Trang Và Hào Phóng",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Kiếm Súng Hextech hồi thêm đồng minh thứ 2 (75% hiệu quả)"
+    },
+    "da_armorstand": {
+      "name": "盔甲架",
+      "display": "Giá Treo Giáp",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Triệu hồi Hình Nhân Đỡ Đòn tuyến đầu (1400 Máu, 85 Giáp/KP)"
+    },
+    "da_ascension": {
+      "name": "飞升",
+      "display": "Thăng Hoa",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Sau 12s giao tranh: Đội nhận +35% Khuếch Đại Sát Thương"
+    },
+    "da_augment19_heartsteel_bigsolo": {
+      "name": "一枝独秀",
+      "display": "Màn Solo Đỉnh Cao",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Bias Heartsteel nhận thêm +150% hiệu ứng thưởng Heartsteel"
+    },
+    "da_augment19_heartsteel_smallsquad": {
+      "name": "小分队",
+      "display": "Biệt Đội Nhỏ",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Dưới 3 Heartsteel: tăng +125% chỉ số thưởng Heartsteel"
+    },
+    "da_augment19_manager_managementtrack": {
+      "name": "生涯规划",
+      "display": "Tiến Trình Quản Lý",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_augment19_manager_managementtrackplus": {
+      "name": "生涯规划+",
+      "display": "Tiến Trình Quản Lý+",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_augment19_manager_stakeholdermeeting": {
+      "name": "股东大会",
+      "display": "Quản Lý Cổ Đông",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng Quản Lý +10% Máu tối đa & +50% hiệu ứng ô Quản Lý"
+    },
+    "da_augment19_manager_stakeholdermeetinglate": {
+      "name": "股东大会+",
+      "display": "Quản Lý Cổ Đông+",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng Quản Lý +10% Máu tối đa & +50% hiệu ứng ô Quản Lý"
+    },
+    "da_augmentedpower": {
+      "name": "强化之能量",
+      "display": "Nâng Tầm Uy Lực",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_backlineblueprint": {
+      "name": "后排蓝图",
+      "display": "Sơ Đồ Tuyến Sau",
+      "tier": "gold",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_backupbows": {
+      "name": "战时补给：反曲之弓",
+      "display": "Cung Dự Phòng",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_bandofthieves": {
+      "name": "窃贼帮派",
+      "display": "Băng Trộm",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_bandofthievesii": {
+      "name": "窃贼帮派 II",
+      "display": "Băng Trộm II",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_bandofthievesiiplus": {
+      "name": "窃贼帮派 II+",
+      "display": "Băng Trộm II+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_bandofthievesiiplusplus": {
+      "name": "窃贼帮派 II++",
+      "display": "Băng Trộm II++",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_baronslair": {
+      "name": "男爵幻域",
+      "display": "Hang Ổ Baron",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Sau 8s giao tranh: Đội +4% SMCK & +4 SMPT mỗi giây"
+    },
+    "da_battleofthebands": {
+      "name": "乐队之战",
+      "display": "Ban Nhạc Đại Chiến",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "≥2 Ban Nhạc kích hoạt: Đội +18% SMCK & +18 SMPT"
+    },
+    "da_beltoverflow": {
+      "name": "腰带溢流",
+      "display": "Đam Mê Đai Lưng",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Mỗi Đai Khổng Lồ trên tướng cho thêm +85 Máu"
+    },
+    "da_beltsmith1": {
+      "name": "带之工匠",
+      "display": "Thợ Rèn Đai",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_beltsmith2": {
+      "name": "带之工匠 II",
+      "display": "Thợ Rèn Đai II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_biggrabbag": {
+      "name": "大百宝袋",
+      "display": "Túi Đồ Cỡ Đại",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_birthdaypresent": {
+      "name": "生日礼物",
+      "display": "Quà Sinh Nhật",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_birthdayreunion": {
+      "name": "生日聚会",
+      "display": "Sinh Nhật Đoàn Tụ",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_blindbox": {
+      "name": "蒙上你的眼",
+      "display": "Hộp Mù",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_blindboxii": {
+      "name": "盲盒 II (da_blindboxii)",
+      "display": "Túi Mù II (da_blindboxii)",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_blindboxiiplus": {
+      "name": "盲盒 II (da_blindboxiiplus)",
+      "display": "Hộp Mù II (da_blindboxiiplus)",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_blindboxplus": {
+      "name": "盲盒 (da_blindboxplus)",
+      "display": "Hộp Mù (da_blindboxplus)",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_blindboxplusplus": {
+      "name": "盲盒 (da_blindboxplusplus)",
+      "display": "Hộp Mù (da_blindboxplusplus)",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_bodyguardtraining": {
+      "name": "利落保镖",
+      "display": "Huấn Luyện Cận Vệ",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +15 Giáp/KP (+2 mỗi cấp độ đội hình)"
+    },
+    "da_bonusgift": {
+      "name": "意外之礼",
+      "display": "Quà Tặng Thêm",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_bonusgiftplus": {
+      "name": "意外之礼+",
+      "display": "Quà Tặng Thêm+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_boosterbox": {
+      "name": "强化宝盒",
+      "display": "Hộp Tăng Cường",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_boosterpack": {
+      "name": "扩展包",
+      "display": "Gói Tăng Cường",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_boosterpackplus": {
+      "name": "扩展包+",
+      "display": "Gói Tăng Cường+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_boosterpackplusplus": {
+      "name": "扩展包++",
+      "display": "Gói Tăng Cường++",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_boxinglessons": {
+      "name": "拳击课程",
+      "display": "Tập Chịu Đòn",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Đội +30 Máu với mỗi đồng minh ở 2 hàng đầu"
+    },
+    "da_branchingout": {
+      "name": "节外生枝",
+      "display": "Phân Nhánh",
+      "tier": "silver",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_branchingoutplus": {
+      "name": "节外生枝+",
+      "display": "Phân Nhánh+",
+      "tier": "silver",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_buildabud": {
+      "name": "来个好伙计",
+      "display": "Tự Lập Đội",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_bundleoshroomsgold": {
+      "name": "蘑菇大礼包 II",
+      "display": "Bó Nấm II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_bundleoshroomssilver": {
+      "name": "蘑菇大礼包",
+      "display": "Bó Nấm",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_buriedtreasuresiii": {
+      "name": "珍藏财宝 III",
+      "display": "Kho Báu Chôn Giấu III",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_calculatedloss": {
+      "name": "存心失利",
+      "display": "Thua Có Tính Toán",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_calltochaos": {
+      "name": "混沌召唤",
+      "display": "Triệu Gọi Hỗn Mang",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_calledshot": {
+      "name": "进攻宣告",
+      "display": "Đòn Quyết Định",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_capitalgainsi": {
+      "name": "资本利得",
+      "display": "Tăng Vốn",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_capitalgainsii": {
+      "name": "资本利得 II",
+      "display": "Tăng Vốn II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_caretakersally": {
+      "name": "游神的盟友",
+      "display": "Đồng Minh Của Bụt",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_caretakersfavor": {
+      "name": "游神的眷顾",
+      "display": "Chúc Phúc Của Bụt",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_carveapath": {
+      "name": "战时补给：暴风大剑",
+      "display": "Mở Lối",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_casterapprentice": {
+      "name": "法师学徒",
+      "display": "Thuật Sư Tập Sự",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_celestialblessingi": {
+      "name": "星界赐福",
+      "display": "Thiên Giới Ban Phước",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Đội +12% Hút máu; hồi dư → Lá chắn tối đa 200"
+    },
+    "da_celestialblessingii": {
+      "name": "星界赐福 II",
+      "display": "Phước Lành Vũ Trụ II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +18% Hút máu; hồi dư → Lá chắn tối đa 400"
+    },
+    "da_celestialblessingiii": {
+      "name": "星界赐福 III",
+      "display": "Phước Lành Vũ Trụ III",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đội +25% Hút máu; hồi dư → Lá chắn tối đa 1000"
+    },
+    "da_chaliceofpoweraugment": {
+      "name": "能量圣杯",
+      "display": "Cốc Sức Mạnh",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Hào quang Cốc Sức Mạnh (hàng sau, 2 ô cùng hàng): +25 SMPT & +1 Hồi Mana"
+    },
+    "da_champdelivery": {
+      "name": "弈子配送",
+      "display": "Phân Phối Tướng",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_champdeliveryplus": {
+      "name": "弈子配送+",
+      "display": "Phân Phối Tướng+",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_champdeliveryplusplus": {
+      "name": "弈子配送++",
+      "display": "Phân Phối Tướng++",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_championairdrop": {
+      "name": "弈子空投",
+      "display": "Tiếp Tế Tướng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_cheatcode": {
+      "name": "作弊码",
+      "display": "Mã Gian Lận",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_cheatcodegold": {
+      "name": "作弊代码II",
+      "display": "Mã Gian Lận II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_cheatcodeprismatic": {
+      "name": "作弊码 III",
+      "display": "Mã Gian Lận III",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_choreographer19_danceparty": {
+      "name": "舞蹈派对",
+      "display": "Đại Tiệc Khiêu Vũ",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_classical19_combataugment": {
+      "name": "在剧院中永生",
+      "display": "Lưu Danh Nhà Hát",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "3 đồng minh đầu tiên ngã xuống Mê Hoặc/Choáng địch liền kề 2.5s"
+    },
+    "da_clearmind": {
+      "name": "清晰头脑",
+      "display": "Thông Thoáng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_cloning": {
+      "name": "克隆",
+      "display": "Nhân Bản",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_clutteredmind": {
+      "name": "纷乱头脑",
+      "display": "Bừa Bộn",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_cognitiveoverload": {
+      "name": "认知过载",
+      "display": "Quá Tải Tư Duy",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_comebackstory": {
+      "name": "绝境反击",
+      "display": "Cố Gắng Lật Kèo",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đội +160 Máu & +16% Tốc đánh (ước tính mất 40 Máu Linh Thú)"
+    },
+    "da_commercecore": {
+      "name": "贸易中心",
+      "display": "Trung Tâm Thương Mại",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_componentquest": {
+      "name": "基础装备大冒险",
+      "display": "Nhiệm Vụ Trang Bị",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_constructacompanion": {
+      "name": "挑个好伙计！",
+      "display": "Người Bạn Vàng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_cookingpot": {
+      "name": "金色炊具",
+      "display": "Nồi Nấu Ăn",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_corrosion": {
+      "name": "腐蚀",
+      "display": "Ăn Mòn",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Địch ở 2 hàng đầu mất 3 Giáp & Kháng phép mỗi 2 giây"
+    },
+    "da_craftedcrafting": {
+      "name": "精心打造",
+      "display": "Khéo Tay Hay Làm",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_critquintessence": {
+      "name": "暴击符文",
+      "display": "Ngọc Chí Mạng",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Đội +1% Tỉ lệ Chí mạng (+8 vàng ngoài trận)"
+    },
+    "da_critquintessenceplus": {
+      "name": "暴击符文+",
+      "display": "Ngọc Chí Mạng+",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Đội +1% Tỉ lệ Chí mạng (+14 vàng ngoài trận)"
+    },
+    "da_crymeariver": {
+      "name": "泪流成河",
+      "display": "Giọt Lệ Bi Ai",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +1 Hồi Mana; sau 12s tăng lên +3 Hồi Mana"
+    },
+    "da_cursedcrown": {
+      "name": "诅咒冠冕",
+      "display": "Vương Miện Hắc Hóa",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_cyberneticimplants_gold": {
+      "name": "源计划植入",
+      "display": "Cấy Ghép Siêu Công Nghệ",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng mang đồ: +100 Máu & +15% SMCK"
+    },
+    "da_cyberneticuplink_gold": {
+      "name": "源计划上行链路",
+      "display": "Trí Tuệ Siêu Công Nghệ",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng mang đồ: +100 Máu & +2 Hồi Mana"
+    },
+    "da_deadlierblades": {
+      "name": "更要命的战刃",
+      "display": "Kiếm Tử Thần",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Chủ sở hữu Kiếm Tử Thần: +5% SMCK khởi đầu & +1% SMCK mỗi mạng"
+    },
+    "da_deadliercaps": {
+      "name": "更要命的帽子",
+      "display": "Mũ Tử Thần",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Chủ sở hữu Mũ Rabadon: +1 Hồi Mana & +1 SMPT mỗi mạng"
+    },
+    "da_demonvision19_deathbringer": {
+      "name": "寄灭绝于偶像",
+      "display": "Tử Thần",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng Rock: mỗi 2 mạng nhận +15 Máu, +2% SMCK & +2 SMPT"
+    },
+    "da_demonvision19_rockallnite": {
+      "name": "彻夜摇滚",
+      "display": "Rock Xuyên Màn Đêm",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng Rock: +10% SMCK/SMPT, tăng thêm +1% mỗi 2s"
+    },
+    "da_doubletrouble": {
+      "name": "好事成双",
+      "display": "Cặp Đôi Hoàn Cảnh",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đúng 2 bản sao cùng tướng: +30% SMCK, +30 SMPT, +30 Giáp/KP"
+    },
+    "da_dummify": {
+      "name": "假人化",
+      "display": "Hình Nhân Hóa",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_duoqueue": {
+      "name": "双排",
+      "display": "Hàng Chờ Đấu Đôi",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_duplicatordeal": {
+      "name": "盗宗逆徒",
+      "display": "Ưu Đãi Nhân Bản",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_earlylearnings": {
+      "name": "宝宝学院",
+      "display": "Bài Học Sơ Khai",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +8% SMCK & +8 SMPT (ước tính 5 vòng; tướng 1v x2)"
+    },
+    "da_electrochargei": {
+      "name": "电火花",
+      "display": "Tụ Điện",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Nhận 4 đòn đánh: Giật 55 ST phép lên địch trong 2 ô (1s hồi)"
+    },
+    "da_electrochargeii": {
+      "name": "电火花 II",
+      "display": "Tụ Điện II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Nhận 4 đòn đánh: Giật 85 ST phép lên địch trong 2 ô (1s hồi)"
+    },
+    "da_elise19_heroaugment": {
+      "name": "齿痕",
+      "display": "Vết Cắn",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Elise mạnh nhất thành Sát Thủ Phép (+30 SMPT, +25% Chí mạng, +20% TĐĐ; tái cắn khi hạ gục)"
+    },
+    "da_epicrolldown": {
+      "name": "8级D干的传说",
+      "display": "Xúc Xắc Hoành Tráng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_epoch": {
+      "name": "新纪元",
+      "display": "Kỷ Nguyên",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_epochplus": {
+      "name": "新纪元+",
+      "display": "Kỷ Nguyên+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_exclusivecustomization": {
+      "name": "专属定制",
+      "display": "Lựa Chọn Độc Quyền",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_expectedunexpectedness": {
+      "name": "意料之中的意外",
+      "display": "Kỳ Vọng Bất Ngờ",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_expedition": {
+      "name": "远征",
+      "display": "Cuộc Viễn Chinh",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_extrabuckles": {
+      "name": "战时补给：巨人腰带",
+      "display": "Khóa Dự Phòng",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_feelinglucky": {
+      "name": "手气不错",
+      "display": "Cảm Thấy May Mắn",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_feelingluckyplus": {
+      "name": "手气不错+",
+      "display": "Cảm Thấy May Mắn+",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_fighterapprentice": {
+      "name": "战士学徒",
+      "display": "Đấu Sĩ Tập Sự",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_fighterflight": {
+      "name": "战斗机编队",
+      "display": "Phi Đội Đấu Sĩ",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Đấu sĩ/Sát thủ (tầm ≤2): +10% Tốc đánh (x2 khi <50% Máu)"
+    },
+    "da_fighterflightii": {
+      "name": "战斗机编队 II",
+      "display": "Phi Đội Đấu Sĩ II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đấu sĩ/Sát thủ (tầm ≤2): +18% Tốc đánh (x2 khi <50% Máu)"
+    },
+    "da_findyourcenter": {
+      "name": "C位的觉悟",
+      "display": "Tiền Vệ Trung Tâm",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Tướng giữa hàng đầu (hàng 0, cột 3): +25% Máu & +15% KĐST"
+    },
+    "da_flexible": {
+      "name": "灵活",
+      "display": "Linh Hoạt",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đội +18 Máu với mỗi Ấn đang trang bị"
+    },
+    "da_flowingtears": {
+      "name": "战时补给：女神之泪",
+      "display": "Lệ Lưu Ly",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_focusedfire": {
+      "name": "集中火力",
+      "display": "Tập Trung Hỏa Lực",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Đội +10% SMCK, thêm +4% SMCK mỗi 5s"
+    },
+    "da_forgeafriend": {
+      "name": "锻造挚友",
+      "display": "Chế Tạo Bằng Hữu",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_forgedinstrength": {
+      "name": "神力天铸",
+      "display": "Tôi Luyện Sức Mạnh",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_fourfourtime": {
+      "name": "四分之四拍",
+      "display": "Nhịp 4/4",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_frontlinefoundation": {
+      "name": "前线地基",
+      "display": "Củng Cố Tuyến Trước",
+      "tier": "gold",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_futurefocused": {
+      "name": "高瞻远瞩",
+      "display": "Định Hướng Tương Lai",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_gaingold": {
+      "name": "获得21金币",
+      "display": "Nhận 21 Vàng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_gaingoldplus": {
+      "name": "获得28金币",
+      "display": "Nhận 28 Vàng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_giantandmighty": {
+      "name": "大而有力",
+      "display": "To Lớn & Mạnh Mẽ",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đội +225 Máu và +10% Máu tối đa"
+    },
+    "da_gildedsteel": {
+      "name": "镀金钢铁",
+      "display": "Thép Mạ Vàng",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Có tướng 5v: các tướng 1–4v nhận +8% Chống chịu"
+    },
+    "da_glasscannon_gold": {
+      "name": "玻璃大炮 II",
+      "display": "Lấy Công Bù Thủ II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Hàng sau cùng (hàng 3): khởi đầu 80% Máu, +25% KĐST"
+    },
+    "da_glasscannon_silver": {
+      "name": "玻璃大炮",
+      "display": "Lấy Công Bù Thủ",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Hàng sau cùng (hàng 3): khởi đầu 80% Máu, +16% KĐST"
+    },
+    "da_glitterbomb19_rerollexe": {
+      "name": "刷新.exe",
+      "display": "reroll.exe",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_golddestiny": {
+      "name": "黄金命运",
+      "display": "Vận Mệnh Vàng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_golddestinyplus": {
+      "name": "黄金命运+",
+      "display": "Vận Mệnh Vàng+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_goldenegg": {
+      "name": "金蛋",
+      "display": "Rồng Đẻ Trứng Vàng",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_goldengamble": {
+      "name": "黄金赌约",
+      "display": "Ván Cược Hoàng Kim",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_goldengambleplus": {
+      "name": "黄金赌约+",
+      "display": "Ván Cược Hoàng Kim+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_goldengambleplusplus": {
+      "name": "黄金赌约++",
+      "display": "Ván Cược Hoàng Kim++",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_goodfourtune": {
+      "name": "四喜临门",
+      "display": "May Mắn Nhân Bốn",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_goodforsomethingi": {
+      "name": "有用之材",
+      "display": "Được Cái Này Mất Cái Kia",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_grouphugi": {
+      "name": "拥抱",
+      "display": "Ôm Tập Thể",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Đầu trận: mỗi đồng minh kề cạnh cho +7 Giáp/KP (cộng dồn)"
+    },
+    "da_grouphugii": {
+      "name": "拥抱 II",
+      "display": "Ôm Tập Thể II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đầu trận: mỗi đồng minh kề cạnh cho +10 Giáp/KP (cộng dồn)"
+    },
+    "da_hardbargain": {
+      "name": "砍价高手",
+      "display": "Thương Vụ Khó Xơi",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_healingorbsi": {
+      "name": "治疗法球",
+      "display": "Cầu Hồi Phục",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Hạ gục kẻ địch: Hồi 250 Máu cho đồng minh gần nhất"
+    },
+    "da_healingorbsii": {
+      "name": "治疗法球 II",
+      "display": "Cầu Hồi Phục II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Hạ gục kẻ địch: Hồi 575 Máu cho đồng minh gần nhất"
+    },
+    "da_heartofsteel": {
+      "name": "心之钢",
+      "display": "Trái Tim Sắt Đá",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Chủ sở hữu Trái Tim Kiên Định: +18 Máu tối đa mỗi 10s sống sót"
+    },
+    "da_heavenscale19_theimmortaljourney": {
+      "name": "我欲成仙",
+      "display": "Hành Trình Bất Tử",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_hedgefund": {
+      "name": "对冲基金",
+      "display": "Quỹ Phòng Hộ",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_heroicgrabbag": {
+      "name": "英勇福袋",
+      "display": "Túi Đồ Siêu Hùng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_heroicgrabbagplus": {
+      "name": "英勇福袋+",
+      "display": "Túi Đồ Siêu Hùng+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_heroicgrabbagplusplus": {
+      "name": "英勇福袋++",
+      "display": "Túi Đồ Siêu Hùng++",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_holdtheline": {
+      "name": "坚守防线",
+      "display": "Giữ Vững Hàng Ngũ",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "2 hàng sau: +11% SMCK & +11 SMPT mỗi đồng minh ở hàng đầu"
+    },
+    "da_hustler": {
+      "name": "花到上头",
+      "display": "Sống Vội",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_infinityprotection": {
+      "name": "三相庇护",
+      "display": "Bảo Hộ Vô Tận",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Chủ sở hữu Tam Luyện Kiếm: tạo lá chắn 15% Máu cho đồng minh cùng hàng"
+    },
+    "da_investedplus": {
+      "name": "投资+",
+      "display": "Đầu Tư+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_investedplusplus": {
+      "name": "投资++",
+      "display": "Đầu Tư++",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_investmentstrategy": {
+      "name": "投资策略 II",
+      "display": "Chiến Thuật Đầu Tư II",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đội +150 Máu tích lũy (ước tính 15 vàng lợi tức)"
+    },
+    "da_investmentstrategyi": {
+      "name": "投资策略",
+      "display": "Chiến Thuật Đầu Tư",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +120 Máu tích lũy (ước tính 15 vàng lợi tức)"
+    },
+    "da_ionicspark19_foreverburningbrighter": {
+      "name": "各绽异彩，光芒万丈",
+      "display": "Mãi Mãi Cháy Sáng",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng Ionic Spark: +8% SMCK & +8 SMPT (gồm 5% gốc + tích lũy)"
+    },
+    "da_ionicspark19_lightupthesky": {
+      "name": "夜空正被点亮",
+      "display": "Thắp Sáng Bầu Trời",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Mỗi 3s: 3 địch nhiều Máu nhất chịu (5 + số Ionic Spark)% Máu ST phép"
+    },
+    "da_ionicspark19_ourheartsaligned": {
+      "name": "声浪高涨，心跳合拍",
+      "display": "Trái Tim Hòa Nhịp",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Mỗi 650 Mana tướng Ionic Spark tiêu hao: Lá chắn 10% Máu (6s)"
+    },
+    "da_ironassets": {
+      "name": "黑铁资产",
+      "display": "Kho Báu Sắt",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_itemgrabbag": {
+      "name": "装备百宝袋",
+      "display": "Tiếp Tế Trang Bị",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_itsmebaby": {
+      "name": "是我，宝贝！",
+      "display": "Là Ta Đây",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Ô góc dưới phải (hàng 3, cột 6): +15% KĐST & +15% Tốc đánh"
+    },
+    "da_jazz19_digonthis": {
+      "name": "洗耳恭听",
+      "display": "Tận Hưởng Nào",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng Jazz nhận thêm +150% Máu & KĐST từ tộc/hệ Jazz"
+    },
+    "da_jeweledlotus_i": {
+      "name": "珠光莲花",
+      "display": "Khảm Bảo Thạch",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +15% Chí mạng & Chuẩn Xác (chiêu có thể chí mạng)"
+    },
+    "da_jeweledlotus_ii": {
+      "name": "珠光莲花 II",
+      "display": "Khảm Bảo Thạch II",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đội +25% Chí mạng, +10% ST Chí mạng & Chuẩn Xác"
+    },
+    "da_kda19_runningwild": {
+      "name": "叫嚣着狂乱的极致",
+      "display": "Tả Xung Hữu Đột",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "2 tướng K/DA mạnh nhất (<3 đồ) nhận +30 Máu, +15% SMCK/SMPT/TĐĐ"
+    },
+    "da_kda19_starpower": {
+      "name": "巨星能量",
+      "display": "Sức Mạnh Siêu Sao",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_keepingtempo": {
+      "name": "跟上节奏",
+      "display": "Giữ Nhịp",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_kennen19_heroaugment": {
+      "name": "他是电 他是光",
+      "display": "Anh Chàng Sấm Sét",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Kennen mạnh nhất thành Sát Thủ Phép (+25 SMPT, +20% TĐĐ; chiêu thêm ST chuẩn theo mạng)"
+    },
+    "da_kickstart": {
+      "name": "博弈开启",
+      "display": "Khởi Động Nhanh",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_kingslayer": {
+      "name": "弑君突刺",
+      "display": "Đồ Vương",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_knowledgedownloadi": {
+      "name": "知识下载",
+      "display": "Tải Xuống Tri Thức",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_knowledgedownloadii": {
+      "name": "知识下载 II",
+      "display": "Tải Xuống Tri Thức II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_lategamescaling": {
+      "name": "后期收益",
+      "display": "Thăng Tiến Cuối Trận",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng 5 vàng nhận +12% Máu & +12% Tốc đánh"
+    },
+    "da_lategamespecialist": {
+      "name": "后期专家",
+      "display": "Hướng Đến Hồi Kết",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_latentforge": {
+      "name": "休眠锻炉",
+      "display": "Lò Rèn Tiềm Ẩn",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_legionofthrees": {
+      "name": "三幻神",
+      "display": "Quân Đoàn 3 Sao",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng 3 vàng & tướng mang Ấn: +150 Máu & +12% Tốc đánh"
+    },
+    "da_levelup": {
+      "name": "升级咯！",
+      "display": "Thăng Cấp!",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_lillia19_heroaugment": {
+      "name": "我又蹦又唱",
+      "display": "Nhảy Múa Tung Tăng",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Lillia mạnh nhất thành Đấu Sĩ Phép (+20% Máu, +25 SMPT, +8% KĐST mỗi lần tung chiêu)"
+    },
+    "da_livingforge": {
+      "name": "活体锻炉",
+      "display": "Chế Tạo Tại Chỗ",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_luckygloves": {
+      "name": "幸运手套",
+      "display": "Đo Ni Đóng Giày",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_luckyglovesplus": {
+      "name": "幸运手套+",
+      "display": "Đo Ni Đóng Giày+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_luxurysubscription": {
+      "name": "奢侈品订购",
+      "display": "Gói Đăng Ký Hạng Sang",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_madscience": {
+      "name": "科学狂人",
+      "display": "Khoa Học Điên Rồ",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Ngẫu nhiên Khổng lồ (+12% Máu, +20% SMCK/SMPT) hoặc Tí hon (+11% DR, +20% TĐĐ)"
+    },
+    "da_magicroll": {
+      "name": "魔法投掷",
+      "display": "Xúc Xắc Ma Pháp",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_makeshiftarmori": {
+      "name": "应急护甲",
+      "display": "Giáp Tự Chế",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Tướng không mang đồ nhận +30 Giáp & +30 Kháng phép"
+    },
+    "da_makeshiftarmorii": {
+      "name": "应急护甲 II",
+      "display": "Giáp Tự Chế II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng không mang đồ nhận +50 Giáp & +50 Kháng phép"
+    },
+    "da_marksmanapprentice": {
+      "name": "射手学徒",
+      "display": "Xạ Thủ Tập Sự",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_maxbuild": {
+      "name": "顶尖构筑",
+      "display": "Đội Hình Tối Ưu",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_min_max": {
+      "name": "可大可小",
+      "display": "Tối Đa Hóa",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_missedconnections": {
+      "name": "别再错过",
+      "display": "Kết Nối Gián Đoạn",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_moneyhungryplus": {
+      "name": "贪财+",
+      "display": "Cơn Khát Vàng+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_moneyhungry_notbroken": {
+      "name": "贪财",
+      "display": "Cơn Khát Vàng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_moneymonsoon": {
+      "name": "摇钱树",
+      "display": "Bão Vàng",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_nestinganvils": {
+      "name": "锻造器套娃",
+      "display": "Gói Trang Bị Bất Ngờ",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_nestinganvilsplus": {
+      "name": "锻造器套娃+",
+      "display": "Gói Trang Bị Bất Ngờ+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_noscoutnopivot": {
+      "name": "不侦察，不变阵",
+      "display": "NHẮM MẮT CHƠI BỪA",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +6% Máu, +6% SMCK & +6 SMPT (ước tính 6 vòng tích lũy)"
+    },
+    "da_oceansong19_econaugment": {
+      "name": "赶海",
+      "display": "Kho Báu Được Khai Quật",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_olaf19_heroaugment": {
+      "name": "狂斧渐强音",
+      "display": "Rìu Khúc Tột Đỉnh",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Olaf mạnh nhất thành Xạ Thủ (tầm 4, +20% SMCK, +15% TĐĐ, +10% SMCK mỗi lần tung chiêu)"
+    },
+    "da_omelas": {
+      "name": "假人祭品",
+      "display": "Hình Nhân Hiến Tế",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Triệu hồi Hình Nhân Hiến Tế (1500 Máu, 60% DR) hứng thay sát thương đồng minh"
+    },
+    "da_onebufftwobuff": {
+      "name": "1个霸符，2个霸符",
+      "display": "Một Bùa, Hai Bùa",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_onetwofive": {
+      "name": "一，二，五！",
+      "display": "Một, Hai, Năm!",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_onetwosthree": {
+      "name": "一二二三",
+      "display": "Một, Hai, Ba",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_pandorasbench": {
+      "name": "潘朵拉的备战席",
+      "display": "Hàng Chờ Pandora",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_pandorasbox": {
+      "name": "潘朵拉的盒子",
+      "display": "Hộp Pandora",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_pandorasitemsi": {
+      "name": "潘朵拉的装备",
+      "display": "Hộp Pandora",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_pandorasitemsiii": {
+      "name": "潘朵拉的装备 III",
+      "display": "Hộp Pandora III",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_pandorasitemsiiminus": {
+      "name": "潘朵拉的装备 II",
+      "display": "Hộp Pandora II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_pandorasitemsiiplus": {
+      "name": "潘朵拉的装备 II+",
+      "display": "Hộp Pandora II+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_pandorasitemsiiplusplus": {
+      "name": "潘朵拉的装备 II++",
+      "display": "Hộp Pandora II++",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_partialascension": {
+      "name": "部分飞升",
+      "display": "Bán Thăng Hoa",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Sau 12s giao tranh: Đội nhận +20% Khuếch Đại Sát Thương"
+    },
+    "da_patienceisavirtue": {
+      "name": "耐心是一种美德",
+      "display": "Kiên Nhẫn Là Một Đức Tính",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_patientstudy": {
+      "name": "耐心学习",
+      "display": "Kiên Nhẫn Học Tập",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_pentakill19_gatheringstorm": {
+      "name": "风暴聚集",
+      "display": "Cuồng Phong Tích Tụ",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng Pentakill: +8 Máu mỗi lần Pentakill hành quyết kẻ địch"
+    },
+    "da_pilfer": {
+      "name": "挖角",
+      "display": "Ăn Trộm",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_pinata": {
+      "name": "皮纳塔",
+      "display": "Piñata",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Triệu hồi Hình Nhân Piñata tuyến đầu (1350 Máu)"
+    },
+    "da_plotarmor": {
+      "name": "应急护盾",
+      "display": "Hào Quang Nhân Vật Chính",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +10 Giáp/KP; khi xuống <50% Máu tăng lên +40 Giáp/KP"
+    },
+    "da_portableforge": {
+      "name": "便携锻炉",
+      "display": "Lò Rèn Thần Thoại",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_prismaticdestiny": {
+      "name": "棱彩命运",
+      "display": "Vận Mệnh Kim Cương",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_prismaticdestinyplus": {
+      "name": "棱彩命运+",
+      "display": "Vận Mệnh Kim Cương+",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_prismaticticket": {
+      "name": "棱彩门票",
+      "display": "Vé Kim Cương",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_promisedprotection": {
+      "name": "承诺之护",
+      "display": "Thệ Ước Bảo Hộ",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Chủ sở hữu Lời Thề Hộ Vệ: +175 Máu & +20% Mana nhận từ mọi nguồn"
+    },
+    "da_quickstreaks": {
+      "name": "连败连胜才能连鸡",
+      "display": "Tích Chuỗi Nhanh",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_radiantrascal": {
+      "name": "光明无赖",
+      "display": "Quang Lân Tiểu Yêu",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_radiantrelic": {
+      "name": "光明圣物",
+      "display": "Kho Thần Tích",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_randuinsomenaugment": {
+      "name": "兰顿之兆",
+      "display": "Khiên Băng Randuin",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Hào quang Khiên Randuin (hàng đầu, 1 ô xung quanh): +33 Giáp/KP"
+    },
+    "da_recombobulator": {
+      "name": "变形重组器",
+      "display": "Xoay Bài Tự Động",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_renegade19_highrolling": {
+      "name": "丶掷骰犭王人灬",
+      "display": "Đặt Cược Rủi Ro",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_renekton19_heroaugment": {
+      "name": "救生员值班中",
+      "display": "Cứu Hộ Sẵn Sàng",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Renekton mạnh nhất thành Đấu Sĩ (+25% SMCK, +25% TĐĐ, +15% Hút máu)"
+    },
+    "da_replication": {
+      "name": "反响",
+      "display": "Nhân Bản",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_reunionshowi": {
+      "name": "重聚演出",
+      "display": "Chương Trình Đoàn Tụ",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_reunionshowii": {
+      "name": "重聚演出 II",
+      "display": "Chương Trình Đoàn Tụ II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_rollingfordays": {
+      "name": "D个痛快！",
+      "display": "Xúc Xắc Vô Tận",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_royalties": {
+      "name": "版税",
+      "display": "Tiền Bản Quyền",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_salvagebin": {
+      "name": "打捞桶",
+      "display": "Nhà Máy Tái Chế",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_salvagebinplus": {
+      "name": "打捞桶+",
+      "display": "Nhà Máy Tái Chế+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_seraphimsstaff": {
+      "name": "炽天使之拥",
+      "display": "Trượng Đại Thiên Sứ",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Chủ sở hữu Quyền Trượng Thiên Thần: +2 Hồi Mana khi ≥110 SMPT"
+    },
+    "da_sett19_heroaugment": {
+      "name": "爆梗重拳",
+      "display": "Cú Chốt",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Sett mạnh nhất thành Đấu Sĩ (+25% SMCK, +20% Máu; chiêu hành quyết địch <15% Máu)"
+    },
+    "da_shimmerscaleessence": {
+      "name": "金鳞精萃",
+      "display": "Tinh Túy Kim Long",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_shoppingspree": {
+      "name": "大买特买",
+      "display": "Tín Đồ Mua Sắm",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_silverdestiny": {
+      "name": "白银命运",
+      "display": "Vận Mệnh Bạc",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_silverdestinyplus": {
+      "name": "白银命运+",
+      "display": "Vận Mệnh Bạc+",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_silverdestinyplusplus": {
+      "name": "白银命运++",
+      "display": "Vận Mệnh Bạc++",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_silverspoon": {
+      "name": "银汤匙",
+      "display": "Đặc Quyền Phú Gia",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_slammin": {
+      "name": "物尽其用",
+      "display": "Hạ Đo Ván",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_slamminplus": {
+      "name": "物尽其用+",
+      "display": "Hạ Đo Ván+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_sliceoflife": {
+      "name": "人生切片",
+      "display": "Chuyện Đời Thường",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_slightlymagicroll": {
+      "name": "轻量魔法投掷",
+      "display": "Quay Trúng Thưởng",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_smallgrabbag": {
+      "name": "小小福袋",
+      "display": "Túi Đồ Cỡ Nhỏ",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_sololeveling": {
+      "name": "独自升级",
+      "display": "Tôi Thăng Cấp Một Mình",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Triển khai đúng 1 tướng: +50% Máu/SMCK/SMPT, +35% TĐĐ, +25 Giáp/KP"
+    },
+    "da_soloplate": {
+      "name": "单身板甲",
+      "display": "Khiên Đơn Đấu",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Chủ sở hữu Thú Tượng Thạch Giáp đứng 1 mình trên hàng: +17% Máu"
+    },
+    "da_soulawakening": {
+      "name": "灵魂唤醒",
+      "display": "Thức Tỉnh Linh Hồn",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đội +1.5% SMCK/SMPT mỗi giây (10s); đủ 10 tầng gây thêm +10% ST chuẩn"
+    },
+    "da_speedydoublekill": {
+      "name": "一波带走俩",
+      "display": "Song Sát Tốc Hành",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_spiritofredemption": {
+      "name": "救赎盔甲",
+      "display": "Linh Hồn Chuộc Tội",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Chủ sở hữu Giáp Tâm Linh: mỗi 5s hồi 8% Máu đã mất cho đồng minh 1 ô"
+    },
+    "da_spreadingroots": {
+      "name": "蔓延之根",
+      "display": "Cắm Rễ Phân Tán",
+      "tier": "gold",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_spreadingrootsplus": {
+      "name": "蔓延之根+",
+      "display": "Cắm Rễ Phân Tán+",
+      "tier": "gold",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_staffsmith1": {
+      "name": "杖之工匠",
+      "display": "Thợ Rèn Gậy",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_staffsmith": {
+      "name": "杖之工匠 II",
+      "display": "Thợ Rèn Gậy II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_staroftheshow": {
+      "name": "金色星光秀",
+      "display": "Ngôi Sao Tâm Điểm",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_statsonstats": {
+      "name": "属性叠属性",
+      "display": "Bội Thu Chỉ Số",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_statsonstatsii": {
+      "name": "属性叠属性 II",
+      "display": "Bội Thu Chỉ Số II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_strangeduet": {
+      "name": "奇异二重奏",
+      "display": "Song Ca Kỳ Lạ",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Đồng minh đứng tách theo cặp đôi: +3% Chống chịu & +5% KĐST"
+    },
+    "da_strangeduetii": {
+      "name": "奇异二重奏 II",
+      "display": "Song Ca Kỳ Lạ II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đồng minh đứng tách theo cặp đôi: +5% Chống chịu & +8% KĐST"
+    },
+    "da_strangeduetiii": {
+      "name": "奇异二重奏 III",
+      "display": "Song Ca Kỳ Lạ III",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đồng minh đứng tách theo cặp đôi: +8% Chống chịu & +14% KĐST"
+    },
+    "da_submittothepit": {
+      "name": "冲进舞池",
+      "display": "Quy Phục Đấu Trường",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đồng minh ở 2 hàng giữa đấu trường: +3% SMCK & +3 SMPT mỗi giây"
+    },
+    "da_sweettreats": {
+      "name": "甜点",
+      "display": "Món Quà Ngọt Ngào",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đội +16 Máu với mỗi trang bị trên toàn đội"
+    },
+    "da_swiftstriker19_deathbyathousandcuts": {
+      "name": "千刀万剐",
+      "display": "Ngàn Nhát Cắt",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_swordoverflow": {
+      "name": "大剑溢流",
+      "display": "Đam Mê Kiếm",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Mỗi Kiếm B.F. trên tướng cho thêm +4% Tốc đánh"
+    },
+    "da_swordsmith1": {
+      "name": "剑之工匠",
+      "display": "Thợ Rèn Kiếm",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_swordsmith": {
+      "name": "剑之工匠 II",
+      "display": "Thợ Rèn Kiếm II",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_tacticianskitchen": {
+      "name": "锅铲厨房",
+      "display": "Linh Thú Vào Bếp",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_tankapprentice": {
+      "name": "坦克学徒",
+      "display": "Đỡ Đòn Tập Sự",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_teambuilding": {
+      "name": "团队建设",
+      "display": "Xây Dựng Đội Hình",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_thatsthatespresso": {
+      "name": "浓缩咖啡",
+      "display": "Espresso",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +10% Tốc đánh; sau 12s tăng lên +30% Tốc đánh"
+    },
+    "da_thedrop": {
+      "name": "Drop",
+      "display": "Cực Bốc",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Giây thứ 12: Đội hồi 12% Máu tối đa; địch chịu 8% Máu tối đa ST chuẩn"
+    },
+    "da_thedropgold": {
+      "name": "Drop II",
+      "display": "Cực Bốc II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Giây thứ 12: Đội hồi 16% Máu tối đa; địch chịu 12% Máu tối đa ST chuẩn"
+    },
+    "da_thegoldendragon": {
+      "name": "金霖龙",
+      "display": "Kim Long",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Chủ sở hữu Giáp Đại Hãn: +600 Máu & +15% Chống chịu"
+    },
+    "da_thetower": {
+      "name": "高塔",
+      "display": "Tòa Tháp",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Triệu hồi Tòa Tháp (1800 Máu, 60 Giáp/KP) giật 5% Máu chuẩn mỗi 4s lên 3 địch"
+    },
+    "da_thetraittree": {
+      "name": "羁绊树",
+      "display": "Cây Tộc/Hệ",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_thetraittreeplus": {
+      "name": "羁绊树+",
+      "display": "Cây Tộc/Hệ+",
+      "tier": "prismatic",
+      "kind": "emblem_grant",
+      "summary_vi": "Lõi cấp Ấn/đồ/tướng ngoài trận — hãy gắn Ấn trực tiếp lên tướng trên bàn"
+    },
+    "da_threefourtime": {
+      "name": "四分之三拍",
+      "display": "Nhịp 3/4",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_threestepsahead": {
+      "name": "武者之心，灭而后生",
+      "display": "Đi Trước 3 Bước",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_timeskip": {
+      "name": "时间跳跃",
+      "display": "Vượt Thời Gian",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_tonsofstatsi": {
+      "name": "成吨的属性",
+      "display": "Cộng Mệt Nghỉ!",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Đội +44 Máu, +4% SMCK/SMPT/TĐĐ, +4 Giáp/KP/Mana khởi đầu"
+    },
+    "da_tonsofstatsii": {
+      "name": "成吨的属性！",
+      "display": "Cộng Mệt Nghỉ!",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đội +88 Máu, +8% SMCK/SMPT/TĐĐ, +8 Giáp/KP/Mana khởi đầu"
+    },
+    "da_tradesector": {
+      "name": "DD街区",
+      "display": "Khu Giao Dịch",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_tradesectorplus": {
+      "name": "DD街区+",
+      "display": "Khu Giao Dịch+",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_traitladder": {
+      "name": "羁绊天梯",
+      "display": "Thứ Hạng Tộc Hệ",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_truedamage19_painintopassion": {
+      "name": "化痛苦为激情",
+      "display": "Đau Thương Hóa Đam Mê",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Tướng True Damage: +50 Máu & +5% Tốc đánh (ước tính 150 Hào Nhoáng)"
+    },
+    "da_twinguardians": {
+      "name": "双子守护神",
+      "display": "Song Vệ",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Đúng 2 đồng minh ở hàng đầu: cả hai +100 Máu, +35 Giáp/KP"
+    },
+    "da_urf": {
+      "name": "厨神阿福",
+      "display": "U.R.F",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Tướng mang Ấn (từ Xẻng/Chảo): +20% Tốc đánh & +3 Hồi Mana"
+    },
+    "da_upwardmobility": {
+      "name": "上进心",
+      "display": "Đẩy Nhanh Tiến Độ",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_urfsgrabbag": {
+      "name": "阿福的百宝袋",
+      "display": "Túi Đồ Urf",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_verticalityi": {
+      "name": "纵深",
+      "display": "Chỉ Một Con Đường",
+      "tier": "silver",
+      "kind": "combat",
+      "summary_vi": "Mỗi đồng minh chung tộc/hệ: +1% SMCK/SMPT, +1.5 Giáp/KP"
+    },
+    "da_verticalityii": {
+      "name": "纵深 II",
+      "display": "Chỉ Một Con Đường II",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Mỗi đồng minh chung tộc/hệ: +2% SMCK/SMPT, +2 Giáp/KP"
+    },
+    "da_verticalityiii": {
+      "name": "纵深 III",
+      "display": "Chỉ Một Con Đường III",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Mỗi đồng minh chung tộc/hệ: +3.5% SMCK/SMPT, +3 Giáp/KP"
+    },
+    "da_wandoverflow": {
+      "name": "法杖溢流",
+      "display": "Đam Mê Gậy",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Mỗi Gậy Quá Khổ trên tướng cho thêm +5% Tốc đánh"
+    },
+    "da_warpath": {
+      "name": "征战之路",
+      "display": "Đường Ra Trận",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_westicktogether": {
+      "name": "水乳交融",
+      "display": "Kề Vai Sát Cánh",
+      "tier": "prismatic",
+      "kind": "combat",
+      "summary_vi": "Đồng minh chung tộc/hệ với Ấn đang gắn: +25% Tốc đánh"
+    },
+    "da_worldtour": {
+      "name": "世界巡演",
+      "display": "World Tour",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_worththewait": {
+      "name": "值得等待",
+      "display": "Chờ Đợi Xứng Đáng",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_worththewaitii": {
+      "name": "值得等待 II",
+      "display": "Chờ Đợi Xứng Đáng II",
+      "tier": "prismatic",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_wovenmagic": {
+      "name": "纺织魔法",
+      "display": "Ma Thuật Đan Kết",
+      "tier": "gold",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_youngandwildandfree": {
+      "name": "不拘一格",
+      "display": "Trẻ, Khỏe & Tự Do",
+      "tier": "silver",
+      "kind": "economy",
+      "summary_vi": "Lõi kinh tế / cửa hàng / báu vật ngoài giao tranh (không đổi chỉ số trực tiếp)"
+    },
+    "da_zzrotaugment": {
+      "name": "兹若特传送门",
+      "display": "Thông Đạo Zz'rot",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Triệu hồi 1 Bọ Hư Không tuyến đầu (1600 Máu, 90 SMCK, 45 Giáp/KP)"
+    },
+    "da_zekesheraldaugment": {
+      "name": "基克的先驱",
+      "display": "Tụ Bão Zeke",
+      "tier": "gold",
+      "kind": "combat",
+      "summary_vi": "Hào quang Tụ Bão Zeke (hàng sau, 2 ô cùng hàng): +33% Tốc đánh"
     }
   }
 }

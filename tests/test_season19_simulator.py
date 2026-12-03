@@ -270,6 +270,59 @@ class Season19CombatTests(unittest.TestCase):
         sona_traits = {t['apiName']: t for t in sona_res['traits']['own']}
         self.assertEqual(sona_traits['DA_KDA19']['count'], 4)  # 2* Neeko + 2* Sona = 4 stars -> K/DA (3)
         self.assertEqual(sona_traits['DA_KDA19']['active'], 3)
+        self.assertTrue(sona_traits['DA_KDA19']['effect_vi'])
+
+    def test_augments_validation_and_combat_effects(self):
+        self.assertEqual(len(self.engine.rules['augments']), 357)
+        combat_augs = [api for api, meta in self.engine.rules['augments'].items() if meta['kind'] == 'combat']
+        self.assertEqual(len(combat_augs), 109)
+        # Validation: max 3, no duplicates, no unknown
+        for bad in [
+            ['NotAnAugment'],
+            ['da_giantandmighty', 'da_giantandmighty'],
+            ['da_giantandmighty', 'da_ascension', 'da_jeweledlotus_i', 'da_tonsofstatsi'],
+        ]:
+            with self.assertRaises(ValueError):
+                self.engine.simulate(board('Taric'), board('Lillia'), own_augments=bad, trials=1)
+        # Giant & Mighty adds real augment_bonus_hp visible in units & replay frames
+        base = self.engine.simulate(board('Taric', star=2), board('Lillia', star=2), trials=1, seed=1901)
+        giant = self.engine.simulate(
+            board('Taric', star=2), board('Lillia', star=2),
+            own_augments=['da_giantandmighty'], trials=1, seed=1901,
+        )
+        self.assertGreater(giant['units'][0]['augment_bonus_hp'], 300)
+        self.assertGreater(giant['units'][0]['max_hp'], base['units'][0]['max_hp'] + 300)
+        self.assertGreater(giant['replay'][0]['units'][0]['augment_bonus_hp'], 300)
+        self.assertEqual(giant['augments']['own'][0]['apiName'], 'da_giantandmighty')
+        # Economy augment is transparent no-op in combat
+        econ = self.engine.simulate(
+            board('Taric', star=2), board('Lillia', star=2),
+            own_augments=['da_gaingold'], trials=1, seed=1901,
+        )
+        self.assertEqual(econ['units'][0]['augment_bonus_hp'], 0)
+        self.assertEqual(econ['units'][0]['max_hp'], base['units'][0]['max_hp'])
+        self.assertEqual(econ['augments']['own'][0]['kind'], 'economy')
+        # Celestial Blessing III provides omnivamp & overheal shielding
+        cel = self.engine.simulate(
+            board('Ziggs', star=2, items=['DA_RabadonsDeathcap']),
+            board('Taric', star=2, items=['DA_WarmogsArmor']),
+            own_augments=['da_celestialblessingiii'], trials=1, seed=1901,
+        )
+        self.assertGreater(cel['units'][0]['shielding'] + cel['units'][0]['healing'], 100)
+        # Zz'rot Portal augment spawns a frontline Voidspawn summon
+        zz = self.engine.simulate(
+            board('Ziggs', star=2, pos=[3, 3]), board('Taric', star=2),
+            own_augments=['da_zzrotaugment'], trials=1, seed=1901,
+        )
+        self.assertTrue(any(u['apiName'] == 'DA_Summon_Voidspawn' for u in zz['units']))
+        # Every single one of the 109 combat augments executes cleanly without errors
+        for api in combat_augs:
+            res = self.engine.simulate(
+                board('Sett', star=2, pos=[0, 3], items=['DA_WarmogsArmor']) + board('Ziggs', star=2, pos=[3, 3], items=['DA_HextechGunblade']),
+                board('Taric', star=2, pos=[0, 3]) + board('Neeko', star=2, pos=[3, 3]),
+                own_augments=[api], trials=1, seed=1901, max_seconds=20,
+            )
+            self.assertEqual(res['augments']['own'][0]['apiName'], api)
 
 
 class SimulationApiTests(unittest.TestCase):
@@ -282,8 +335,12 @@ class SimulationApiTests(unittest.TestCase):
             self.assertEqual(len(catalog['champions']), 94)
             self.assertEqual(len(catalog['items']), 140)
             self.assertEqual(len(catalog['traits']), 49)
+            self.assertEqual(len(catalog['augments']), 357)
             self.assertEqual(catalog['counts']['skills'], 94)
             self.assertEqual(catalog['counts']['traits'], 49)
+            self.assertEqual(catalog['counts']['augments'], 357)
+            self.assertEqual(catalog['counts']['combat_augments'], 109)
+            self.assertTrue(any(t['tier_effects'] for t in catalog['traits']))
             self.assertEqual(catalog['counts']['passives_implemented'], 33)
             self.assertEqual(catalog['counts']['passives_total'], 33)
             self.assertTrue(all(c['stats']['hp'] > 0 for c in catalog['champions']))
@@ -293,11 +350,14 @@ class SimulationApiTests(unittest.TestCase):
                 self.assertTrue(row['icon'].startswith('/static/assets/set19/'))
                 self.assertEqual(client.get(row['icon']).status_code,200)
             sample = json.loads((ROOT / 'examples/simulator-set19.json').read_text())
-            payload = {**sample, 'trials': 3}
+            payload = {**sample, 'trials': 3, 'own_augments': ['da_giantandmighty'], 'enemy_augments': ['da_ascension']}
             response = client.post('/api/simulation', json=payload)
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(response.json()['trials'], 3)
             self.assertEqual(response.json()['runtime_llm_calls'], 0)
+            self.assertEqual(response.json()['augments']['own'][0]['apiName'], 'da_giantandmighty')
+            self.assertEqual(client.post('/api/simulation', json={**payload, 'own_augments': ['NotAnAugment']}).status_code, 422)
+            self.assertEqual(client.post('/api/simulation', json={**payload, 'own_augments': ['da_ascension', 'da_ascension']}).status_code, 422)
             self.assertEqual(client.post('/api/simulation', json={**payload,'trials':201}).status_code, 422)
             self.assertEqual(client.post('/api/simulation', json={**payload,'own':board('NotAChampion')}).status_code, 422)
             self.assertEqual(client.post('/api/simulation', json={**payload,'trials':True}).status_code, 422)

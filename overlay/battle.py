@@ -209,11 +209,14 @@ class BattlePanel(QWidget):
         self.worker = None
         self.result = None
         self.frames = []
-        skill_count = len(Season19().rules['skills'])
-        trait_count = len(Season19().rules.get('traits', {}))
+        engine_meta = Season19()
+        skill_count = len(engine_meta.rules['skills'])
+        trait_count = len(engine_meta.rules.get('traits', {}))
+        aug_rules = engine_meta.rules.get('augments', {})
+        combat_aug_count = sum(1 for a in aug_rules.values() if a.get('kind') == 'combat')
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 8, 0, 0)
-        note = QLabel('S19 • mô hình thử nghiệm chạy CPU, 0 token (đủ 94 tướng, 33 nội tại, 49 tộc/hệ và 140 đồ/Ấn/Tạo Tác/Ánh Sáng). Chưa tính lõi. % thuộc mô hình, chưa xác nhận bằng trận thật.')
+        note = QLabel(f'S19 • mô hình thử nghiệm chạy CPU, 0 token (đủ {skill_count} tướng, 33 nội tại, {trait_count} tộc/hệ, 140 đồ và {combat_aug_count}/{len(aug_rules)} lõi giao tranh). % thuộc mô hình, chưa xác nhận bằng trận thật.')
         note.setWordWrap(True)
         layout.addWidget(note)
         self.pages = QTabWidget()
@@ -222,6 +225,28 @@ class BattlePanel(QWidget):
         self.enemy = editor_class(catalog, 'Bàn đối thủ • giả lập', self.invalidate)
         self.pages.addTab(self.own, 'Tôi')
         self.pages.addTab(self.enemy, 'Đối thủ')
+        aug_page = QWidget()
+        aug_layout = QVBoxLayout(aug_page)
+        tier_label = {'silver': 'Bạc', 'gold': 'Vàng', 'prismatic': 'KC'}
+        sorted_augs = sorted(
+            aug_rules.items(),
+            key=lambda kv: (0 if kv[1].get('kind') == 'combat' else 1, kv[1].get('display', kv[0])),
+        )
+        self.own_aug_boxes = []
+        self.enemy_aug_boxes = []
+        for title, target_list in [('Lõi công nghệ của tôi (tối đa 3):', self.own_aug_boxes), ('Lõi công nghệ đối thủ (tối đa 3):', self.enemy_aug_boxes)]:
+            aug_layout.addWidget(QLabel(title))
+            for idx in range(3):
+                cb = QComboBox()
+                cb.addItem(f'— Không chọn lõi {idx + 1} —', '')
+                for api, meta in sorted_augs:
+                    kind_tag = '' if meta.get('kind') == 'combat' else (' [Cấp Ấn]' if meta.get('kind') == 'emblem_grant' else ' [KT]')
+                    cb.addItem(f"[{tier_label.get(meta.get('tier'), 'Vàng')}] {meta.get('display', api)}{kind_tag}", api)
+                cb.currentIndexChanged.connect(self.invalidate)
+                target_list.append(cb)
+                aug_layout.addWidget(cb)
+        aug_layout.addStretch(1)
+        self.pages.addTab(aug_page, 'Lõi')
         replay_page = QWidget()
         replay_layout = QVBoxLayout(replay_page)
         self.canvas = ReplayBoard()
@@ -261,7 +286,7 @@ class BattlePanel(QWidget):
         layout.addLayout(actions)
         controls = QHBoxLayout()
         self.mode = QComboBox()
-        self.mode.addItem(f'Kỹ năng, nội tại & {trait_count} tộc/hệ • {skill_count}/94 tướng', 'skills')
+        self.mode.addItem(f'Kỹ năng, nội tại, {trait_count} tộc/hệ & lõi • {skill_count}/94 tướng', 'skills')
         self.mode.addItem('Chỉ đánh thường • 94 tướng', 'basic')
         self.mode.currentIndexChanged.connect(self.invalidate)
         controls.addWidget(self.mode, 1)
@@ -347,14 +372,27 @@ class BattlePanel(QWidget):
         except ValueError as exc:
             self.status.setText(str(exc))
 
+    def _selected_augments(self, boxes):
+        return [cb.currentData() for cb in boxes if cb.currentData()]
+
     def run(self):
         if self.worker is not None:
             return
-        options = {'mode': self.mode.currentData(), 'trials': self.trials.value(), 'seed': self.seed.value()}
+        own_augs = self._selected_augments(self.own_aug_boxes)
+        enemy_augs = self._selected_augments(self.enemy_aug_boxes)
+        options = {
+            'mode': self.mode.currentData(),
+            'trials': self.trials.value(),
+            'seed': self.seed.value(),
+            'own_augments': own_augs,
+            'enemy_augments': enemy_augs,
+        }
         try:
             engine = Season19()
             engine.prepare(self.own.board, 0, options['mode'])
             engine.prepare(self.enemy.board, 1, options['mode'])
+            engine.prepare_augments(own_augs)
+            engine.prepare_augments(enemy_augs)
         except ValueError as exc:
             self.status.setText(str(exc))
             return
@@ -369,7 +407,7 @@ class BattlePanel(QWidget):
         self.worker.start()
 
     def set_running(self, running):
-        for widget in [self.own, self.enemy, self.mode, self.trials, self.seed, self.start, self.sample, self.copy_button]:
+        for widget in [self.own, self.enemy, self.mode, self.trials, self.seed, self.start, self.sample, self.copy_button, *self.own_aug_boxes, *self.enemy_aug_boxes]:
             widget.setEnabled(not running)
         self.stop.setEnabled(running)
 
@@ -385,13 +423,22 @@ class BattlePanel(QWidget):
         parts = [
             f'<h2>Tôi thắng trong mô hình: {rate}</h2>',
             f"<p>{result['own_wins']} thắng · {result['enemy_wins']} thua · {result['draws']} hòa · {result['unresolved']} chưa phân định / {result['trials']} lượt</p>",
-            '<p><b>Chưa phải xác suất thắng trận thật.</b> Đã áp dụng kỹ năng/nội tại/tộc-hệ thử nghiệm; lõi và cơ chế chưa hỗ trợ không được tính.</p>',
+            '<p><b>Chưa phải xác suất thắng trận thật.</b> Đã áp dụng kỹ năng/nội tại/tộc-hệ và lõi giao tranh thử nghiệm.</p>',
         ]
         for key, label in [('own', 'Tộc/hệ tôi'), ('enemy', 'Tộc/hệ địch')]:
             active_t = [t for t in result.get('traits', {}).get(key, []) if t.get('active', 0) > 0]
             if active_t:
-                txt = ', '.join(f"{t['display']} ({t['count']}{'★' if t.get('count_mode')=='stars' else ''}/{t['active']})" for t in active_t)
-                parts.append(f'<p><b>{label}:</b> {esc(txt)}</p>')
+                items_html = '<br>'.join(
+                    f"• <b>{esc(t['display'])} ({t['count']}{'★' if t.get('count_mode')=='stars' else ''}/{t['active']})</b>"
+                    + (f": {esc(t['effect_vi'])}" if t.get('effect_vi') else '')
+                    for t in active_t
+                )
+                parts.append(f'<p><b>{label}:</b><br>{items_html}</p>')
+        for key, label in [('own', 'Lõi của tôi'), ('enemy', 'Lõi đối thủ')]:
+            augs = result.get('augments', {}).get(key, [])
+            if augs:
+                aug_html = '<br>'.join(f"• <b>{esc(a['display'])}</b>: {esc(a.get('summary_vi', ''))}" for a in augs)
+                parts.append(f'<p><b>{label}:</b><br>{aug_html}</p>')
         interval = result['model_sampling_interval_95']
         if interval:
             parts.append(f'<p>Khoảng lấy mẫu 95%: {interval[0]:.1f}–{interval[1]:.1f}%. Chỉ đo nhiễu của mô hình, không đo độ chính xác với game.</p>')
@@ -447,6 +494,8 @@ class BattlePanel(QWidget):
                 bonus_parts.append(f"đồ +{round(u['item_bonus_hp'])}")
             if round(u.get('trait_bonus_hp', 0)) > 0:
                 bonus_parts.append(f"tộc/hệ +{round(u['trait_bonus_hp'])}")
+            if round(u.get('augment_bonus_hp', 0)) > 0:
+                bonus_parts.append(f"lõi +{round(u['augment_bonus_hp'])}")
             if round(u.get('skill_bonus_hp', 0)) > 0:
                 bonus_parts.append(f"chiêu/NT +{round(u['skill_bonus_hp'])}")
             bonus_str = f" <span style='color:#7ef2a1'>(+{bonus}: {', '.join(bonus_parts)})</span>" if bonus > 0 else ''

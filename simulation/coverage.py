@@ -22,13 +22,18 @@ def coverage(season=19):
             rules['skills'] if kind == 'champions'
             else rules.get('traits', {}) if kind == 'traits'
             else rules['items'] if kind == 'items'
-            else {}
+            else rules.get('augments', {})
         )
         entries = []
         for row in rows:
             api = row['apiName']
-            entry = {'apiName': api, 'catalog_available': True,
-                     'combat_implementation': 'experimental_partial' if api in implemented else 'missing'}
+            if kind == 'augments':
+                aug_meta = implemented.get(api, {})
+                status = 'experimental_partial' if aug_meta.get('kind') == 'combat' else 'missing'
+                entry = {'apiName': api, 'catalog_available': True, 'combat_implementation': status, 'augment_kind': aug_meta.get('kind', 'economy')}
+            else:
+                entry = {'apiName': api, 'catalog_available': True,
+                         'combat_implementation': 'experimental_partial' if api in implemented else 'missing'}
             if kind == 'champions':
                 desc = descs.get(api, row.get('ability_desc', ''))
                 has_passive = ('Nội Tại' in desc or 'Nội tại' in desc or '被动' in row.get('ability_desc', ''))
@@ -40,6 +45,8 @@ def coverage(season=19):
                         passive_impl += 1
             entries.append(entry)
         groups[kind] = entries
+    aug_rules = rules.get('augments', {})
+    combat_augs = sum(1 for a in aug_rules.values() if a.get('kind') == 'combat')
     return {'set': season, 'patch': version['patch'], 'source_commit': spec['commit'],
             'upstream_mechanics_sets': spec['mechanics_sets'],
             'catalog_entities': sum(len(rows) for rows in groups.values()),
@@ -48,9 +55,11 @@ def coverage(season=19):
             'experimental_skill_entities': len(rules['skills']),
             'experimental_trait_entities': len(rules.get('traits', {})),
             'experimental_item_entities': len(rules['items']),
+            'experimental_augment_entities': len(aug_rules),
+            'experimental_combat_augment_entities': combat_augs,
             'passive_champions_total': passive_total, 'experimental_passive_entities': passive_impl,
             'basic_champion_entities': len(groups['champions']) if season == 19 else 0, 'runtime_llm_calls': 0,
-            'reason': 'Engine nguồn chỉ có mùa 6/6.5. Mô hình S19 cục bộ có kỹ năng/nội tại/tộc-hệ và 71 trang bị/Ấn thử nghiệm; chưa tính lõi hoặc đối chiếu trận thật.',
+            'reason': f'Engine nguồn chỉ có mùa 6/6.5. Mô hình S19 cục bộ có kỹ năng/nội tại/tộc-hệ, {len(rules["items"])} trang bị và {combat_augs}/{len(aug_rules)} lõi giao tranh thử nghiệm; chưa đối chiếu trận thật.',
             'entities': groups}
 
 
@@ -59,7 +68,8 @@ def status_text(season=19):
     groups = report['entities']
     if season == 19:
         return (f"Mục Giả lập trận chiến: {report['experimental_skill_entities']}/{len(groups['champions'])} kỹ năng & nội tại, "
-                f"{report['experimental_trait_entities']}/{len(groups['traits'])} tộc/hệ và "
-                f"{report['experimental_item_entities']}/{len(groups['items'])} đồ/Ấn thử nghiệm. "
-                'Chưa tính lõi; chưa xác nhận bằng trận thật.')
+                f"{report['experimental_trait_entities']}/{len(groups['traits'])} tộc/hệ, "
+                f"{report['experimental_item_entities']}/{len(groups['items'])} trang bị và "
+                f"{report['experimental_combat_augment_entities']}/{len(groups['augments'])} lõi giao tranh thử nghiệm; "
+                'chưa xác nhận bằng trận thật.')
     return f'Mô phỏng S{season}: chưa hỗ trợ.'

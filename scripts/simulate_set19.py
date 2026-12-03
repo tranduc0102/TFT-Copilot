@@ -20,8 +20,12 @@ def main():
     if args.input.stat().st_size > 100000:
         parser.error('Input too large')
     boards = json.loads(args.input.read_text(encoding='utf-8-sig'))
-    result = Season19().simulate(boards['own'], boards['enemy'], trials=args.trials,
-                                seed=args.seed, mode=args.mode, max_seconds=args.seconds)
+    result = Season19().simulate(
+        boards['own'], boards['enemy'],
+        own_augments=boards.get('own_augments'),
+        enemy_augments=boards.get('enemy_augments'),
+        trials=args.trials, seed=args.seed, mode=args.mode, max_seconds=args.seconds,
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f"S19 experimental: {result['own_wins']}W / {result['enemy_wins']}L / {result['draws']} draws / {result['unresolved']} unresolved")

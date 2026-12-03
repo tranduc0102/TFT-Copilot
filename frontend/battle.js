@@ -10,11 +10,14 @@ let hoverHex = null; // [col, row] on canvas (row 0..7)
 let dragBoardUnit = null; // {side, index, startX, startY, moved}
 let dragPayload = null; // {kind:'champ'|'item', name}
 let activeCost = 'all', activeCat = 'craftable';
+let augTargetSide = 'own', activeAugKind = 'combat', activeAugTier = 'all';
 
 const portraits = new Map();
 const itemPictures = new Map();
-let championData = new Map(), itemData = new Map(), traitData = new Map();
+let championData = new Map(), itemData = new Map(), traitData = new Map(), augmentData = new Map();
 const boards = {own: [], enemy: []};
+const augments = {own: [], enemy: []};
+const expandedTraits = {own: new Set(), enemy: new Set()};
 
 const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const status = text => { $('status').textContent = text; };
@@ -98,6 +101,9 @@ function onBoardChanged(msg) {
   setEditMode(true);
   renderTraits('own');
   renderTraits('enemy');
+  renderAugSlots('own');
+  renderAugSlots('enemy');
+  renderAugPicker();
   renderInspector();
   draw();
   if (msg) status(msg);
@@ -136,9 +142,10 @@ function previewStats(unit) {
   return {champ, baseHp, itemBonusHp, passiveBonusHp, bonusHp: itemBonusHp + passiveBonusHp, totalHp, startMana, maxMana};
 }
 
-// ==================== TRAITS ====================
+// ==================== TRAITS (REDESIGNED READABLE VIEW) ====================
 function computeBoardTraits(side) {
   const counts = new Map();
+  const members = new Map();
   const unitRows = boards[side].map(unit => {
     const champ = catalog.champions.find(c => c.name === unit.unit);
     const set = new Set(champ?.traits || []);
@@ -166,6 +173,8 @@ function computeBoardTraits(side) {
   for (const r of unitRows) {
     for (const api of r.set) {
       counts.set(api, (counts.get(api) || 0) + (api === 'DA_KDA19' ? (r.unit.star || 1) : 1));
+      if (!members.has(api)) members.set(api, []);
+      members.get(api).push(`${r.champ?.display || r.unit.unit} ${'★'.repeat(r.unit.star || 1)}`);
     }
   }
   const rows = [];
@@ -174,31 +183,239 @@ function computeBoardTraits(side) {
     if (!meta) continue;
     let active = 0;
     for (const t of meta.thresholds) if (count >= t) active = t;
-    rows.push({...meta, count, active});
+    rows.push({...meta, count, active, members: members.get(api) || []});
   }
   rows.sort((a, b) => (b.active > 0) - (a.active > 0) || (a.unique - b.unique) || (b.active - a.active) || (b.count - a.count) || a.display.localeCompare(b.display));
   return rows;
 }
+function traitTierClass(r) {
+  if (!r.active) return '';
+  if (r.unique) return 'tier-unique';
+  const idx = r.thresholds.indexOf(r.active);
+  const total = r.thresholds.length;
+  if (total === 1) return 'tier-gold';
+  if (idx === 0) return 'tier-bronze';
+  if (idx === total - 1 && total >= 4) return 'tier-prismatic';
+  if (idx >= total - 1) return 'tier-gold';
+  if (idx === 1) return 'tier-silver';
+  return 'tier-gold';
+}
+function traitEffectText(r) {
+  const te = r.tier_effects || {};
+  if (r.active > 0) {
+    if (te[String(r.active)]) return te[String(r.active)];
+    const keys = Object.keys(te).map(Number).filter(n => n <= r.active).sort((a, b) => b - a);
+    if (keys.length) return te[String(keys[0])];
+  }
+  const nxt = r.thresholds?.[0];
+  return (nxt && te[String(nxt)]) ? `Mốc ${nxt}: ${te[String(nxt)]}` : (r.desc || '');
+}
+function buildTraitDetail(r) {
+  const det = document.createElement('div'); det.className = 'trait-detail';
+  const te = r.tier_effects || {};
+  const suf = r.count_mode === 'stars' ? '★' : '';
+  for (const bp of r.thresholds) {
+    if (!te[String(bp)]) continue;
+    const line = document.createElement('div');
+    line.className = 'trait-detail-tier' + (r.active === bp ? ' cur' : '');
+    line.textContent = `(${bp}${suf}) ${te[String(bp)]}`;
+    det.append(line);
+  }
+  if (r.members?.length) {
+    const m = document.createElement('div'); m.className = 'trait-members';
+    m.textContent = 'Tướng: ' + r.members.join(', ');
+    det.append(m);
+  }
+  return det;
+}
 function renderTraits(side) {
   const box = $(side + '-traits');
+  const badge = $(side + '-traits-count');
   if (!box) return;
   box.replaceChildren();
   const rows = computeBoardTraits(side);
+  const activeMode = $('mode').value === 'skills';
+  const activeRows = activeMode ? rows.filter(r => r.active > 0) : [];
+  const inactiveRows = activeMode ? rows.filter(r => r.active === 0) : rows;
+  if (badge) badge.textContent = activeMode ? `${activeRows.length} kích hoạt` : 'Đã tắt (đánh thường)';
   if (!rows.length) {
     const empty = document.createElement('span');
-    empty.className = 'dim'; empty.textContent = 'Chưa có tướng';
+    empty.className = 'dim'; empty.textContent = 'Chưa có tướng trên bàn';
     box.append(empty);
     return;
   }
-  const activeMode = $('mode').value === 'skills';
-  for (const r of rows) {
-    const nextBp = r.thresholds.find(t => t > r.count) || r.thresholds[r.thresholds.length - 1];
+  for (const r of activeRows) {
     const suf = r.count_mode === 'stars' ? '★' : '';
-    const el = document.createElement('span');
-    el.className = 'trait-pill' + (activeMode && r.active > 0 ? (r.unique ? ' active unique' : ' active') : '');
-    el.textContent = r.active > 0 ? `${r.display} · ${r.count}${suf}/${r.active}` : `${r.display} · ${r.count}${suf}/${nextBp}`;
-    el.title = r.desc || r.display;
-    box.append(el);
+    const card = document.createElement('div');
+    card.className = `trait-card active ${traitTierClass(r)}`;
+    card.title = 'Nhấp để xem chi tiết tất cả mốc & tướng đóng góp';
+    const top = document.createElement('div'); top.className = 'trait-card-top';
+    const num = document.createElement('span'); num.className = 'trait-badge-num';
+    num.textContent = `${r.count}${suf}`;
+    const title = document.createElement('div'); title.className = 'trait-card-title';
+    const nameRow = document.createElement('div'); nameRow.className = 'trait-name-row';
+    const nm = document.createElement('span'); nm.className = 'trait-name'; nm.textContent = r.display;
+    const steps = document.createElement('span'); steps.className = 'trait-steps';
+    r.thresholds.forEach((bp, idx) => {
+      if (idx > 0) { const sep = document.createElement('span'); sep.textContent = '/'; steps.append(sep); }
+      const st = document.createElement('span');
+      st.className = 'trait-step' + (bp === r.active ? ' current' : (bp < r.active ? ' reached' : ''));
+      st.textContent = `${bp}${suf}`;
+      steps.append(st);
+    });
+    nameRow.append(nm, steps);
+    title.append(nameRow);
+    top.append(num, title);
+    card.append(top);
+
+    const effText = traitEffectText(r);
+    if (effText) {
+      const eff = document.createElement('div'); eff.className = 'trait-effect';
+      eff.textContent = effText;
+      card.append(eff);
+    }
+    if (expandedTraits[side].has(r.apiName)) {
+      card.append(buildTraitDetail(r));
+    }
+    card.onclick = () => {
+      if (expandedTraits[side].has(r.apiName)) expandedTraits[side].delete(r.apiName);
+      else expandedTraits[side].add(r.apiName);
+      renderTraits(side);
+    };
+    box.append(card);
+  }
+  if (inactiveRows.length) {
+    const wrap = document.createElement('div'); wrap.className = 'trait-inactive-wrap';
+    const lbl = document.createElement('div'); lbl.className = 'trait-inactive-label';
+    lbl.textContent = activeMode ? `Chưa kích hoạt (${inactiveRows.length})` : `Tộc/hệ trên bàn (${inactiveRows.length})`;
+    const grid = document.createElement('div'); grid.className = 'trait-inactive-grid';
+    for (const r of inactiveRows) {
+      const suf = r.count_mode === 'stars' ? '★' : '';
+      const nxt = r.thresholds.find(t => t > r.count) || r.thresholds[0];
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'trait-chip';
+      chip.title = traitEffectText(r);
+      chip.innerHTML = '';
+      const nSpan = document.createElement('span'); nSpan.textContent = r.display;
+      const cStrong = document.createElement('strong'); cStrong.textContent = `${r.count}${suf}/${nxt}${suf}`;
+      chip.append(nSpan, cStrong);
+      chip.onclick = () => {
+        if (expandedTraits[side].has(r.apiName)) expandedTraits[side].delete(r.apiName);
+        else expandedTraits[side].add(r.apiName);
+        renderTraits(side);
+      };
+      grid.append(chip);
+      if (expandedTraits[side].has(r.apiName)) {
+        const preview = document.createElement('div');
+        preview.className = 'trait-card';
+        preview.style.width = '100%';
+        preview.append(buildTraitDetail(r));
+        grid.append(preview);
+      }
+    }
+    wrap.append(lbl, grid);
+    box.append(wrap);
+  }
+}
+
+// ==================== AUGMENTS (357 LÕI CÔNG NGHỆ) ====================
+function renderAugSlots(side) {
+  const box = $(side + '-aug-slots');
+  if (!box) return;
+  box.replaceChildren();
+  const list = augments[side];
+  for (let i = 0; i < 3; i++) {
+    const api = list[i];
+    const aug = api ? augmentData.get(api) : null;
+    const slot = document.createElement('div');
+    slot.className = 'aug-slot' + (aug ? ` filled tier-${aug.tier}` : '');
+    if (aug) {
+      const gem = document.createElement('span'); gem.className = 'aug-gem';
+      const nm = document.createElement('span'); nm.className = 'aug-slot-name'; nm.textContent = aug.display;
+      const x = document.createElement('span'); x.className = 'aug-slot-x'; x.textContent = '×';
+      slot.title = `${aug.display} (${aug.tier === 'silver' ? 'Bạc' : aug.tier === 'prismatic' ? 'Kim Cương' : 'Vàng'})\n${aug.summary_vi}\n${aug.desc || ''}\n(Nhấp để tháo)`;
+      slot.onclick = () => {
+        augments[side].splice(i, 1);
+        onBoardChanged(`Đã tháo lõi ${aug.display}.`);
+      };
+      slot.append(gem, nm, x);
+    } else {
+      const plus = document.createElement('span'); plus.textContent = `+ Lõi ${i + 1}`;
+      slot.title = `Chọn lõi công nghệ cho ${side === 'enemy' ? 'Đối thủ' : 'Tôi'}`;
+      slot.onclick = () => {
+        augTargetSide = side;
+        switchPickerTab('augments');
+        renderAugPicker();
+      };
+      slot.append(plus);
+    }
+    box.append(slot);
+  }
+  const ownBtn = $('aug-side-own'), enBtn = $('aug-side-enemy');
+  if (ownBtn) {
+    ownBtn.textContent = `Gắn cho Tôi (${augments.own.length}/3)`;
+    ownBtn.classList.toggle('active', augTargetSide === 'own');
+  }
+  if (enBtn) {
+    enBtn.textContent = `Gắn cho Đối thủ (${augments.enemy.length}/3)`;
+    enBtn.classList.toggle('active', augTargetSide === 'enemy');
+  }
+}
+function toggleAugment(side, api) {
+  const aug = augmentData.get(api);
+  if (!aug) return;
+  const idx = augments[side].indexOf(api);
+  if (idx >= 0) {
+    augments[side].splice(idx, 1);
+    onBoardChanged(`Đã tháo lõi ${aug.display}.`);
+    return;
+  }
+  if (augments[side].length >= 3) {
+    status(`${side === 'enemy' ? 'Đối thủ' : 'Đội của tôi'} đã đủ 3 lõi. Nhấp vào 1 lõi đang gắn để tháo bớt.`);
+    return;
+  }
+  augments[side].push(api);
+  onBoardChanged(`Đã gắn lõi ${aug.display} cho ${side === 'enemy' ? 'Đối thủ' : 'Tôi'}.`);
+}
+function renderAugPicker() {
+  const box = $('aug-list');
+  if (!box || !catalog?.augments) return;
+  box.replaceChildren();
+  const q = norm($('aug-search').value.trim());
+  const kindLabel = {combat: 'Giao tranh', emblem_grant: 'Cấp Ấn', economy: 'Kinh tế'};
+  const tierOrder = {prismatic: 0, gold: 1, silver: 2};
+  const list = catalog.augments
+    .filter(a => {
+      if (activeAugTier !== 'all' && a.tier !== activeAugTier) return false;
+      if (!q && activeAugKind !== 'all' && a.kind !== activeAugKind) return false;
+      if (q && !(norm(a.display).includes(q) || norm(a.summary_vi).includes(q) || norm(a.desc).includes(q))) return false;
+      return true;
+    })
+    .sort((a, b) => (a.kind === 'combat' ? 0 : 1) - (b.kind === 'combat' ? 0 : 1) || (tierOrder[a.tier] - tierOrder[b.tier]) || a.display.localeCompare(b.display));
+  if (!list.length) {
+    const empty = document.createElement('p'); empty.className = 'dim'; empty.textContent = 'Không tìm thấy lõi phù hợp.';
+    box.append(empty);
+    return;
+  }
+  const activeSet = new Set(augments[augTargetSide]);
+  for (const a of list) {
+    const row = document.createElement('div');
+    const isSel = activeSet.has(a.apiName);
+    row.className = `aug-row tier-${a.tier}` + (isSel ? ' selected' : '');
+    row.title = a.desc || a.summary_vi;
+    const top = document.createElement('div'); top.className = 'aug-row-top';
+    const gem = document.createElement('span'); gem.className = 'aug-gem';
+    const nm = document.createElement('span'); nm.className = 'aug-row-name';
+    nm.textContent = (isSel ? '✓ ' : '') + a.display;
+    const tag = document.createElement('span'); tag.className = `aug-kind-tag ${a.kind}`;
+    tag.textContent = kindLabel[a.kind] || a.kind;
+    top.append(gem, nm, tag);
+    const sum = document.createElement('div'); sum.className = 'aug-row-sum';
+    sum.textContent = a.summary_vi || a.desc;
+    row.append(top, sum);
+    row.onclick = () => toggleAugment(augTargetSide, a.apiName);
+    box.append(row);
   }
 }
 
@@ -287,8 +504,10 @@ function renderInspector() {
 function switchPickerTab(tab) {
   $('tab-champs').classList.toggle('active', tab === 'champs');
   $('tab-items').classList.toggle('active', tab === 'items');
+  $('tab-augments').classList.toggle('active', tab === 'augments');
   $('pane-champs').hidden = tab !== 'champs';
   $('pane-items').hidden = tab !== 'items';
+  $('pane-augments').hidden = tab !== 'augments';
 }
 
 function renderChampPicker() {
@@ -544,14 +763,16 @@ function loadSample() {
     {unit: name('DA_Lillia19'), star: 2, pos: [0, 3], items: [item('DA_WarmogsArmor'), item('DA_IonicSpark')]},
     {unit: name('DA_Neeko19'), star: 2, pos: [3, 3], items: [item('DA_SpearOfShojin'), item('DA_RabadonsDeathcap')]},
   ];
+  augments.own = [];
+  augments.enemy = [];
   selectedUnit = {side: 'own', index: 0};
   armedChampion = null;
   renderChampPicker();
-  onBoardChanged('Đã nạp bàn mẫu S19. Kéo thả tướng/đồ tùy ý rồi bấm ▶ Giả lập ngay trên bàn.');
+  onBoardChanged('Đã nạp bàn mẫu S19. Kéo thả tướng/đồ, chọn lõi công nghệ rồi bấm ▶ Giả lập ngay trên bàn.');
 }
 function clearBoard() {
-  boards.own = []; boards.enemy = []; selectedUnit = null;
-  onBoardChanged('Đã xóa trống hai bàn. Chọn tướng bên phải rồi đặt vào ô lục giác.');
+  boards.own = []; boards.enemy = []; augments.own = []; augments.enemy = []; selectedUnit = null;
+  onBoardChanged('Đã xóa trống hai bàn và lõi. Chọn tướng bên phải rồi đặt vào ô lục giác.');
 }
 function importMain() {
   try {
@@ -563,8 +784,20 @@ function importMain() {
     if ([...own, ...enemy].some(u => !Array.isArray(u.pos) || u.pos.length !== 2 || !catalog.champions.some(c => c.name === u.unit))) {
       throw Error('Hãy chọn đủ vị trí và tướng hợp lệ cho hai bàn ở trang chính trước khi lấy vào.');
     }
-    boards.own = own; boards.enemy = enemy; selectedUnit = null;
-    onBoardChanged('Đã nạp bàn từ trang chính.');
+    const resolveAugs = arr => {
+      if (!Array.isArray(arr)) return [];
+      const out = [];
+      for (const raw of arr) {
+        const hit = catalog.augments.find(a => a.apiName === raw || a.name === raw || a.display === raw);
+        if (hit && !out.includes(hit.apiName) && out.length < 3) out.push(hit.apiName);
+      }
+      return out;
+    };
+    boards.own = own; boards.enemy = enemy;
+    augments.own = resolveAugs(source.augments);
+    augments.enemy = resolveAugs(source.opp?.augments);
+    selectedUnit = null;
+    onBoardChanged('Đã nạp bàn & lõi từ trang chính.');
   } catch (error) { status(error.message); }
 }
 
@@ -578,7 +811,14 @@ async function run() {
     const response = await fetch('/api/simulation', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({...boards, mode: $('mode').value, trials: Number($('trials').value), seed: Number($('seed').value)}),
+      body: JSON.stringify({
+        ...boards,
+        own_augments: augments.own,
+        enemy_augments: augments.enemy,
+        mode: $('mode').value,
+        trials: Number($('trials').value),
+        seed: Number($('seed').value),
+      }),
     });
     const data = await response.json();
     if (!response.ok) throw Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail));
@@ -600,19 +840,47 @@ function showReport() {
   rt.replaceChildren();
   for (const [key, label] of [['own', 'Tộc/hệ tôi:'], ['enemy', 'Tộc/hệ địch:']]) {
     const activeList = (result.traits?.[key] || []).filter(t => t.active > 0);
-    const wrap = document.createElement('div');
+    const wrap = document.createElement('div'); wrap.className = 'report-side-row';
     const strong = document.createElement('strong'); strong.textContent = label; wrap.append(strong);
     if (!activeList.length) {
       const none = document.createElement('span'); none.className = 'dim'; none.textContent = 'Không kích hoạt'; wrap.append(none);
     } else {
       for (const t of activeList) {
-        const el = document.createElement('span');
-        el.className = 'trait-pill active' + (t.unique ? ' unique' : '');
-        el.textContent = `${t.display} (${t.count}${t.count_mode === 'stars' ? '★' : ''}/${t.active})`;
-        wrap.append(el);
+        const card = document.createElement('div');
+        card.className = 'report-trait-card active' + (t.unique ? ' unique' : '');
+        const title = document.createElement('strong');
+        title.textContent = `${t.display} (${t.count}${t.count_mode === 'stars' ? '★' : ''}/${t.active})`;
+        card.append(title);
+        if (t.effect_vi) {
+          const eff = document.createElement('span'); eff.textContent = t.effect_vi; card.append(eff);
+        }
+        wrap.append(card);
       }
     }
     rt.append(wrap);
+  }
+  const ra = $('report-augments');
+  if (ra) {
+    ra.replaceChildren();
+    const ownAugs = result.augments?.own || [], enAugs = result.augments?.enemy || [];
+    if (ownAugs.length || enAugs.length) {
+      for (const [list, label] of [[ownAugs, 'Lõi của tôi:'], [enAugs, 'Lõi đối thủ:']]) {
+        const wrap = document.createElement('div'); wrap.className = 'report-side-row';
+        const strong = document.createElement('strong'); strong.textContent = label; wrap.append(strong);
+        if (!list.length) {
+          const none = document.createElement('span'); none.className = 'dim'; none.textContent = 'Chưa chọn'; wrap.append(none);
+        } else {
+          for (const a of list) {
+            const card = document.createElement('div'); card.className = `report-trait-card tier-${a.tier}`;
+            const title = document.createElement('strong'); title.textContent = a.display;
+            const eff = document.createElement('span'); eff.textContent = a.summary_vi || '';
+            card.append(title, eff);
+            wrap.append(card);
+          }
+        }
+        ra.append(wrap);
+      }
+    }
   }
   $('metrics').replaceChildren();
   for (const unit of result.units) {
@@ -626,6 +894,7 @@ function showReport() {
       const detail = [];
       if (Math.round(unit.item_bonus_hp || 0) > 0) detail.push(`đồ +${Math.round(unit.item_bonus_hp)}`);
       if (Math.round(unit.trait_bonus_hp || 0) > 0) detail.push(`tộc/hệ +${Math.round(unit.trait_bonus_hp)}`);
+      if (Math.round(unit.augment_bonus_hp || 0) > 0) detail.push(`lõi +${Math.round(unit.augment_bonus_hp)}`);
       if (Math.round(unit.skill_bonus_hp || 0) > 0) detail.push(`chiêu/NT +${Math.round(unit.skill_bonus_hp)}`);
       b.textContent = ` (+${bonusHp}${detail.length ? ': ' + detail.join(', ') : ''})`;
       hpCell.append(b);
@@ -662,11 +931,15 @@ function renderFrameUnits(frame) {
       const card = document.createElement('div');
       card.className = 'frame-card' + (unit.hp <= 0 ? ' dead' : '');
       const head = document.createElement('div'); head.className = 'frame-head';
-      const img = document.createElement('img');
-      img.src = championData.get(unit.apiName)?.icon || ''; img.alt = unit.name;
+      const iconUrl = championData.get(unit.apiName)?.icon;
+      if (iconUrl) {
+        const img = document.createElement('img');
+        img.src = iconUrl; img.alt = unit.name;
+        head.append(img);
+      }
       const name = document.createElement('strong'); name.textContent = unit.name;
-      const star = document.createElement('span'); star.className = 'frame-star'; star.textContent = '★'.repeat(unit.star);
-      head.append(img, name, star);
+      const star = document.createElement('span'); star.className = 'frame-star'; star.textContent = unit.is_summon ? 'Triệu hồi' : '★'.repeat(unit.star);
+      head.append(name, star);
       const addTag = (txt, cls = '') => { const t = document.createElement('span'); t.className = 'frame-tag ' + cls; t.textContent = txt; head.append(t); };
       if (unit.hp <= 0) addTag('Đã hạ gục');
       else {
@@ -715,6 +988,7 @@ function renderFrameUnits(frame) {
       const details = [`Gốc: ${Math.round(unit.base_max_hp || unit.max_hp)}`];
       if (Math.round(unit.item_bonus_hp || 0) > 0) details.push(`Đồ: +${Math.round(unit.item_bonus_hp)}`);
       if (Math.round(unit.trait_bonus_hp || 0) > 0) details.push(`Tộc/hệ: +${Math.round(unit.trait_bonus_hp)}`);
+      if (Math.round(unit.augment_bonus_hp || 0) > 0) details.push(`Lõi: +${Math.round(unit.augment_bonus_hp)}`);
       if (Math.round(unit.skill_bonus_hp || 0) > 0) details.push(`Chiêu/NT: +${Math.round(unit.skill_bonus_hp)}`);
       if (Math.round(unit.shield || 0) > 0) details.push(`Lá chắn: +${Math.round(unit.shield)}`);
       if (Math.round(unit.healing || 0) > 0) details.push(`Hồi: +${Math.round(unit.healing)}`);
@@ -762,11 +1036,17 @@ function drawUnitToken(ctx, unit, isSelected = false) {
   if (portrait?.complete && portrait.naturalWidth) {
     ctx.save(); ctx.beginPath(); ctx.arc(x, y - 8, 22, 0, Math.PI * 2); ctx.clip();
     ctx.drawImage(portrait, x - 22, y - 30, 44, 44); ctx.restore();
+  } else if (unit.is_summon) {
+    ctx.fillStyle = '#18263b';
+    ctx.beginPath(); ctx.arc(x, y - 8, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#edc66d'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = 'bold 16px Segoe UI'; ctx.fillStyle = '#f5cb5c';
+    ctx.fillText('◆', x, y - 2);
   }
   ctx.textAlign = 'center';
   ctx.font = 'bold 11px Segoe UI';
   ctx.fillStyle = '#edc66d';
-  ctx.fillText('★'.repeat(unit.star), x, y - 33);
+  ctx.fillText(unit.is_summon ? 'Triệu hồi' : '★'.repeat(unit.star), x, y - 33);
 
   // Item icons
   unit.items.forEach((api, idx) => {
@@ -944,12 +1224,14 @@ async function init() {
     championData = new Map(catalog.champions.map(c => [c.apiName, c]));
     itemData = new Map(catalog.items.map(i => [i.apiName, i]));
     traitData = new Map((catalog.traits || []).map(t => [t.apiName, t]));
+    augmentData = new Map((catalog.augments || []).map(a => [a.apiName, a]));
     const counts = catalog.counts;
-    $('version').textContent = `S19 · snapshot ${catalog.patch} · ${catalog.model_version} · ${counts.skills}/${counts.champions} kỹ năng (${counts.passives_implemented}/${counts.passives_total} nội tại) · ${counts.traits}/49 tộc/hệ · ${counts.items}/140 đồ`;
+    $('version').textContent = `S19 · snapshot ${catalog.patch} · ${catalog.model_version} · ${counts.skills}/${counts.champions} tướng (${counts.passives_implemented}/${counts.passives_total} nội tại) · ${counts.traits}/49 tộc/hệ · ${counts.items}/140 đồ · ${counts.combat_augments}/${counts.augments} lõi giao tranh`;
     const skillOpt = $('mode').querySelector('option[value="skills"]');
-    if (skillOpt) skillOpt.textContent = `Kỹ năng, nội tại & ${counts.traits} tộc/hệ • ${counts.skills} tướng`;
+    if (skillOpt) skillOpt.textContent = `Kỹ năng, nội tại, ${counts.traits} tộc/hệ & lõi`;
     $('tab-champs').textContent = `Tướng (${counts.champions})`;
     $('tab-items').textContent = `Trang bị (${counts.items})`;
+    $('tab-augments').textContent = `Lõi (${counts.augments})`;
     $('controls').disabled = false;
 
     $('sample').onclick = loadSample;
@@ -969,8 +1251,12 @@ async function init() {
 
     $('tab-champs').onclick = () => switchPickerTab('champs');
     $('tab-items').onclick = () => switchPickerTab('items');
+    $('tab-augments').onclick = () => switchPickerTab('augments');
     $('champ-search').oninput = renderChampPicker;
     $('item-search').oninput = renderItemPicker;
+    $('aug-search').oninput = renderAugPicker;
+    $('aug-side-own').onclick = () => { augTargetSide = 'own'; renderAugSlots('own'); renderAugPicker(); };
+    $('aug-side-enemy').onclick = () => { augTargetSide = 'enemy'; renderAugSlots('enemy'); renderAugPicker(); };
     $('cost-filters').querySelectorAll('.fpill').forEach(btn => {
       btn.onclick = () => {
         activeCost = btn.dataset.cost;
@@ -985,12 +1271,27 @@ async function init() {
         renderItemPicker();
       };
     });
+    $('aug-kind-filters').querySelectorAll('.fpill').forEach(btn => {
+      btn.onclick = () => {
+        activeAugKind = btn.dataset.kind;
+        $('aug-kind-filters').querySelectorAll('.fpill').forEach(b => b.classList.toggle('active', b === btn));
+        renderAugPicker();
+      };
+    });
+    $('aug-tier-filters').querySelectorAll('.fpill').forEach(btn => {
+      btn.onclick = () => {
+        activeAugTier = btn.dataset.tier;
+        $('aug-tier-filters').querySelectorAll('.fpill').forEach(b => b.classList.toggle('active', b === btn));
+        renderAugPicker();
+      };
+    });
 
     $('support').onclick = () => {
       showLimits([
         `Tướng (${counts.skills}/${counts.champions}) & Nội tại (${counts.passives_implemented}/${counts.passives_total}): đủ 100% tướng S19.`,
         `Tộc/hệ (${counts.traits}/49): đủ 100% tộc/hệ S19 trong giao tranh.`,
         `Trang bị (${counts.items}/140): đủ 10 mảnh, 39 đồ ghép, 22 Ấn, 32 Tạo Tác và 37 Ánh Sáng.`,
+        `Lõi công nghệ (${counts.combat_augments}/${counts.augments} lõi giao tranh): chọn tối đa 3 lõi/bên; lõi kinh tế & cấp Ấn được đánh dấu rõ ngoài giao tranh.`,
         ...catalog.limitations,
       ]);
       $('limits').open = true;
@@ -1006,6 +1307,7 @@ async function init() {
     setupCanvasEvents();
     renderChampPicker();
     renderItemPicker();
+    renderAugPicker();
     loadSample();
   } catch (error) { status(error.message); }
 }

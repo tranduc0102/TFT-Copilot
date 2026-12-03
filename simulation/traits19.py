@@ -10,6 +10,192 @@ _BAND_TRAITS = {
     'DA_EDM19', 'DA_RnB19',
 }
 
+# Concise Vietnamese combat-stat summary per breakpoint for every S19 trait (matches engine values)
+TRAIT_TIER_SUMMARIES = {
+    'DA_Arcanist19': {
+        2: 'Đội +12 SMPT · Pháp Sư +25 SMPT',
+        4: 'Đội +18 SMPT · Pháp Sư +50 SMPT',
+        6: 'Đội +30 SMPT · Pháp Sư +75 SMPT',
+    },
+    'DA_Frontman19': {
+        2: 'Đội +100 Máu · Hát Chính +15%→25% Máu',
+        4: 'Đội +100 Máu · Hát Chính +22%→40% Máu',
+        6: 'Đội +100 Máu · Hát Chính +35%→60% Máu',
+    },
+    'DA_Bodyguard19': {
+        2: 'Đội +15 Giáp/KP · Vệ Sĩ +22 Giáp/KP',
+        4: 'Đội +15 Giáp/KP · Vệ Sĩ +55 Giáp/KP',
+        6: 'Đội +15 Giáp/KP · Vệ Sĩ +105 Giáp/KP',
+    },
+    'DA_Juggernaut19': {
+        2: 'Dũng Sĩ +18%→25% Chống chịu theo Máu mất',
+        4: 'Dũng Sĩ +28%→35% Chống chịu theo Máu mất',
+        6: 'Dũng Sĩ +35%→48% Chống chịu theo Máu mất',
+    },
+    'DA_Mosher19': {
+        2: 'Đồ Tể +20%→40% TĐĐ & 8%→16% Hút máu',
+        4: 'Đồ Tể +35%→70% TĐĐ & 10%→20% Hút máu',
+        6: 'Đồ Tể +55%→110% TĐĐ & 12%→24% Hút máu',
+    },
+    'DA_Swiftstriker19': {
+        2: 'Đội +10% TĐĐ · Tốc Kích +5% TĐĐ/2s (tối đa 5)',
+        3: 'Đội +10% TĐĐ · Tốc Kích +8% TĐĐ/2s (tối đa 5)',
+        4: 'Đội +10% TĐĐ · Tốc Kích +15% TĐĐ/2s (tối đa 5)',
+        5: 'Đội +10% TĐĐ · Tốc Kích +22% TĐĐ/2s (tối đa 5)',
+    },
+    'DA_Prodigy19': {
+        2: 'Đội +1 Hồi Mana · Phi Thường +2 Hồi Mana',
+        3: 'Đội +1 Hồi Mana · Phi Thường +3 Hồi Mana',
+        4: 'Đội +1 Hồi Mana · Phi Thường +5 Hồi Mana',
+        5: 'Đội +1 Hồi Mana · Phi Thường +6 Hồi Mana & hồi 10% ST chiêu',
+    },
+    'DA_Renegade19': {
+        2: 'Chuẩn Xác · +15% Chí mạng, +12% ST Chí mạng',
+        3: 'Chuẩn Xác · +20% Chí mạng, +16% ST Chí mạng',
+        4: 'Chuẩn Xác · +25% Chí mạng, +20% ST Chí mạng',
+        5: 'Chuẩn Xác · +35% CM, +22% ST CM, +10% Chống chịu',
+    },
+    'DA_Choreographer19': {
+        2: '2 hàng đầu +150 Khiên · 2 hàng sau +6% KĐST (Biên Đạo x2)',
+        3: '2 hàng đầu +225 Khiên · 2 hàng sau +10% KĐST (Biên Đạo x2)',
+        4: '2 hàng đầu +375 Khiên · 2 hàng sau +15% KĐST (Biên Đạo x2)',
+        5: '2 hàng đầu +550 Khiên · 2 hàng sau +20% KĐST (Biên Đạo x2)',
+    },
+    'DA_Hitmaker19': {
+        2: 'Hitmaker +12% SMCK · 1 tướng nhiều đồ nhất +20% SMCK',
+        4: 'Hitmaker +12% SMCK · 2 tướng nhiều đồ nhất +40% SMCK',
+    },
+    'DA_Trickshot19': {
+        2: 'Đòn đánh & chiêu nảy 1 lần (22% ST)',
+        3: 'Đòn đánh & chiêu nảy 1 lần (33% ST)',
+        4: 'Đòn đánh & chiêu nảy 2 lần (33% ST)',
+    },
+    'DA_Encore19': {
+        2: 'Tái phát đạn kỹ năng (25% hiệu quả)',
+        4: 'Tái phát đạn kỹ năng (50% hiệu quả)',
+    },
+    'DA_Collab19': {
+        3: 'Mỗi 8 đòn gây/nhận: +12% SMCK & +12 SMPT',
+        5: 'Mỗi 8 đòn gây/nhận: +22% SMCK & +22 SMPT',
+    },
+    'DA_Manager19': {
+        2: 'Ô Tiêu Điểm: +6% KĐST đầu trận & mỗi 5s',
+        3: 'Ô Tiêu Điểm: +6% KĐST & +8 Mana đầu trận & mỗi 5s',
+        4: 'Ô Tiêu Điểm: +6% KĐST & +8 Mana mỗi 5s (cường hóa mạnh)',
+    },
+    'DA_Heartsteel19': {
+        1: 'Cộng chỉ số thành viên (Sett +75 Máu, Kayn +7% SMCK, Ez +10% CM...)',
+        3: 'Chỉ số thành viên + 1 Bias Heartsteel nâng cấp',
+        5: 'Chỉ số thành viên + 2 Bias Heartsteel nâng cấp',
+        7: 'Tướng Heartsteel nhận +120% hiệu ứng + 2 Bias nâng cấp',
+    },
+    'DA_KDA19': {
+        3: 'Tướng K/DA -10% Mana tối đa',
+        5: '-10% Mana · Lá chắn 12% Máu (đầu trận & giây 8)',
+        7: '-10% Mana · Khiên 12% Máu · +45% TĐĐ (8s)',
+        10: 'Hiệu ứng các bài hát K/DA tăng +25%',
+        13: 'Tăng +25% · Làm choáng toàn bộ địch 1s (đầu trận & 8s)',
+        15: 'Tăng +25% · Đốt 12.5% Máu toàn địch trong 8s',
+        21: 'K/DA Kim Cương: +50% Máu, +50% SMCK & SMPT + toàn bộ bài hát',
+    },
+    'DA_Pentakill19': {
+        3: '+15% SMCK/SMPT · Hành quyết 2 địch <10% Máu + nổ 140 ST',
+        5: '+30% SMCK/SMPT · Hành quyết 3 địch <10% Máu + nổ 140 ST',
+        7: '+35% SMCK/SMPT · Hành quyết 4 địch <10% Máu + nổ 260 ST',
+    },
+    'DA_TrueDamage19': {
+        3: 'Gây thêm +18% Sát Thương Chuẩn',
+        5: 'Gây thêm +30% Sát Thương Chuẩn (mốc 7: +67%)',
+    },
+    'DA_OceanSong19': {
+        3: 'Beach Pop +25% TĐĐ · Mỗi 3s: Đội hồi 2% Máu, BP +5 Mana',
+        5: 'Beach Pop +45% TĐĐ · Mỗi 3s: Đội hồi 2% Máu, BP +9 Mana',
+        7: '+45% TĐĐ · Mỗi 10s: BP hồi 20% Máu & +30 Mana',
+    },
+    'DA_IonicSpark19': {
+        3: '+100 Máu · Mỗi 4s: hồi 2% Máu & +7% TĐĐ',
+        5: '+225 Máu · Mỗi 4s: hồi 2% Máu, +7% TĐĐ, +11% SMCK/SMPT',
+        7: '+400 Máu · Mỗi 4s: hồi 2% Máu, +7% TĐĐ, +11% SMCK/SMPT',
+        10: '+600 Máu · Mỗi 4s: giật 8% Máu toàn bộ địch + quà người hâm mộ',
+    },
+    'DA_GlitterBomb19': {
+        2: 'Hyperpop +100 Máu & +10% Tốc đánh',
+        3: 'Hyperpop +150 Máu & +15% Tốc đánh',
+        4: 'Hyperpop +200 Máu & +20% Tốc đánh',
+        5: 'Hyperpop +350 Máu & +33% Tốc đánh',
+    },
+    'DA_Virtuosos19': {
+        2: '+8% KĐST · Địch Mê Hoặc gây -10% ST (+1% KĐST/6s)',
+        4: '+20% KĐST · Địch Mê Hoặc chết hồi 10% Máu Cổ Điển',
+        6: '+35% KĐST · Hồi 10% Máu & cộng dồn KĐST từ Mê Hoặc',
+    },
+    'DA_DemonVision19': {
+        3: 'Thần Tượng Hỏa Ngục bắn cầu lửa mỗi 3s theo tổng sao Rock',
+        4: 'Cầu lửa mỗi 3s · Tướng Rock hồi máu 10% sát thương gây ra',
+        5: 'Bắn tia lửa xuyên mục tiêu (+40% ST) & hồi máu 10%',
+        7: 'Bắn tia lửa & xả thêm 18% tổng sát thương Rock mỗi 3s',
+    },
+    'DA_Heavenscale19': {
+        2: '+2% SMCK/SMPT & +2 Giáp/KP mỗi cấp đội hình',
+        3: '+2% Máu/SMCK/SMPT & +2 Giáp/KP mỗi cấp đội hình',
+        4: '+2.5% Máu/SMCK/SMPT & +2.5 Giáp/KP mỗi cấp đội hình',
+    },
+    'DA_Illbeats19': {
+        2: 'Illbeats +120 Máu, +10% SMCK/SMPT/TĐĐ, +10 Giáp/KP (Đội 50%)',
+        3: 'Illbeats +180 Máu, +15% SMCK/SMPT/TĐĐ, +15 Giáp/KP (Đội 50%)',
+        4: 'Illbeats +356 Máu, +30% SMCK/SMPT/TĐĐ, +30 Giáp/KP (Đội 50%)',
+    },
+    'DA_Jazz19': {
+        2: 'Đội +1.5% Máu & +1% KĐST mỗi tộc/hệ kích hoạt',
+        3: 'Đội +2.5% Máu & +1.5% KĐST mỗi tộc/hệ kích hoạt',
+        4: 'Đội +3% Máu & +2% KĐST mỗi tộc/hệ kích hoạt',
+    },
+    'DA_EDM19': {
+        2: 'Jax bắn thêm tia năng lượng · Vi đánh thêm đòn hút 15% Máu',
+    },
+    'DA_RnB19': {
+        1: 'Cả đội giảm 6% sát thương nhận từ kỹ năng',
+        2: 'Giảm 6% ST chiêu · Mel chuyển 70% ST sang Rell, Rell hồi 25% ST Mel',
+    },
+    # Unique traits
+    'DA_MissFortune19_UniqueTrait': {1: 'Miss Fortune nhận thưởng 8-Bit (tăng sát thương theo điểm số)'},
+    'DA_Rakan19_UniqueTrait': {1: '2 bản sao Boy Band tấn công cùng Rakan (+60% / 3★ +90% ST)'},
+    'DA_Nunu19_UniqueTrait': {1: 'Đội hồi 0.8% Máu/s · Sau 6 lần tung chiêu cả đội +125% TĐĐ'},
+    'DA_Gwen19_UniqueTrait': {1: '12s đầu không thể bị chọn làm mục tiêu · Đồng minh kề +10% Chống chịu'},
+    'DA_Amumu19_UniqueTrait': {1: 'Đứng 1 mình không kề đồng minh: +25/40/55 Giáp & Kháng phép'},
+    'DA_Akali_TrueDamage19_UniqueTrait': {1: 'Akali chuyển đổi linh hoạt giữa K/DA & True Damage'},
+    'DA_Zeri19_UniqueTrait': {1: 'Đánh cắp 8% SMCK ở đòn đầu tiên lên mỗi kẻ địch'},
+    'DA_DrMundo19_UniqueTrait': {1: 'Nghệ sĩ mạnh nhất +5% KĐST · Mỗi mạng hạ gục cho Mundo +25 Máu'},
+    'DA_Seraphine19_IndieTrait': {1: 'Seraphine Indie nhận kỹ năng & chỉ số dạng độc lập'},
+    'DA_Teemo19_UniqueTrait': {1: 'Teemo Khuấy Động tung nấm gây sát thương phép diện rộng'},
+    'DA_Nidalee19_UniqueTrait': {1: 'Dưới 50% Máu: Nhảy lùi tránh xa kẻ địch'},
+    'DA_Sona19_UniqueTrait': {1: 'Tự động gia nhập Ban Nhạc có nhiều thành viên nhất trên bàn'},
+    'DA_Malzahar19_UniqueTrait': {1: 'Malzahar Nhạc Sĩ khuếch đại sát thương phép theo mục tiêu'},
+    'DA_Rell19_UniqueTrait': {1: 'Rell Phối Nhịp gia tăng chống chịu và liên kết R&B'},
+    'DA_BaronNashor19_UniqueTrait': {1: 'Sau chiêu đầu: đánh cắp 5%/30%/30% SMCK, SMPT, TĐĐ, Chí mạng toàn địch'},
+    'DA_Seraphine19_SuperstarTrait': {1: 'Seraphine Siêu Sao nhận kỹ năng hỗ trợ & sát thương diện rộng'},
+    'DA_Garen19_UniqueTrait': {1: 'Ở 35% Máu: Nhận lá chắn 6s bằng 50% tổng hồi máu & khiên đã nhận'},
+    'DA_TwistedFate19_UniqueTrait': {1: 'TF và đồng minh gần nhất +15% TĐĐ, đòn đánh gây Thiêu đốt & Vết thương'},
+    'DA_Seraphine19_RisingStarTrait': {1: 'Seraphine Tân Binh nhận kỹ năng dạng khởi đầu'},
+    'DA_Janna19_UniqueTrait': {1: 'Đầu trận: Thổi lốc xuyên tuyến làm choáng địch 1.25/1.75/99s'},
+    'DA_Alistar19_UniqueTrait': {1: 'Nếu có >450 Máu cộng thêm: nhận +15% Chống chịu'},
+}
+
+
+def trait_effect_summary(api, active_bp, thresholds=None):
+    tiers = TRAIT_TIER_SUMMARIES.get(api, {})
+    if active_bp and active_bp in tiers:
+        return tiers[active_bp]
+    if active_bp:
+        best = max((t for t in tiers if t <= active_bp), default=None)
+        if best is not None:
+            return tiers[best]
+    if thresholds:
+        nxt = thresholds[0]
+        if nxt in tiers:
+            return f'Mốc {nxt}: {tiers[nxt]}'
+    return ''
+
 
 def _active_bp(count, thresholds):
     act = 0
@@ -77,6 +263,7 @@ def compute_traits(engine, units):
                 'thresholds': meta['thresholds'],
                 'unique': meta['unique'],
                 'count_mode': meta.get('count_mode', 'units'),
+                'effect_vi': trait_effect_summary(api, bp, meta['thresholds']),
             })
         rows.sort(key=lambda r: (0 if r['active'] > 0 else 1, 1 if r['unique'] else 0, -r['active'], -r['count'], r['display']))
         result[side] = {

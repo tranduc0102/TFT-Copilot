@@ -18,7 +18,7 @@
     <span class="badge">CPU cục bộ · 0 token</span>
   </header>
 
-  <aside>Mô hình thử nghiệm S19: đủ 94 tướng (33 nội tại), 49 tộc/hệ và 140 trang bị (gồm Ấn, Tạo Tác, Ánh Sáng). Kéo/thả tướng &amp; đồ trực tiếp lên bàn rồi bấm Giả lập để chạy ngay tại chỗ. Chưa tính 357 lõi và chưa đối chiếu trận thật.</aside>
+  <aside>Mô hình thử nghiệm S19: đủ 94 tướng (33 nội tại), 49 tộc/hệ, 140 trang bị (gồm Ấn, Tạo Tác, Ánh Sáng) và 357 lõi công nghệ (109 lõi giao tranh chạy hiệu ứng thực). Kéo/thả tướng, gắn đồ &amp; chọn lõi trực tiếp rồi bấm Giả lập để chạy ngay trên bàn. Chưa đối chiếu trận thật.</aside>
 
   <fieldset id="controls" disabled>
     <div class="toolbar top-bar">
@@ -28,7 +28,7 @@
       <button id="support" type="button">Phạm vi hỗ trợ</button>
       <label class="inline-label">Chế độ
         <select id="mode">
-          <option value="skills">Kỹ năng, nội tại &amp; 49 tộc/hệ</option>
+          <option value="skills">Kỹ năng, nội tại, tộc/hệ &amp; lõi</option>
           <option value="basic">Chỉ đánh thường • 94 tướng</option>
         </select>
       </label>
@@ -44,23 +44,41 @@
   <section class="arena-grid">
     <div class="traits-panel">
       <div class="trait-block enemy-block">
-        <h3>Tộc/hệ đối thủ</h3>
-        <div id="enemy-traits" class="trait-bar"></div>
+        <div class="trait-block-head">
+          <h3>Tộc/hệ đối thủ</h3>
+          <span id="enemy-traits-count" class="trait-count-badge">0 kích hoạt</span>
+        </div>
+        <div id="enemy-traits" class="trait-list"></div>
       </div>
       <div class="trait-block own-block">
-        <h3>Tộc/hệ của tôi</h3>
-        <div id="own-traits" class="trait-bar"></div>
+        <div class="trait-block-head">
+          <h3>Tộc/hệ của tôi</h3>
+          <span id="own-traits-count" class="trait-count-badge">0 kích hoạt</span>
+        </div>
+        <div id="own-traits" class="trait-list"></div>
       </div>
     </div>
 
     <div class="board-stage">
       <div class="stage-head">
         <span id="stage-mode-badge" class="mode-pill edit">Chế độ xếp bàn • Kéo thả tướng/đồ trực tiếp</span>
-        <span class="dim stage-hint">Nửa trên (tím): Đối thủ · Nửa dưới (xanh): Tôi · Nhấp đúp để đổi sao · Chuột phải để bỏ</span>
+        <span class="dim stage-hint">Nửa trên (tím): Đối thủ · Nửa dưới (xanh): Tôi · Nhấp đúp đổi sao · Chuột phải bỏ</span>
       </div>
+
+      <div class="aug-strip enemy-augs">
+        <span class="aug-strip-label">Lõi đối thủ</span>
+        <div id="enemy-aug-slots" class="aug-slots"></div>
+      </div>
+
       <div class="canvas-wrap">
         <canvas id="board" width="840" height="620" aria-label="Bàn đấu giả lập tương tác: nửa trên đối thủ, nửa dưới đội của tôi"></canvas>
       </div>
+
+      <div class="aug-strip own-augs">
+        <span class="aug-strip-label">Lõi của tôi</span>
+        <div id="own-aug-slots" class="aug-slots"></div>
+      </div>
+
       <div id="playback-bar" class="toolbar playback-bar" hidden>
         <button id="play" type="button">▶ Phát</button>
         <button id="speed" type="button" title="Tốc độ phát">1×</button>
@@ -68,7 +86,7 @@
         <output id="clock">0.0s</output>
       </div>
       <div id="vfx-legend" class="dim vfx-legend">
-        Máu (xanh lá) · Lá chắn (vàng) · Mana (xanh dương) · Thiêu Đốt (cam) · Nỏ Sét/Statikk (tia sét) · Gai/Rìu (vòng cam-tím) · Zhonya/Ẩn mình (mờ)
+        Máu (xanh lá) · Lá chắn (vàng) · Mana (xanh dương) · Thiêu Đốt (cam) · Sét/Tụ Điện (xanh băng) · Gai/Hào quang (vàng cam) · Zhonya/Ẩn mình (mờ)
       </div>
     </div>
 
@@ -81,6 +99,7 @@
         <div class="picker-tabs">
           <button id="tab-champs" type="button" class="tab-btn active">Tướng (94)</button>
           <button id="tab-items" type="button" class="tab-btn">Trang bị (140)</button>
+          <button id="tab-augments" type="button" class="tab-btn">Lõi (357)</button>
         </div>
 
         <div id="pane-champs" class="picker-pane">
@@ -108,6 +127,27 @@
           </div>
           <div id="item-grid" class="icon-grid item-grid"></div>
         </div>
+
+        <div id="pane-augments" class="picker-pane" hidden>
+          <div class="aug-target-row">
+            <button id="aug-side-own" type="button" class="fpill active">Gắn cho Tôi (0/3)</button>
+            <button id="aug-side-enemy" type="button" class="fpill">Gắn cho Đối thủ (0/3)</button>
+          </div>
+          <input id="aug-search" type="search" placeholder="Tìm lõi công nghệ (vd: Thăng Hoa, Bảo Thạch…)">
+          <div id="aug-kind-filters" class="filter-pills">
+            <button type="button" class="fpill active" data-kind="combat">Giao tranh</button>
+            <button type="button" class="fpill" data-kind="emblem_grant">Cấp Ấn</button>
+            <button type="button" class="fpill" data-kind="economy">Kinh tế</button>
+            <button type="button" class="fpill" data-kind="all">Tất cả</button>
+          </div>
+          <div id="aug-tier-filters" class="filter-pills">
+            <button type="button" class="fpill active" data-tier="all">Mọi bậc</button>
+            <button type="button" class="fpill tier-silver" data-tier="silver">Bạc</button>
+            <button type="button" class="fpill tier-gold" data-tier="gold">Vàng</button>
+            <button type="button" class="fpill tier-prismatic" data-tier="prismatic">Kim Cương</button>
+          </div>
+          <div id="aug-list" class="aug-list"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -126,6 +166,7 @@
     <p id="timing" class="dim"></p>
     <p id="interval" class="dim"></p>
     <div id="report-traits" class="report-traits"></div>
+    <div id="report-augments" class="report-traits"></div>
     <div class="table-wrap">
       <table>
         <thead>
