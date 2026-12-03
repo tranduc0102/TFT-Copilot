@@ -10,21 +10,40 @@ def coverage(season=19):
     pack = ROOT / f'data/packs/set{season}'
     version = json.loads((pack / 'version.json').read_text(encoding='utf-8'))
     rules = json.loads((ROOT / 'simulation/set19.json').read_text(encoding='utf-8')) if season == 19 else {'skills': {}, 'items': {}}
+    loc = json.loads((pack / 'localization.vi.json').read_text(encoding='utf-8')) if (pack / 'localization.vi.json').exists() else {}
+    descs = loc.get('descriptions', {})
     groups = {}
+    passive_total = 0
+    passive_impl = 0
     for kind in ['champions', 'traits', 'items', 'augments']:
         data = json.loads((pack / (kind + '.json')).read_text(encoding='utf-8'))
         rows = [row for group in data.values() for row in group] if isinstance(data, dict) else data
         implemented = rules['skills'] if kind == 'champions' else rules['items'] if kind == 'items' else {}
-        groups[kind] = [{'apiName': row['apiName'], 'catalog_available': True,
-                         'combat_implementation': 'experimental_partial' if row['apiName'] in implemented else 'missing'} for row in rows]
+        entries = []
+        for row in rows:
+            api = row['apiName']
+            entry = {'apiName': api, 'catalog_available': True,
+                     'combat_implementation': 'experimental_partial' if api in implemented else 'missing'}
+            if kind == 'champions':
+                desc = descs.get(api, row.get('ability_desc', ''))
+                has_passive = ('Nội Tại' in desc or 'Nội tại' in desc or '被动' in row.get('ability_desc', ''))
+                entry['has_passive'] = has_passive
+                entry['passive_implementation'] = ('experimental_partial' if api in implemented else 'missing') if has_passive else 'none'
+                if has_passive:
+                    passive_total += 1
+                    if api in implemented:
+                        passive_impl += 1
+            entries.append(entry)
+        groups[kind] = entries
     return {'set': season, 'patch': version['patch'], 'source_commit': spec['commit'],
             'upstream_mechanics_sets': spec['mechanics_sets'],
             'catalog_entities': sum(len(rows) for rows in groups.values()),
             'implemented_combat_entities': 0, 'live_calibrated': False,
             'simulation_available': season == 19, 'complete_mechanics_available': False,
             'experimental_skill_entities': len(rules['skills']), 'experimental_item_entities': len(rules['items']),
+            'passive_champions_total': passive_total, 'experimental_passive_entities': passive_impl,
             'basic_champion_entities': len(groups['champions']) if season == 19 else 0, 'runtime_llm_calls': 0,
-            'reason': 'Engine nguồn chỉ có mùa 6/6.5. Mô hình S19 cục bộ có đánh thường và một phần kỹ năng/trang bị; chưa tính tộc/hệ, lõi hoặc đối chiếu trận thật.',
+            'reason': 'Engine nguồn chỉ có mùa 6/6.5. Mô hình S19 cục bộ có đánh thường và một phần kỹ năng/nội tại/trang bị; chưa tính tộc/hệ, lõi hoặc đối chiếu trận thật.',
             'entities': groups}
 
 

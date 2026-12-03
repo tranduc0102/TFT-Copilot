@@ -215,13 +215,81 @@ def simulation_catalog():
     from simulation.portraits import portrait_url
     try:
         engine = Season19()
-        return {'set': 19, 'patch': engine.rules['patch'], 'model_version': engine.rules['model_version'],
-                'champions': [{'name': u['name'], 'display': engine.names.get(u['name'], u['name']),
-                               'apiName': u['apiName'], 'icon': portrait_url(u['apiName']), 'skill': u['apiName'] in engine.rules['skills']}
-                              for u in engine.champions],
-                'items': [{'name': u['name'], 'display': engine.names.get(u['name'], u['name']), 'apiName': api, 'icon': portrait_url(api, 'items')}
-                          for api in engine.rules['items'] for u in [engine.items[api]]],
-                'limitations': engine.limitations('skills')}
+        champions = []
+        passives_total = 0
+        passives_impl = 0
+        for u in engine.champions:
+            api = u['apiName']
+            desc = engine.descriptions.get(api, u.get('ability_desc', ''))
+            has_passive = ('Nội Tại' in desc or 'Nội tại' in desc or '被动' in u.get('ability_desc', ''))
+            skill_rule = engine.rules['skills'].get(api)
+            if has_passive:
+                passives_total += 1
+                if skill_rule is not None:
+                    passives_impl += 1
+            start_mana, max_mana = map(float, u['stats']['mana'].split('/'))
+            raw_hp = u['stats']['hp'] if u['stats']['hp'] > 0 else float(skill_rule.get('base_hp_override', 0.0)) if skill_rule else 0.0
+            champions.append({
+                'name': u['name'],
+                'display': engine.names.get(u['name'], u['name']),
+                'apiName': api,
+                'cost': u['cost'],
+                'icon': portrait_url(api),
+                'skill': skill_rule is not None,
+                'has_passive': has_passive,
+                'passive_implemented': bool(skill_rule is not None and has_passive),
+                'passive_hp_pct': float(skill_rule.get('passive_hp_pct', 0.0)) if skill_rule else 0.0,
+                'skill_note': skill_rule.get('notes', '') if skill_rule else '',
+                'ability_desc': desc,
+                'stats': {
+                    'hp': raw_hp,
+                    'ad': u['stats']['ad'],
+                    'as': u['stats']['as'],
+                    'armor': u['stats']['armor'],
+                    'mr': u['stats']['mr'],
+                    'range': u['stats']['range'],
+                    'start_mana': start_mana,
+                    'max_mana': max_mana,
+                },
+            })
+        items = []
+        for api, rule in engine.rules['items'].items():
+            u = engine.items[api]
+            hp_pct = {
+                'DA_WarmogsArmor': 0.18,
+                'DA_DragonsClaw': 0.06,
+                'DA_BrambleVest': 0.06,
+                'DA_SunfireCape': 0.08,
+            }.get(api, 0.0)
+            start_mana_bonus = {
+                'DA_BlueBuff': 10.0,
+                'DA_ProtectorsVow': 20.0,
+            }.get(api, 0.0)
+            items.append({
+                'name': u['name'],
+                'display': engine.names.get(u['name'], u['name']),
+                'apiName': api,
+                'icon': portrait_url(api, 'items'),
+                'stats': rule['stats'],
+                'hp_pct': hp_pct,
+                'start_mana': start_mana_bonus,
+            })
+        return {
+            'set': 19,
+            'patch': engine.rules['patch'],
+            'model_version': engine.rules['model_version'],
+            'champions': champions,
+            'items': items,
+            'assumptions': engine.a,
+            'counts': {
+                'champions': len(champions),
+                'skills': len(engine.rules['skills']),
+                'passives_total': passives_total,
+                'passives_implemented': passives_impl,
+                'items': len(items),
+            },
+            'limitations': engine.limitations('skills'),
+        }
     except ValueError as exc:
         raise HTTPException(409, str(exc))
 

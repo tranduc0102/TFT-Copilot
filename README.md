@@ -248,7 +248,7 @@ See `vision/API.md` for the full endpoint reference (`/api/recognize`, etc.) and
 
 ## Data & knowledge
 
-**Giả lập trận chiến S19, không dùng token:** mở `/battle` trên web hoặc tab **Giả lập trận chiến** trong overlay. Có chế độ đánh thường cho 94 tướng, 7 kỹ năng và 25 đồ thử nghiệm, hai bàn tùy chỉnh, diễn biến và xuất JSON. Chưa tính tộc/hệ, lõi và chưa đối chiếu trận thật; % là kết quả của mô hình. Xem [phạm vi và cách chạy](simulation/README.md).
+**Giả lập trận chiến S19, không dùng token:** mở `/battle` trên web hoặc tab **Giả lập trận chiến** trong overlay. Có chế độ đánh thường cho 94 tướng, **đủ 94/94 kỹ năng & 33/33 nội tại thử nghiệm** (`simulation/skills19/`) và **49 trang bị cơ bản** (đủ 10 mảnh + 39 đồ ghép), hỗ trợ bù giờ (từ giây 30), hiển thị đầy đủ thanh/số mana (`hiện tại/tối đa`) và lượng máu cộng thêm (đồ + kỹ năng/nội tại), hai bàn tùy chỉnh, diễn biến và xuất JSON. Chưa tính tộc/hệ, lõi và chưa đối chiếu trận thật; % là kết quả của mô hình. Xem [phạm vi và cách chạy](simulation/README.md).
 
 - `data/packs/set19/`: active game catalog, Vietnamese localization, search index, meta statistics and season-specific knowledge. `set18/` is the preserved historical pack.
 - `knowledge/general_strategy.md`: hand-written, cross-season strategy layer.

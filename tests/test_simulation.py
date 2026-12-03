@@ -23,8 +23,10 @@ class SimulatorTests(unittest.TestCase):
         self.assertFalse(report['live_calibrated'])
         self.assertTrue(report['simulation_available'])
         self.assertFalse(report['complete_mechanics_available'])
-        self.assertEqual(report['experimental_skill_entities'], 7)
-        self.assertEqual(report['experimental_item_entities'], 25)
+        self.assertEqual(report['experimental_skill_entities'], 94)
+        self.assertEqual(report['experimental_passive_entities'], 33)
+        self.assertEqual(report['passive_champions_total'], 33)
+        self.assertEqual(report['experimental_item_entities'], 49)
         self.assertEqual(report['runtime_llm_calls'], 0)
         self.assertIn('chưa xác nhận', status_text(19))
 

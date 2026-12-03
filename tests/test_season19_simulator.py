@@ -91,7 +91,7 @@ class Season19CombatTests(unittest.TestCase):
         self.assertIsNone(result['model_sampling_interval_95'])
 
     def test_partial_mechanics_and_invalid_board_fail_explicitly(self):
-        for own in [board('Zoe'), board(items=['DA_RedBuff']), board(star=4), board(pos=[4,0]), board()+board()]:
+        for own in [board('NotAChampion'), board(items=['DA_Artifact_VoidGauntlet']), board(star=4), board(pos=[4,0]), board()+board()]:
             with self.assertRaises(ValueError): self.engine.simulate(own, board(), trials=1)
         for options in [{'trials': True}, {'seed': -1}, {'mode': 'full'}, {'max_seconds': float('nan')}]:
             with self.assertRaises(ValueError): self.engine.simulate(board(), board(), **options)
@@ -101,17 +101,110 @@ class Season19CombatTests(unittest.TestCase):
         for unit in self.engine.champions:
             result = self.engine.simulate(board(unit['apiName']), board(), trials=1, mode='basic', max_seconds=1)
             self.assertEqual(result['units'][0]['casts'], 0)
+            self.assertGreater(result['units'][0]['max_hp'], 0, unit['apiName'])
             self.assertTrue(result['limitations'][0].startswith('Chỉ đánh thường'))
 
     def test_every_experimental_spell_runs_and_mirror_has_no_large_side_bias(self):
+        self.assertEqual(len(self.engine.rules['skills']), 94)
+        self.assertEqual(set(self.engine.handlers), {u['apiName'] for u in self.engine.champions})
         for api in self.engine.rules['skills']:
-            result = self.engine.simulate(board(api, star=2), board('Taric', star=2), trials=1)
-            if api != 'DA_Kennen19': self.assertGreater(result['units'][0]['casts'], 0, api)
-            self.assertGreater(result['units'][0]['damage']+result['units'][0]['shielding'], 0)
+            result = self.engine.simulate(
+                board(api, star=2),
+                board('Taric', star=3, items=['DA_WarmogsArmor']),
+                trials=1, seed=1901,
+            )
+            u = result['units'][0]
+            self.assertGreater(u['max_hp'], 0, api)
+            if self.engine.units[api]['stats']['mana'] != '0/0':
+                self.assertGreater(u['casts'], 0, api)
+            self.assertGreater(u['damage']+u['shielding']+u['healing'], 0, api)
         result = self.engine.simulate(board('Ziggs',star=2), board('Ziggs',star=2), trials=500)
         self.assertEqual(result['unresolved'], 0)
         # A broad statistical control, not evidence of real-game calibration.
         self.assertLess(abs(result['own_wins']-result['enemy_wins']), 100)
+
+    def test_bonus_hp_full_mana_and_new_passives_skills(self):
+        # Sett passive (+30% max HP from all sources) + Warmog bonus HP breakdown
+        sett_entry = self.engine.prepare(board('Sett', star=2, items=['DA_WarmogsArmor']), 0, 'skills')[0]
+        sett = self.engine.fighter(sett_entry, 0, mode='skills')
+        base_hp = 700 * 1.8
+        after_warmog = (base_hp + 550) * 1.18
+        self.assertAlmostEqual(sett.base_max_hp, base_hp)
+        self.assertAlmostEqual(sett.item_bonus_hp, after_warmog - base_hp)
+        self.assertAlmostEqual(sett.passive_bonus_hp, after_warmog * 0.30)
+        self.assertAlmostEqual(sett.max_hp, after_warmog * 1.30)
+        # Basic mode disables Sett passive bonus HP
+        sett_basic = self.engine.fighter(sett_entry, 0, mode='basic')
+        self.assertEqual(sett_basic.passive_bonus_hp, 0)
+        self.assertAlmostEqual(sett_basic.max_hp, after_warmog)
+        # Renekton gains permanent skill bonus HP on cast, visible in replay and summary
+        ren = self.engine.simulate(board('Renekton', star=2), board('Taric', star=2), trials=1, seed=1901)
+        self.assertGreater(ren['units'][0]['skill_bonus_hp'], 0)
+        self.assertGreater(ren['units'][0]['bonus_hp'], 0)
+        self.assertEqual(ren['units'][0]['max_mana'], 110)
+        self.assertEqual(ren['units'][0]['start_mana'], 60)
+        last_ren = next(u for u in ren['replay'][-1]['units'] if u['apiName'] == 'DA_Renekton19')
+        self.assertGreater(last_ren['skill_bonus_hp'], 0)
+        self.assertIn('mana', last_ren)
+        self.assertIn('max_mana', last_ren)
+        # Olaf passive: heals on attack and revives once on lethal blow
+        olaf = self.engine.simulate(board('Olaf', star=1), board('Karthus', star=3, items=['DA_RabadonsDeathcap']), trials=1, seed=1901)
+        self.assertGreater(olaf['units'][0]['healing'], 600)
+        # Gnar 0/3 attack-counter passive throws boulder and stacks AS
+        gnar = self.engine.simulate(board('Gnar', star=2), board('Taric', star=2), trials=1, seed=1901)
+        self.assertEqual(gnar['units'][0]['max_mana'], 3)
+        self.assertGreater(gnar['units'][0]['casts'], 0)
+        # Zoe overkill bounce hits a second enemy when the first dies
+        zoe_res = self.engine.simulate(
+            board('Zoe', star=3, pos=[3, 3], items=['DA_BlueBuff']),
+            board('Neeko', star=1, pos=[3, 3]) + board('Taric', star=1, pos=[3, 2]),
+            trials=1, seed=1901,
+        )
+        self.assertEqual(zoe_res['own_wins'], 1)
+        # Last Whisper applies armor sunder on physical abilities too, and IE lets physical abilities crit
+        varus_no_ie = self.engine.simulate(board('Varus', star=2), board('Taric', star=2), trials=10, seed=7)
+        varus_ie_lw = self.engine.simulate(board('Varus', star=2, items=['DA_InfinityEdge', 'DA_LastWhisper']), board('Taric', star=2), trials=10, seed=7)
+        self.assertGreater(varus_ie_lw['units'][0]['damage'], varus_no_ie['units'][0]['damage'])
+        # Annie applies shield, cone burn/wound
+        annie = self.engine.simulate(board('Annie', star=2), board('Lillia', star=2), trials=1, seed=1901)
+        self.assertGreater(annie['units'][0]['shielding'], 0)
+        self.assertTrue(any(e['kind'] == 'cone' and e.get('cells') for f in annie['replay'] for e in f['effects']))
+        # Camille passive hookshot triggers on kill in multi-unit fight
+        camille = self.engine.simulate(
+            board('Camille', star=3, pos=[0, 3]),
+            board('Neeko', star=1, pos=[0, 3]) + board('Ziggs', star=1, pos=[0, 4]),
+            trials=1, seed=1901,
+        )
+        self.assertEqual(camille['own_wins'], 1)
+        # Catalog hp=0 units (Tibbers, Shyvana, Locke, Sona) have valid base HP and active skills/passives
+        for api in ['DA_Tibbers19', 'DA_Shyvana19', 'DA_Locke19', 'DA_Sona19']:
+            res = self.engine.simulate(board(api, star=2), board('Taric', star=2), trials=1, seed=1901)
+            self.assertGreater(res['units'][0]['base_hp'], 0, api)
+            self.assertGreater(res['units'][0]['damage'] + res['units'][0]['shielding'], 0, api)
+        # Shyvana transforms into Dragon Form (<70% HP) and gains skill bonus HP
+        shyv = self.engine.simulate(board('Shyvana', star=2), board('Jinx', star=2, items=['DA_InfinityEdge']), trials=1, seed=1901)
+        self.assertGreater(shyv['units'][0]['skill_bonus_hp'], 0)
+        # Dr. Mundo with >=3000 max HP triggers passive bonus max HP
+        mundo = self.engine.simulate(board('Dr. Mundo', star=2, items=['DA_WarmogsArmor']), board('Taric', star=3), trials=1, seed=1901)
+        self.assertGreater(mundo['units'][0]['skill_bonus_hp'], 500)
+        # Jhin converts bonus AS into AD and tracks 4-shot passive counter
+        jhin = self.engine.simulate(board('Jhin', star=2, items=['DA_Component_RecurveBow']), board('Taric', star=2), trials=1, seed=1901)
+        self.assertEqual(jhin['units'][0]['max_mana'], 4)
+        self.assertGreater(jhin['units'][0]['casts'], 0)
+        # Smeech 4-second beat timer + Baron Nashor 7-cost orchestra
+        smeech = self.engine.simulate(board('Smeech', star=2), board('Taric', star=3), trials=1, seed=1901)
+        self.assertGreater(smeech['units'][0]['shielding'], 0)
+        baron = self.engine.simulate(board('Baron Nashor', star=2), board('Taric', star=3, pos=[0, 3]) + board('Lillia', star=3, pos=[0, 4]), trials=1, seed=1901)
+        self.assertEqual(baron['own_wins'], 1)
+        # All 49 standard items (10 components + 39 craftable) run cleanly
+        self.assertEqual(len(self.engine.rules['items']), 49)
+        for item_api in self.engine.rules['items']:
+            res = self.engine.simulate(board('Taric', star=2, items=[item_api]), board('Lillia', star=2), trials=1, seed=1901)
+            self.assertGreater(res['units'][0]['damage'] + res['units'][0]['shielding'], 0, item_api)
+        # Bramble Vest + Sunfire Cape bonus HP and Protector's Vow starting mana
+        tank = self.engine.fighter(self.engine.prepare(board('Taric', star=1, items=['DA_SunfireCape', 'DA_ProtectorsVow']), 0, 'skills')[0], 0)
+        self.assertAlmostEqual(tank.max_hp, (700 + 150) * 1.08)
+        self.assertAlmostEqual(tank.start_mana, 50.0)
 
 
 class SimulationApiTests(unittest.TestCase):
@@ -122,7 +215,13 @@ class SimulationApiTests(unittest.TestCase):
             self.assertEqual(client.get('/battle').status_code, 200)
             catalog = client.get('/api/simulation/catalog').json()
             self.assertEqual(len(catalog['champions']), 94)
-            self.assertEqual(len(catalog['items']), 25)
+            self.assertEqual(len(catalog['items']), 49)
+            self.assertEqual(catalog['counts']['skills'], 94)
+            self.assertEqual(catalog['counts']['passives_implemented'], 33)
+            self.assertEqual(catalog['counts']['passives_total'], 33)
+            self.assertTrue(all(c['stats']['hp'] > 0 for c in catalog['champions']))
+            self.assertIn('stats', catalog['champions'][0])
+            self.assertIn('max_mana', catalog['champions'][0]['stats'])
             for row in [catalog['champions'][0],catalog['items'][0]]:
                 self.assertTrue(row['icon'].startswith('/static/assets/set19/'))
                 self.assertEqual(client.get(row['icon']).status_code,200)
@@ -133,7 +232,7 @@ class SimulationApiTests(unittest.TestCase):
             self.assertEqual(response.json()['trials'], 3)
             self.assertEqual(response.json()['runtime_llm_calls'], 0)
             self.assertEqual(client.post('/api/simulation', json={**payload,'trials':201}).status_code, 422)
-            self.assertEqual(client.post('/api/simulation', json={**payload,'own':board('Zoe')}).status_code, 422)
+            self.assertEqual(client.post('/api/simulation', json={**payload,'own':board('NotAChampion')}).status_code, 422)
             self.assertEqual(client.post('/api/simulation', json={**payload,'trials':True}).status_code, 422)
             self.assertTrue(backend._simulation_slot.acquire(blocking=False))
             try: self.assertEqual(client.post('/api/simulation', json=payload).status_code, 429)
@@ -161,6 +260,8 @@ class BattleWidgetTests(unittest.TestCase):
             self.assertGreater(len(panel.frames),1)
             panel.timeline.setValue(len(panel.frames)-1)
             panel.canvas.grab()  # Exercise actual paintEvent and geometry.
+            self.assertIn('Mana', panel.frame_details.toPlainText())
+            self.assertIn('+', panel.frame_details.toPlainText())
             self.assertTrue(panel.canvas.portraits)
             self.assertTrue(all(not picture.isNull() for picture in panel.canvas.portraits.values()))
             panel.own.move_to(1,2)
